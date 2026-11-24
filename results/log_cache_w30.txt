@@ -1,0 +1,26 @@
+DATA1: kept 286, excluded 38
+Dream_YoungAdults: kept 61, excluded 1
+LODE: kept 140, excluded 50
+Multiple_awakenings: kept 335, excluded 120
+Noreika_Motor_tDCS: kept 48, excluded 1
+Older_adults: kept 35, excluded 5
+Oudiette_N1Data: kept 238, excluded 8
+REM_Turku: kept 132, excluded 1
+TWC_USA: kept 24, excluded 9
+Zhang_and_Wamsley_2019: kept 304, excluded 4
+
+Saved 1603 awakenings to F:\PROJECTS 2027\Somnisafe\data\cache\features_w30.parquet; excluded 237
+                          n      prev
+dataset                              
+DATA1                   286  0.594406
+Dream_YoungAdults        61  0.606557
+LODE                    140  0.728571
+Multiple_awakenings     335  0.716418
+Noreika_Motor_tDCS       48  1.000000
+Older_adults             35  0.457143
+Oudiette_N1Data         238  0.924370
+REM_Turku               132  0.977273
+TWC_USA                  24  0.833333
+Zhang_and_Wamsley_2019  304  0.773026
+
+[exited with code 0]

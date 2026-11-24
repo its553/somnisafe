@@ -1,0 +1,85 @@
+# Somnisafe: cross-lab dream detection with conformal abstention
+
+Code and paper for *Knowing When Not to Act: Cross-Lab Dream Detection with Conformal Abstention*
+(target: IEEE ICMI 2027, deadline 15 Dec 2026). Uses the openly downloadable subsets of the
+DREAM database (Wong et al., Nature Communications 16:7495, 2025; CC BY 4.0).
+
+## Setup
+
+```powershell
+py -3.10 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pytest -q
+```
+
+## Data
+
+1. `data/meta/` holds the DREAM `Data records.csv`, `Datasets.csv` and `datasets_summary.csv`
+   (dataset name, lab, figshare article per dataset).
+2. Download each open package from figshare into `data/downloads/<figshare_article>/`
+   (`https://api.figshare.com/v2/articles/<id>/files` lists files and MD5s). Check MD5s.
+3. `python scripts/unpack_downloads.py` extracts into `data/raw/<dataset>/` and logs members that
+   are corrupt in the source archive to `data/corrupt_members.txt` (3 EDFs in Dream_YoungAdults).
+
+About 16 GB to download, ~25 GB unpacked.
+
+## Pipeline
+
+```bash
+bash scripts/run_all.sh          # ~20 min: caches (15/30/60 s), all experiments, figures
+python scripts/sitecal_sweep.py  # how many new-lab subjects calibration needs
+python scripts/paper_numbers.py --tag features_w30   # pooled headline numbers + data table
+python scripts/build_cache.py --win 30 --artifact-uv 1000   # artifact-threshold robustness
+python scripts/lab_shift.py      # lab identification accuracy, per-feature lab vs dream effects
+```
+
+Per-dataset feature standardisation (the "unsupervised site normalisation" result) is a one-off:
+z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.parquet`, then run
+`run_detection.py` and `paper_numbers.py --tag features_w30_sitez`.
+
+## ICMI 2027 submission checklist (from icmiconf.com/author.html, checked 2026-11-24)
+
+- [x] IEEE conference template (IEEEtran `conference`), 5 pages incl. references (extra pages $25 each)
+- [x] Index terms, PDF output
+- [ ] Author names, affiliations, e-mails in `paper/main.tex` (marked `TODO(authors)`)
+- [ ] Edit the "Use of AI Tools" statement so it is accurate (ICMI requires AI-use disclosure)
+- [ ] Paper size: IEEEtran defaults to US letter; ICMI's Word template is A4 — ask info@icmiconf.com if unsure
+- [ ] Submit PDF on CMT (https://cmt3.research.microsoft.com/ICMI2027) by 15 Dec 2026
+- [ ] Similarity report must stay under 15%
+- [ ] Camera-ready (30 Mar 2027): pass IEEE PDF eXpress (conference ID 73128X), sign IEEE copyright form in CMT
+- [ ] Register by 1 Mar 2027 (a student-rate registration needs the student as first author); presentation is mandatory
+
+| Script | Output |
+|---|---|
+| `build_cache.py --win W` | `data/cache/features_wW.parquet`, `results/exclusions_wW.csv` |
+| `run_detection.py --features ...` | `results/detection_*.csv`, `gate_*.csv`, `preds_*.parquet` |
+| `paper_numbers.py --tag ...` | `results/paper_detection_*.csv`, `paper_gate_*.csv`, `table_data.csv` |
+| `make_figures.py --tag ...` | `results/figures/<tag>_fig{1,2,3}_*.pdf`, `table_per_lab_*.csv` |
+| `sitecal_sweep.py` | `results/sitecal_sweep_*.csv`, `results/figures/*_fig4_sitecal.pdf` |
+
+## Evaluation schemes
+
+- `random`: random awakenings (leaky reference).
+- `subject`: held-out subjects across all labs.
+- `lolo`: leave one lab out; calibration on held-out subjects of the training labs.
+- `lolo_site`: same model as `lolo`, calibrated on 30% of the held-out lab's subjects.
+
+Every non-random split is asserted in code to be disjoint in subject (and lab, where relevant).
+Gate metrics in the paper are pooled over held-out labs (total wrong triggers / total actions).
+
+## Data handling notes
+
+- Labels: experience and experience without recall = 1, no experience = 0; ambiguous/unknown dropped.
+- Each EDF ends at the awakening; the last W seconds are used.
+- Channels with a non-voltage unit (`n/a`) in the EDF header are treated as microvolts (Oudiette).
+- 8 Oudiette files have an invalid header clock time; they are read from a temp copy with it zeroed.
+- LODE has only bipolar frontal channels: all-frontal pairs (Fp1-F7, Fp1-F8) are used as the frontal
+  region, and channels listed as bad in its `Records.csv` are dropped.
+
+## Paper
+
+`paper/main.tex` + `paper/refs.bib` (IEEEtran). 
+Figures are copied to `paper/figures/` by `make_figures.py`, so the `paper/` folder is
+self-contained. `paper/main.pdf` is the compiled draft (5 pages incl. references, US letter), built with
+Tectonic 0.17 (`tectonic -X compile paper/main.tex`). `somnisafe_paper_overleaf.zip` holds
+`main.tex`, `refs.bib` and `figures/` for upload to Overleaf (New Project → Upload Project).

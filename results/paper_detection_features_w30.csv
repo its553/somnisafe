@@ -1,0 +1,9 @@
+scheme,model,bal_acc_mean,bal_acc_std,auroc_mean,auroc_std,ece_mean,ece_std
+lolo,lgbm,0.541,0.012,0.555,0.019,0.193,0.009
+lolo,logreg,0.553,0.013,0.605,0.013,0.197,0.014
+lolo_site,lgbm,0.535,0.01,0.571,0.022,0.187,0.016
+lolo_site,logreg,0.557,0.01,0.624,0.021,0.188,0.011
+random,lgbm,0.648,0.007,0.705,0.01,0.131,0.006
+random,logreg,0.649,0.008,0.703,0.009,0.218,0.008
+subject,lgbm,0.613,0.012,0.658,0.022,0.147,0.016
+subject,logreg,0.627,0.018,0.665,0.021,0.223,0.024

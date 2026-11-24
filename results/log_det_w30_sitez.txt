@@ -1,0 +1,63 @@
+features_w30_sitez: n=1603 labs=7 subjects=284 features=22 prev=0.76
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+
+Detection (mean over folds and seeds):
+                  bal_acc  auroc  macro_f1    ece
+scheme    model                                  
+lolo      lgbm      0.505  0.552     0.472  0.200
+          logreg    0.503  0.536     0.463  0.285
+lolo_site lgbm      0.512  0.559     0.477  0.198
+          logreg    0.514  0.542     0.470  0.289
+random    lgbm      0.596  0.650     0.591  0.145
+          logreg    0.581  0.602     0.532  0.247
+subject   lgbm      0.583  0.625     0.578  0.146
+          logreg    0.550  0.571     0.507  0.245
+
+Gate, alpha=0.1:
+                           coverage  coverage_c0  ...  act_rate  act_error
+scheme    model  mondrian                         ...                     
+lolo      lgbm   False        0.878        0.529  ...     0.534      0.188
+                 True         0.913        0.807  ...     0.249      0.152
+          logreg False        0.908        0.889  ...     0.160      0.135
+                 True         0.908        0.909  ...     0.136      0.139
+lolo_site lgbm   False        0.907        0.624  ...     0.423      0.179
+                 True         0.927        0.947  ...     0.080      0.135
+          logreg False        0.909        0.910  ...     0.158      0.117
+                 True         0.906        0.952  ...     0.083      0.147
+random    lgbm   False        0.908        0.758  ...     0.387      0.149
+                 True         0.905        0.919  ...     0.169      0.113
+          logreg False        0.908        0.888  ...     0.176      0.152
+                 True         0.910        0.912  ...     0.138      0.149
+subject   lgbm   False        0.905        0.741  ...     0.371      0.170
+                 True         0.903        0.911  ...     0.154      0.139
+          logreg False        0.892        0.875  ...     0.173      0.173
+                 True         0.892        0.912  ...     0.132      0.170
+
+[16 rows x 6 columns]
+
+Threshold baseline, target risk 0.1:
+                  act_rate  act_error  target_recall
+scheme    model                                     
+lolo      lgbm       0.183      0.159          0.188
+          logreg     0.046      0.175          0.052
+lolo_site lgbm       0.373      0.129          0.377
+          logreg     0.357      0.112          0.373
+random    lgbm       0.142      0.085          0.165
+          logreg     0.082      0.145          0.091
+subject   lgbm       0.146      0.148          0.161
+          logreg     0.096      0.257          0.107
+
+Argmax (no gate):
+                  act_rate  act_error
+scheme    model                      
+lolo      lgbm       0.856      0.208
+          logreg     0.551      0.195
+lolo_site lgbm       0.845      0.202
+          logreg     0.539      0.185
+random    lgbm       0.729      0.192
+          logreg     0.518      0.183
+subject   lgbm       0.731      0.201
+          logreg     0.526      0.208

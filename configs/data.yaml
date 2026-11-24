@@ -1,0 +1,16 @@
+# DREAM-only experiment configuration
+raw_dir: data/raw            # one sub-folder per DREAM dataset, containing its EDF files
+meta_dir: data/meta          # Datasets.csv and "Data records.csv" from Monash Bridges
+cache: data/cache/features_w{win}.parquet
+
+sfreq: 100
+l_freq: 0.5
+h_freq: 40
+windows_s: [30, 15, 60]      # main = 30; others are ablations (files shorter than window are dropped, not padded)
+artifact_uv: 500             # peak-to-peak threshold, fixed before seeing any results
+regions: [central, frontal]
+
+labels:                      # DREAM "Experience" column -> binary (ambiguous/unknown dropped)
+  experience: 1
+  without recall: 1
+  no experience: 0

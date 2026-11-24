@@ -1,0 +1,238 @@
+dataset,file,reason
+DATA1,ID_007_S8_N1_A7.edf,label No experience or without recall
+DATA1,ID_008_S8_N1_A8.edf,label No experience or without recall
+DATA1,ID_015_S5_N1_A6.edf,label Unknown
+DATA1,ID_023_S2_N1_A3.edf,label No experience or without recall
+DATA1,ID_024_S2_N1_A4.edf,label No experience or without recall
+DATA1,ID_025_S2_N1_A5.edf,label No experience or without recall
+DATA1,ID_030_S8_N2_A4.edf,label No experience or without recall
+DATA1,ID_044_S5_N2_A4.edf,label No experience or without recall
+DATA1,ID_046_S5_N2_A6.edf,label No experience or without recall
+DATA1,ID_049_S5_N2_A9.edf,label No experience or without recall
+DATA1,ID_052_S11_N2_A3.edf,label No experience or without recall
+DATA1,ID_054_S11_N2_A5.edf,label No experience or without recall
+DATA1,ID_056_S11_N2_A7.edf,label No experience or without recall
+DATA1,ID_087_S8_N3_A4.edf,label No experience or without recall
+DATA1,ID_089_S8_N3_A6.edf,label No experience or without recall
+DATA1,ID_128_S15_N1_A6.edf,label No experience or without recall
+DATA1,ID_130_S15_N1_A8.edf,artifact
+DATA1,ID_157_S13_N1_A1.edf,label No experience or without recall
+DATA1,ID_164_S13_N1_A8.edf,label No experience or without recall
+DATA1,ID_172_S5_N4_A2.edf,label No experience or without recall
+DATA1,ID_177_S2_N4_A1.edf,label No experience or without recall
+DATA1,ID_198_S4_N3_A5.edf,label No experience or without recall
+DATA1,ID_200_S4_N3_A7.edf,label Unknown
+DATA1,ID_203_S13_N2_A2.edf,label No experience or without recall
+DATA1,ID_208_S13_N2_A7.edf,label No experience or without recall
+DATA1,ID_215_S11_N3_A6.edf,label No experience or without recall
+DATA1,ID_217_S11_N3_A8.edf,label No experience or without recall
+DATA1,ID_235_S12_N3_A2.edf,artifact
+DATA1,ID_245_S14_N3_A3.edf,label No experience or without recall
+DATA1,ID_248_S14_N3_A6.edf,label No experience or without recall
+DATA1,ID_269_S16_N1_A2.edf,label No experience or without recall
+DATA1,ID_277_S16_N2_A2.edf,label No experience or without recall
+DATA1,ID_289_S4_N4_A6.edf,label No experience or without recall
+DATA1,ID_301_S14_N4_A8.edf,label No experience or without recall
+DATA1,ID_303_S12_N4_A1.edf,label No experience or without recall
+DATA1,ID_320_S16_N4_A2.edf,label No experience or without recall
+DATA1,ID_322_S16_N4_A4.edf,label No experience or without recall
+DATA1,ID_323_S16_N4_A5.edf,label No experience or without recall
+Dream_YoungAdults,RM08.edf,artifact
+LODE,DL005_night06.edf,artifact
+LODE,DL006_night04.edf,too short or no channels
+LODE,DL006_night05.edf,artifact
+LODE,DL006_night06.edf,artifact
+LODE,DL008_night01.edf,too short or no channels
+LODE,DL008_night02.edf,artifact
+LODE,DL008_night04.edf,artifact
+LODE,DL008_night09.edf,artifact
+LODE,DL008_night11.edf,artifact
+LODE,DL019_night08.edf,artifact
+LODE,DL021_night04.edf,artifact
+LODE,DL021_night10.edf,artifact
+LODE,DL024_night04.edf,too short or no channels
+LODE,DL024_night11.edf,too short or no channels
+LODE,DL027_night14.edf,too short or no channels
+LODE,DL034_night11.edf,artifact
+LODE,DL041_night10.edf,artifact
+LODE,DL042_night02.edf,too short or no channels
+LODE,DL042_night04.edf,too short or no channels
+LODE,DL042_night06.edf,too short or no channels
+LODE,DL042_night09.edf,artifact
+LODE,DL042_night14.edf,too short or no channels
+LODE,DL048_night04.edf,too short or no channels
+LODE,DL048_night14.edf,artifact
+LODE,DL049_night07.edf,artifact
+LODE,DL050_night06.edf,too short or no channels
+LODE,DL050_night08.edf,artifact
+LODE,DL059_night09.edf,artifact
+LODE,DL062_night01.edf,too short or no channels
+LODE,DL062_night06.edf,too short or no channels
+LODE,DL062_night07.edf,too short or no channels
+LODE,DL062_night15.edf,too short or no channels
+LODE,DL070_night02.edf,artifact
+LODE,DL070_night07.edf,too short or no channels
+LODE,DL070_night12.edf,too short or no channels
+LODE,DL073_night03.edf,artifact
+LODE,DL073_night14.edf,artifact
+LODE,DL078_night01.edf,too short or no channels
+LODE,DL078_night09.edf,too short or no channels
+LODE,DL078_night11.edf,too short or no channels
+LODE,DL078_night13.edf,too short or no channels
+LODE,DL078_night14.edf,artifact
+LODE,DL080_night04.edf,too short or no channels
+LODE,DL080_night05.edf,artifact
+LODE,DL080_night09.edf,artifact
+LODE,DL086_night12.edf,artifact
+LODE,DL086_night14.edf,too short or no channels
+LODE,DL086_night15.edf,too short or no channels
+LODE,DL100_night10.edf,too short or no channels
+LODE,DL100_night11.edf,too short or no channels
+Multiple_awakenings,11_GM_1_R_01.edf,label No experience or without recall
+Multiple_awakenings,11_GM_1_R_03.edf,label No experience or without recall
+Multiple_awakenings,11_GM_1_R_07.edf,label No experience or without recall
+Multiple_awakenings,13_ML_1_R_02.edf,label No experience or without recall
+Multiple_awakenings,13_ML_1_R_06.edf,label No experience or without recall
+Multiple_awakenings,13_ML_1_R_08.edf,artifact
+Multiple_awakenings,14_AM_1_R_01.edf,artifact
+Multiple_awakenings,14_AM_1_R_03.edf,artifact
+Multiple_awakenings,14_AM_1_R_04.edf,artifact
+Multiple_awakenings,14_AM_1_R_06.edf,artifact
+Multiple_awakenings,14_AM_1_R_07.edf,artifact
+Multiple_awakenings,14_AM_1_R_08.edf,artifact
+Multiple_awakenings,14_AM_1_R_09.edf,artifact
+Multiple_awakenings,14_AM_2_R_01.edf,artifact
+Multiple_awakenings,14_AM_2_R_04.edf,artifact
+Multiple_awakenings,14_AM_2_R_05.edf,artifact
+Multiple_awakenings,14_AM_2_R_07.edf,artifact
+Multiple_awakenings,14_AM_2_R_08.edf,artifact
+Multiple_awakenings,14_AM_2_R_12.edf,artifact
+Multiple_awakenings,14_AM_2_R_13.edf,artifact
+Multiple_awakenings,14_AM_2_R_14.edf,artifact
+Multiple_awakenings,15_GM_1_R_02.edf,artifact
+Multiple_awakenings,15_GM_1_R_03.edf,artifact
+Multiple_awakenings,15_GM_1_R_05.edf,artifact
+Multiple_awakenings,15_GM_1_R_06.edf,artifact
+Multiple_awakenings,15_GM_1_R_07.edf,artifact
+Multiple_awakenings,15_GM_1_R_08.edf,artifact
+Multiple_awakenings,15_GM_1_R_09.edf,artifact
+Multiple_awakenings,15_GM_1_R_10.edf,artifact
+Multiple_awakenings,15_GM_1_R_11.edf,artifact
+Multiple_awakenings,15_GM_1_R_13.edf,artifact
+Multiple_awakenings,16_MM_1_R_08.edf,artifact
+Multiple_awakenings,16_MM_1_R_10.edf,artifact
+Multiple_awakenings,16_MM_1_R_12.edf,artifact
+Multiple_awakenings,16_MM_1_R_13.edf,artifact
+Multiple_awakenings,16_MM_1_R_14.edf,artifact
+Multiple_awakenings,17_LP_2_R_11.edf,label No experience or without recall
+Multiple_awakenings,18_FR_1_R_02.edf,label No experience or without recall
+Multiple_awakenings,18_FR_1_R_03.edf,artifact
+Multiple_awakenings,18_FR_1_R_05.edf,label No experience or without recall
+Multiple_awakenings,18_FR_2_R_01.edf,label No experience or without recall
+Multiple_awakenings,18_FR_2_R_02.edf,artifact
+Multiple_awakenings,18_FR_2_R_03.edf,artifact
+Multiple_awakenings,18_FR_2_R_04.edf,artifact
+Multiple_awakenings,18_FR_2_R_05.edf,artifact
+Multiple_awakenings,18_FR_2_R_06.edf,artifact
+Multiple_awakenings,18_FR_2_R_07.edf,artifact
+Multiple_awakenings,18_FR_2_R_08.edf,artifact
+Multiple_awakenings,18_FR_2_R_09.edf,artifact
+Multiple_awakenings,19_CS_1_R_01.edf,artifact
+Multiple_awakenings,19_CS_1_R_03.edf,label No experience or without recall
+Multiple_awakenings,19_CS_1_R_08.edf,label No experience or without recall
+Multiple_awakenings,19_CS_1_R_09.edf,label No experience or without recall
+Multiple_awakenings,19_CS_1_R_10.edf,label No experience or without recall
+Multiple_awakenings,19_CS_1_R_11.edf,artifact
+Multiple_awakenings,19_CS_2_R_07.edf,artifact
+Multiple_awakenings,19_CS_2_R_09.edf,label No experience or without recall
+Multiple_awakenings,19_CS_2_R_12.edf,label No experience or without recall
+Multiple_awakenings,19_CS_2_R_13.edf,artifact
+Multiple_awakenings,1_FA_1_R_19.edf,artifact
+Multiple_awakenings,1_FA_1_R_20.edf,artifact
+Multiple_awakenings,1_FA_1_R_22.edf,artifact
+Multiple_awakenings,1_FA_2_R_10.edf,artifact
+Multiple_awakenings,1_FA_2_R_11.edf,artifact
+Multiple_awakenings,20_MS_1_R_03.edf,artifact
+Multiple_awakenings,20_MS_1_R_09.edf,artifact
+Multiple_awakenings,20_MS_1_R_10.edf,label No experience or without recall
+Multiple_awakenings,2_MB_1_R_02.edf,artifact
+Multiple_awakenings,2_MB_1_R_03.edf,artifact
+Multiple_awakenings,2_MB_1_R_04.edf,artifact
+Multiple_awakenings,2_MB_1_R_05.edf,artifact
+Multiple_awakenings,2_MB_1_R_06.edf,artifact
+Multiple_awakenings,2_MB_1_R_08.edf,artifact
+Multiple_awakenings,2_MB_1_R_09.edf,artifact
+Multiple_awakenings,2_MB_1_R_10.edf,artifact
+Multiple_awakenings,2_MB_1_R_11.edf,artifact
+Multiple_awakenings,2_MB_2_R_01.edf,artifact
+Multiple_awakenings,2_MB_2_R_02.edf,artifact
+Multiple_awakenings,2_MB_2_R_06.edf,artifact
+Multiple_awakenings,2_MB_2_R_07.edf,artifact
+Multiple_awakenings,2_MB_2_R_09.edf,artifact
+Multiple_awakenings,4_EC_1_R_01.edf,artifact
+Multiple_awakenings,4_EC_1_R_06.edf,artifact
+Multiple_awakenings,5_GD_1_R_10.edf,artifact
+Multiple_awakenings,5_GD_1_R_11.edf,artifact
+Multiple_awakenings,5_GD_1_R_12.edf,artifact
+Multiple_awakenings,5_GD_1_R_13.edf,artifact
+Multiple_awakenings,5_GD_2_R_02.edf,artifact
+Multiple_awakenings,5_GD_2_R_04.edf,artifact
+Multiple_awakenings,5_GD_2_R_05.edf,artifact
+Multiple_awakenings,5_GD_2_R_06.edf,artifact
+Multiple_awakenings,5_GD_2_R_07.edf,artifact
+Multiple_awakenings,5_GD_2_R_08.edf,artifact
+Multiple_awakenings,5_GD_2_R_09.edf,artifact
+Multiple_awakenings,5_GD_2_R_10.edf,artifact
+Multiple_awakenings,5_GD_2_R_11.edf,artifact
+Multiple_awakenings,5_GD_2_R_12.edf,artifact
+Multiple_awakenings,6_RD_1_R_16.edf,label No experience or without recall
+Multiple_awakenings,7_CF_1_R_03.edf,artifact
+Multiple_awakenings,7_CF_1_R_16.edf,artifact
+Multiple_awakenings,7_CF_2_R_04.edf,artifact
+Multiple_awakenings,7_CF_2_R_06.edf,artifact
+Multiple_awakenings,7_CF_2_R_10.edf,artifact
+Multiple_awakenings,7_CF_2_R_12.edf,artifact
+Multiple_awakenings,7_CF_2_R_13.edf,artifact
+Multiple_awakenings,7_CF_2_R_14.edf,artifact
+Multiple_awakenings,7_CF_3_R_03.edf,label No experience or without recall
+Multiple_awakenings,8_MF_1_R_02.edf,artifact
+Multiple_awakenings,9_AG_1_R_01.edf,artifact
+Multiple_awakenings,9_AG_1_R_02.edf,artifact
+Multiple_awakenings,9_AG_1_R_04.edf,artifact
+Multiple_awakenings,9_AG_1_R_05.edf,label No experience or without recall
+Multiple_awakenings,9_AG_1_R_07.edf,artifact
+Multiple_awakenings,9_AG_1_R_08.edf,label No experience or without recall
+Multiple_awakenings,9_AG_1_R_12.edf,artifact
+Multiple_awakenings,9_AG_1_R_13.edf,artifact
+Multiple_awakenings,9_AG_1_R_14.edf,artifact
+Multiple_awakenings,9_AG_1_R_16.edf,artifact
+Multiple_awakenings,9_AG_1_R_18.edf,artifact
+Multiple_awakenings,9_AG_1_R_19.edf,artifact
+Noreika_Motor_tDCS,22_motor_tDCS.edf,too short or no channels
+Older_adults,15DIP.edf,artifact
+Older_adults,38IA_p3.edf,artifact
+Older_adults,4DC_p2.edf,artifact
+Older_adults,7RR_p2.edf,artifact
+Older_adults,8GR.edf,artifact
+Oudiette_N1Data,01NN_seg01.edf,artifact
+Oudiette_N1Data,02KE_seg01.edf,artifact
+Oudiette_N1Data,17AM_seg03.edf,artifact
+Oudiette_N1Data,54IR_seg02.edf,artifact
+Oudiette_N1Data,57AB_seg02.edf,artifact
+Oudiette_N1Data,76SG_seg01.edf,artifact
+Oudiette_N1Data,80FR_seg02.edf,artifact
+Oudiette_N1Data,81LT_seg02.edf,artifact
+REM_Turku,case76_s20.edf,artifact
+TWC_USA,case15_sub108.edf,artifact
+TWC_USA,case16_sub108.edf,artifact
+TWC_USA,case17_sub109.edf,artifact
+TWC_USA,case18_sub110.edf,artifact
+TWC_USA,case19_sub111.edf,artifact
+TWC_USA,case24_sub116.edf,artifact
+TWC_USA,case25_sub117.edf,artifact
+TWC_USA,case26_sub118.edf,artifact
+TWC_USA,case30_sub121.edf,artifact
+Zhang_and_Wamsley_2019,subject266_REM.edf,artifact
+Zhang_and_Wamsley_2019,subject309_Morning.edf,artifact
+Zhang_and_Wamsley_2019,subject374_Morning.edf,artifact
+Zhang_and_Wamsley_2019,subject422_SO3.edf,artifact

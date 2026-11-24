@@ -1,0 +1,71 @@
+features_w30_REM: n=472 labs=6 subjects=154 features=22 prev=0.87
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+
+Detection (mean over folds and seeds):
+                  bal_acc  auroc  macro_f1    ece
+scheme    model                                  
+lolo      lgbm      0.502  0.469     0.491  0.181
+          logreg    0.517  0.483     0.433  0.357
+lolo_site lgbm      0.518  0.501     0.473  0.205
+          logreg    0.517  0.432     0.424  0.359
+random    lgbm      0.532  0.635     0.532  0.134
+          logreg    0.595  0.620     0.544  0.292
+subject   lgbm      0.555  0.636     0.547  0.137
+          logreg    0.594  0.601     0.534  0.306
+
+Gate, alpha=0.1:
+                           coverage  coverage_c0  ...  act_rate  act_error
+scheme    model  mondrian                         ...                     
+lolo      lgbm   False        0.872        0.249  ...     0.719      0.136
+                 True         0.875        0.796  ...     0.143      0.111
+          logreg False        0.815        0.702  ...     0.280      0.112
+                 True         0.828        0.876  ...     0.144      0.050
+lolo_site lgbm   False        0.945        0.567  ...     0.420      0.111
+                 True         0.953        0.996  ...     0.006      0.125
+          logreg False        0.932        0.763  ...     0.242      0.117
+                 True         0.939        0.979  ...     0.013      0.379
+random    lgbm   False        0.909        0.415  ...     0.711      0.110
+                 True         0.910        0.889  ...     0.199      0.072
+          logreg False        0.920        0.895  ...     0.165      0.085
+                 True         0.921        0.938  ...     0.107      0.106
+subject   lgbm   False        0.898        0.456  ...     0.694      0.111
+                 True         0.899        0.951  ...     0.093      0.045
+          logreg False        0.869        0.782  ...     0.271      0.119
+                 True         0.878        0.929  ...     0.070      0.126
+
+[16 rows x 6 columns]
+
+Threshold baseline, target risk 0.1:
+                  act_rate  act_error  target_recall
+scheme    model                                     
+lolo      lgbm       0.706      0.144          0.704
+          logreg     0.590      0.170          0.584
+lolo_site lgbm       0.579      0.081          0.592
+          logreg     0.512      0.157          0.500
+random    lgbm       0.683      0.103          0.702
+          logreg     0.536      0.094          0.547
+subject   lgbm       0.709      0.110          0.726
+          logreg     0.661      0.115          0.676
+
+Argmax (no gate):
+                  act_rate  act_error
+scheme    model                      
+lolo      lgbm       0.890      0.134
+          logreg     0.644      0.098
+lolo_site lgbm       0.877      0.138
+          logreg     0.643      0.101
+random    lgbm       0.908      0.128
+          logreg     0.703      0.104
+subject   lgbm       0.896      0.124
+          logreg     0.677      0.106
