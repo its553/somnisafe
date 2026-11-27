@@ -196,3 +196,26 @@ def test_lord_pp_never_exceeds_alpha_budget_on_nulls():
     rng = np.random.default_rng(3)
     rej = [lord_pp(rng.uniform(size=500), 0.1).any() for _ in range(300)]
     assert np.mean(rej) <= 0.1 + 0.04
+
+
+def test_partial_feedback_bound_in_expectation_and_cap_reports_clipping():
+    from somnisafe.selection import feedback_trace
+    rng = np.random.default_rng(4)
+    gaps = []
+    for r in range(200):
+        s = rng.uniform(size=400)
+        y = (rng.uniform(size=400) < 0.4 + 0.5 * s).astype(int)
+        a, qr, ths, clip = feedback_trace(s, y, 0.1, 0.5, 0.05, q=0.25, seed=r)
+        gaps.append((a & (y == 0)).sum() - 0.1 * a.sum())
+        assert qr.sum() <= a.sum() and clip == 0.0
+    assert np.mean(gaps) <= (1 + 0.05 / 0.25 - 0.5) / 0.05
+    a, qr, ths, clip = feedback_trace(np.full(50, 0.9), np.zeros(50, int), 0.1, 0.5, 0.05, cap=0.9)
+    assert ths.max() <= 0.9 + 1e-12 and clip > 0
+
+
+def test_retune_gate_uses_only_feedback_from_actions():
+    from somnisafe.selection import retune_gate
+    s = np.linspace(0, 1, 100)
+    y = (s > 0.5).astype(int)
+    a = retune_gate(s, y, 0.1, s_cal=np.array([0.9, 0.95]), y_cal=np.array([1, 1]))
+    assert a[s >= 0.9].all() and not a[s < 0.5].any()

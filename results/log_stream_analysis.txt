@@ -1,0 +1,83 @@
+                       gate       lab  streams     T  acts  wrong  queries    n  bound_median  theta0  locked  lost  wrong_rate  act_rate  queries_per_100
+            online|Feedback DeGennaro        5 340.0   123     35      123 1670         0.512   0.585     0.8 0.265       0.285     0.074            7.365
+            online|Feedback      LODE        5  95.0   139     27      139  475         0.387   0.608     0.4 0.067       0.194     0.293           29.263
+            online|Feedback   Noreika        5 233.0   178     14      178 1165         0.497   0.519     0.0 0.000       0.079     0.153           15.279
+            online|Feedback  Oudiette        5 166.0   728     46      728  832         0.163   0.597     0.0 0.000       0.063     0.875           87.500
+            online|Feedback   TWC_USA        5  19.0    25      3       25   88         1.279   0.639     0.6 0.569       0.120     0.284           28.409
+            online|Feedback     Turku        5  93.0   275      7      275  457         0.212   0.586     0.4 0.084       0.025     0.602           60.175
+            online|Feedback   Wamsley        5 212.0   333     54      333 1043         0.253   0.521     0.4 0.049       0.162     0.319           31.927
+      online|Feedback+local DeGennaro        5 340.0    18      4       18 1670         0.794   0.881     1.0 0.810       0.222     0.011            1.078
+      online|Feedback+local      LODE        5  95.0    25      6       25  475         0.805   0.829     1.0 0.582       0.240     0.053            5.263
+      online|Feedback+local   Noreika        5 233.0   329     34      329 1165         0.295   0.387     0.0 0.000       0.103     0.282           28.240
+      online|Feedback+local  Oudiette        5 166.0   779     57      779  832         0.167   0.540     0.0 0.000       0.073     0.936           93.630
+      online|Feedback+local   TWC_USA        5  19.0     0      0        0   88           NaN   1.000     1.0 1.000       0.000     0.000            0.000
+      online|Feedback+local     Turku        5  93.0   455     10      455  457         0.214   0.502     0.0 0.000       0.022     0.996           99.562
+      online|Feedback+local   Wamsley        5 212.0   160     21      160 1043         0.332   0.702     0.6 0.249       0.131     0.153           15.340
+  online|Feedback+local-cap DeGennaro        5 340.0    22      6       22 1670         0.755   0.881     0.8 0.676       0.273     0.013            1.317
+  online|Feedback+local-cap      LODE        5  95.0    40      7       40  475         0.732   0.829     0.6 0.445       0.175     0.084            8.421
+  online|Feedback+local-cap   Noreika        5 233.0   329     34      329 1165         0.295   0.387     0.0 0.000       0.103     0.282           28.240
+  online|Feedback+local-cap  Oudiette        5 166.0   779     57      779  832         0.167   0.540     0.0 0.000       0.073     0.936           93.630
+  online|Feedback+local-cap   TWC_USA        5  19.0     0      0        0   88           NaN   1.000     1.0 1.000       0.000     0.000            0.000
+  online|Feedback+local-cap     Turku        5  93.0   455     10      455  457         0.214   0.502     0.0 0.000       0.022     0.996           99.562
+  online|Feedback+local-cap   Wamsley        5 212.0   160     21      160 1043         0.332   0.702     0.6 0.249       0.131     0.153           15.340
+ online|Feedback+local-q0.1 DeGennaro        5 340.0    43     10        8 1670         0.892   0.881     1.0 0.818       0.233     0.026            0.479
+ online|Feedback+local-q0.1      LODE        5  95.0    46     12        6  475         4.563   0.829     0.8 0.697       0.261     0.097            1.263
+ online|Feedback+local-q0.1   Noreika        5 233.0   136     21       12 1165         0.906   0.387     0.8 0.528       0.154     0.117            1.030
+ online|Feedback+local-q0.1  Oudiette        5 166.0   602     53       55  832         0.223   0.540     0.4 0.271       0.088     0.724            6.611
+ online|Feedback+local-q0.1   TWC_USA        5  19.0     0      0        0   88           NaN   1.000     1.0 1.000       0.000     0.000            0.000
+ online|Feedback+local-q0.1     Turku        5  93.0   455     10       37  457         0.311   0.502     0.0 0.000       0.022     0.996            8.096
+ online|Feedback+local-q0.1   Wamsley        5 212.0    73     14        9 1043         2.797   0.702     1.0 0.817       0.192     0.070            0.863
+online|Feedback+local-q0.25 DeGennaro        5 340.0    53     12       14 1670         0.452   0.881     1.0 0.787       0.226     0.032            0.838
+online|Feedback+local-q0.25      LODE        5  95.0    42      8        9  475         2.075   0.829     0.8 0.631       0.190     0.088            1.895
+online|Feedback+local-q0.25   Noreika        5 233.0   234     35       49 1165         0.453   0.387     0.4 0.177       0.150     0.201            4.206
+online|Feedback+local-q0.25  Oudiette        5 166.0   628     47      142  832         0.190   0.540     0.2 0.018       0.075     0.755           17.067
+online|Feedback+local-q0.25   TWC_USA        5  19.0     0      0        0   88           NaN   1.000     1.0 1.000       0.000     0.000            0.000
+online|Feedback+local-q0.25     Turku        5  93.0   455     10      103  457         0.245   0.502     0.0 0.000       0.022     0.996           22.538
+online|Feedback+local-q0.25   Wamsley        5 212.0   115     20       24 1043         0.428   0.702     1.0 0.443       0.174     0.110            2.301
+ online|Feedback+local-q0.5 DeGennaro        5 340.0    59     10       27 1670         0.338   0.881     1.0 0.716       0.169     0.035            1.617
+ online|Feedback+local-q0.5      LODE        5  95.0    38      9       20  475         0.593   0.829     1.0 0.589       0.237     0.080            4.211
+ online|Feedback+local-q0.5   Noreika        5 233.0   374     44      172 1165         0.283   0.387     0.0 0.000       0.118     0.321           14.764
+ online|Feedback+local-q0.5  Oudiette        5 166.0   794     62      380  832         0.174   0.540     0.0 0.000       0.078     0.954           45.673
+ online|Feedback+local-q0.5   TWC_USA        5  19.0     0      0        0   88           NaN   1.000     1.0 1.000       0.000     0.000            0.000
+ online|Feedback+local-q0.5     Turku        5  93.0   456     10      213  457         0.224   0.502     0.0 0.000       0.022     0.998           46.608
+ online|Feedback+local-q0.5   Wamsley        5 212.0   120     17       56 1043         0.678   0.702     0.6 0.250       0.142     0.115            5.369
+        online|Feedback-cap DeGennaro        5 340.0   132     37      132 1670         0.520   0.585     0.6 0.098       0.280     0.079            7.904
+        online|Feedback-cap      LODE        5  95.0   146     28      146  475         0.392   0.608     0.2 0.045       0.192     0.307           30.737
+        online|Feedback-cap   Noreika        5 233.0   178     14      178 1165         0.497   0.519     0.0 0.000       0.079     0.153           15.279
+        online|Feedback-cap  Oudiette        5 166.0   730     46      730  832         0.163   0.597     0.0 0.000       0.063     0.877           87.740
+        online|Feedback-cap   TWC_USA        5  19.0    25      3       25   88         1.279   0.639     0.6 0.569       0.120     0.284           28.409
+        online|Feedback-cap     Turku        5  93.0   275      7      275  457         0.212   0.586     0.4 0.084       0.025     0.602           60.175
+        online|Feedback-cap   Wamsley        5 212.0   333     54      333 1043         0.253   0.521     0.4 0.049       0.162     0.319           31.927
+       online|Feedback-q0.1 DeGennaro        5 340.0   147     43       12 1670         2.604   0.585     0.8 0.739       0.293     0.088            0.719
+       online|Feedback-q0.1      LODE        5  95.0   202     55       20  475         1.829   0.608     0.6 0.547       0.272     0.425            4.211
+       online|Feedback-q0.1   Noreika        5 233.0   153     18       13 1165         0.705   0.519     0.6 0.358       0.118     0.131            1.116
+       online|Feedback-q0.1  Oudiette        5 166.0   779     58       69  832         0.212   0.597     0.0 0.000       0.074     0.936            8.293
+       online|Feedback-q0.1   TWC_USA        5  19.0    21      3        2   88         5.003   0.639     0.8 0.696       0.143     0.239            2.273
+       online|Feedback-q0.1     Turku        5  93.0   200      6       15  457         1.949   0.586     0.6 0.269       0.030     0.438            3.282
+       online|Feedback-q0.1   Wamsley        5 212.0   144     31       13 1043         3.416   0.521     1.0 0.735       0.215     0.138            1.246
+      online|Feedback-q0.25 DeGennaro        5 340.0    88     29       19 1670         0.911   0.585     1.0 0.523       0.330     0.053            1.138
+      online|Feedback-q0.25      LODE        5  95.0    93     20       20  475         0.630   0.608     0.6 0.348       0.215     0.196            4.211
+      online|Feedback-q0.25   Noreika        5 233.0   137      7       27 1165         0.521   0.519     0.4 0.093       0.051     0.118            2.318
+      online|Feedback-q0.25  Oudiette        5 166.0   664     56      149  832         0.186   0.597     0.2 0.018       0.084     0.798           17.909
+      online|Feedback-q0.25   TWC_USA        5  19.0    21      4        3   88         3.503   0.639     0.8 0.696       0.190     0.239            3.409
+      online|Feedback-q0.25     Turku        5  93.0   283      7       63  457         0.243   0.586     0.4 0.102       0.025     0.619           13.786
+      online|Feedback-q0.25   Wamsley        5 212.0   204     39       44 1043         0.465   0.521     1.0 0.446       0.191     0.196            4.219
+       online|Feedback-q0.5 DeGennaro        5 340.0    74     28       33 1670         0.744   0.585     1.0 0.370       0.378     0.044            1.976
+       online|Feedback-q0.5      LODE        5  95.0   179     32       79  475         0.356   0.608     0.6 0.129       0.179     0.377           16.632
+       online|Feedback-q0.5   Noreika        5 233.0   211     14       98 1165         0.350   0.519     0.2 0.040       0.066     0.181            8.412
+       online|Feedback-q0.5  Oudiette        5 166.0   519     34      244  832         0.171   0.597     0.4 0.062       0.066     0.624           29.327
+       online|Feedback-q0.5   TWC_USA        5  19.0    22      4       11   88         3.003   0.639     0.8 0.696       0.182     0.250           12.500
+       online|Feedback-q0.5     Turku        5  93.0   286      7      131  457         0.221   0.586     0.2 0.051       0.024     0.626           28.665
+       online|Feedback-q0.5   Wamsley        5 212.0   392     66      186 1043         0.243   0.521     0.6 0.210       0.168     0.376           17.833
+                       gate  streams     T  acts  wrong  queries    n  bound_median  theta0  locked  lost  wrong_rate  act_rate  queries_per_100
+            online|Feedback       35 166.0  1801    186     1801 5730         0.371   0.586   0.371 0.148       0.103     0.314           31.431
+      online|Feedback+local       35 166.0  1766    132     1766 5730         0.235   0.672   0.514 0.377       0.075     0.308           30.820
+  online|Feedback+local-cap       35 166.0  1785    135     1785 5730         0.235   0.672   0.429 0.339       0.076     0.312           31.152
+ online|Feedback+local-q0.1       35 166.0  1355    120      127 5730         0.547   0.672   0.714 0.590       0.089     0.236            2.216
+online|Feedback+local-q0.25       35 166.0  1527    132      341 5730         0.349   0.672   0.629 0.437       0.086     0.266            5.951
+ online|Feedback+local-q0.5       35 166.0  1841    152      868 5730         0.263   0.672   0.514 0.365       0.083     0.321           15.148
+        online|Feedback-cap       35 166.0  1819    189     1819 5730         0.371   0.586   0.314 0.121       0.104     0.317           31.745
+       online|Feedback-q0.1       35 166.0  1646    214      144 5730         1.326   0.586   0.629 0.478       0.130     0.287            2.513
+      online|Feedback-q0.25       35 166.0  1490    162      325 5730         0.521   0.586   0.629 0.318       0.109     0.260            5.672
+       online|Feedback-q0.5       35 166.0  1683    185      782 5730         0.367   0.586   0.543 0.223       0.110     0.294           13.647
+median theta0 (cold start) 0.586: acts for start-up term <= 0.05: 186

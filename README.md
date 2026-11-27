@@ -39,7 +39,7 @@ z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.pa
 
 ## ICMI 2027 submission checklist (from icmiconf.com/author.html, checked 2026-11-24)
 
-- [x] IEEE conference template (IEEEtran `conference`); currently 6 pages incl. references = 1 extra page ($25 at registration)
+- [x] IEEE conference template (IEEEtran `conference`), 5 pages incl. references
 - [x] Index terms, PDF output
 - [ ] Author names, affiliations, e-mails in `paper/main.tex` (marked `TODO(authors)`)
 - [ ] Edit the "Use of AI Tools" statement so it is accurate (ICMI requires AI-use disclosure)
@@ -69,6 +69,8 @@ z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.pa
 | `site_analysis.py --tag mm_late_all_stage` | `site_*_guarantees.csv` (per site), `_matched.csv` (matched act rate), `_budget_rule.csv` |
 | `revision.py ... --synth-delta d`, `synth_analysis.py` | semi-synthetic marker experiment, `results/synth_summary.csv` |
 | `certify_budget.py` | `results/certify_budget.csv` (labelled awakenings needed for an LTT certificate) |
+| `stream_analysis.py` | `results/streams_*_{bylab,overall}.csv` (feedback gate: bound value, lock-out, reports requested) |
+| `all_gates_table.py` | `results/all_gates_table.md` (every gate, pooled and per site; supplementary table) |
 | `make_mm_figures.py` | `paper/figures/mm_fig1_modalities.pdf`, `mm_fig2_gates.pdf` (figures used in the paper) |
 
 ### Multimodal experiment (the paper's main analysis)
@@ -81,7 +83,9 @@ New gates (`src/somnisafe/selection.py`): `ltt_threshold` (Learn-then-Test, bino
 fixed-sequence), `ltt_subject_threshold` (one awakening per subject),
 `weighted_conformal_selection` (Jin & Candes WCS with heterogeneous pruning), `lord_pp`
 (online FDR) and `feedback_gate` (closed-loop threshold update after each action; deterministic
-bound wrong - eps*acts <= (1 + eta - theta0)/eta).
+bound wrong - eps*acts <= (1 + eta - theta0)/eta); `feedback_trace` adds partial feedback
+(query a report with probability q, importance-weighted update), a lock-out cap and lock-out
+detection; `retune_gate` is the same-feedback baseline.
 
 ### Revision experiment (EEG only)
 
@@ -116,6 +120,6 @@ Gate metrics in the paper are pooled over held-out labs (total wrong triggers / 
 
 `paper/main.tex` + `paper/refs.bib` (IEEEtran). 
 Figures are copied to `paper/figures/` by `make_figures.py`, so the `paper/` folder is
-self-contained. `paper/main.pdf` is the compiled draft (6 pages incl. references, US letter), built with
+self-contained. `paper/main.pdf` is the compiled draft (5 pages incl. references, US letter), built with
 Tectonic 0.17 (`tectonic -X compile paper/main.tex`). `somnisafe_paper_overleaf.zip` holds
 `main.tex`, `refs.bib` and `figures/` for upload to Overleaf (New Project → Upload Project).

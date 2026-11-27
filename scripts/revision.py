@@ -35,7 +35,8 @@ from somnisafe.conformal import SplitConformal, gate_decision  # noqa: E402
 from somnisafe.models import fit_predict  # noqa: E402
 from somnisafe.records import annotate  # noqa: E402
 from somnisafe.selection import (bbse_prior, conformal_pvalues, conformal_selection,  # noqa: E402
-                                 density_ratio, em_prior, feedback_gate, lord_pp, ltt_subject_threshold,
+                                 density_ratio, em_prior, feedback_gate, feedback_trace, lockout_start,
+                                 lord_pp, ltt_subject_threshold, retune_gate,
                                  ltt_threshold, platt, prior_shift, weighted_conformal_selection,
                                  weighted_split_sets)
 
@@ -43,6 +44,9 @@ EPS = [0.05, 0.10]
 EXTRA = ["experience", "file", "mm__eog_proxy"]
 DELTA = 0.1  # LTT failure probability
 ETA = 0.05  # feedback-gate step size, fixed a priori
+QS = (0.1, 0.25, 0.5)  # partial-feedback query probabilities
+STREAMS: list = []  # per-stream diagnostics of the feedback gates (bound, lock-out, queries)
+CTX: dict = {}
 
 
 def load(args):
@@ -61,11 +65,11 @@ def load(args):
     if args.stage:
         X = np.c_[X, pd.get_dummies(df["stage"]).to_numpy(float)]
     if args.synth_delta is not None:
-        X = np.c_[X, synthetic_marker(df, args.synth_delta)]
+        X = np.c_[X, synthetic_marker(df, args.synth_delta, vary=args.synth_vary)]
     return df, X, win
 
 
-def synthetic_marker(df, delta, seed=12345):
+def synthetic_marker(df, delta, seed=12345, vary=False):
     """Semi-synthetic within-stage signal: z = a_lab + b_lab * (delta * y + N(0, 1)).
     Independent of stage given the label, so its AUROC within every stage is
     Phi(delta / sqrt(2)); a_lab ~ N(0, 0.5) and b_lab ~ U(0.7, 1.3) add a site shift."""
@@ -75,7 +79,8 @@ def synthetic_marker(df, delta, seed=12345):
     b = {l: rng.uniform(0.7, 1.3) for l in sorted(set(labs))}
     noise = rng.normal(0, 1, len(df))
     y = df["label"].to_numpy(float)
-    return np.array([a[l] + b[l] * (delta * yy + e) for l, yy, e in zip(labs, y, noise)])
+    dl = {l: delta * (rng.uniform(0.5, 1.5) if vary else 1.0) for l in sorted(set(labs))}
+    return np.array([a[l] + b[l] * (dl[l] * yy + e) for l, yy, e in zip(labs, y, noise)])
 
 
 def make_predictor(args, X, y, win, df=None):
@@ -143,10 +148,29 @@ def gates(p_srccal, y_srccal, p_loc, y_loc, p_te, w_srccal, w_te, eps,
         out[f"{name}|LORD"] = lord_pp(pv[order], eps)[inv]
     th_src = min(risk_threshold(p_srccal, y_srccal, eps), 1.0)
     th_loc = min(risk_threshold(p_loc, y_loc, eps), 1.0)
-    out["online|Feedback"] = feedback_gate(p_te[order], y_te[order], eps, th_src, ETA)[inv]
-    out["online|Feedback+local"] = feedback_gate(p_te[order], y_te[order], eps, th_loc, ETA)[inv]
+    inv_cap = float(np.quantile(p_srccal, 0.95))  # lock-out cap: 95th pct of calibration scores
+    starts = {"Feedback": (th_src, p_srccal, y_srccal), "Feedback+local": (th_loc, p_loc, y_loc)}
+    ps, ys = p_te[order], y_te[order]
+    for name, (th0, sc, yc) in starts.items():
+        for q in (1.0,) + QS:
+            for cap in (None, "cap"):
+                if cap and q < 1:
+                    continue
+                a, qr, ths, clip = feedback_trace(ps, ys, eps, th0, ETA, q,
+                                                  inv_cap if cap else None, seed)
+                key = f"online|{name}" + (f"-q{q:g}" if q < 1 else "") + ("-cap" if cap else "")
+                out[key] = a[inv]
+                if q < 1:
+                    out[key.replace("online|", "query|")] = qr[inv]
+                lk = lockout_start(ps, a, ths)
+                STREAMS.append({**CTX, "eps": eps, "gate": key, "theta0": th0, "T": len(ps),
+                                "acts": int(a.sum()), "wrong": int((a & (ys == 0)).sum()),
+                                "queries": int(qr.sum()), "clipped": clip,
+                                "locked": lk is not None, "lost_share": (len(ps) - lk) / len(ps) if lk is not None else 0.0,
+                                "bound": eps + (1 + ETA / q - th0 + clip) / (ETA * a.sum()) if a.sum() else np.nan})
+        out[f"online|Retune{'' if name == 'Feedback' else '+local'}"] = retune_gate(ps, ys, eps, sc, yc)[inv]
     for eta in (0.02, 0.1, 0.2):  # step-size sensitivity (main analysis uses ETA)
-        out[f"eta|Feedback-{eta}"] = feedback_gate(p_te[order], y_te[order], eps, th_src, eta)[inv]
+        out[f"eta|Feedback-{eta}"] = feedback_gate(ps, ys, eps, th_src, eta)[inv]
     return out
 
 
@@ -160,6 +184,7 @@ def main():
     ap.add_argument("--fracs", default="0.1,0.2,0.3,0.4,0.5")
     ap.add_argument("--no-retrain", action="store_true")
     ap.add_argument("--synth-delta", type=float, default=None, help="add a semi-synthetic marker")
+    ap.add_argument("--synth-vary", action="store_true", help="lab-varying marker effect U(0.5, 1.5) x delta")
     ap.add_argument("--modalities", default="all", help="mm features: all | cf (central/frontal only)")
     args = ap.parse_args()
     fracs = [float(f) for f in args.fracs.split(",")]
@@ -167,7 +192,7 @@ def main():
     if "mm" in Path(args.features).stem:
         tag = "mm_" + tag + (f"_{args.modalities}" if args.modalities != "all" else "")
     if args.synth_delta is not None:
-        tag += f"_synth{args.synth_delta:g}"
+        tag += f"_synth{args.synth_delta:g}" + ("v" if args.synth_vary else "")
     df, X, win = load(args)
     y = df["label"].to_numpy(int)
     subj = (df.dataset + "/" + df.subject).to_numpy()
@@ -206,6 +231,7 @@ def main():
                 su = rng.permutation(np.unique(subj[te]))
                 rank = {s_: i for i, s_ in enumerate(su)}
                 order = np.lexsort((te, [rank[s_] for s_ in subj[te]]))
+                CTX.update(seed=seed, frac=frac, lab=lab)
                 for eps in EPS:
                     for k, v in gates(p_srccal, y[srccal], p_loc, y[loc], p_te,
                                       w_srccal, w_te, eps, subj[srccal], subj[loc], y[te],
@@ -234,6 +260,8 @@ def main():
     d = pd.concat(rows, ignore_index=True)
     d.to_parquet(ROOT / f"results/rev_{tag}_decisions.parquet")
     pd.DataFrame(auc_rows).to_csv(ROOT / f"results/rev_{tag}_auroc.csv", index=False)
+    if STREAMS:
+        pd.DataFrame(STREAMS).to_csv(ROOT / f"results/rev_{tag}_streams.csv", index=False)
     print("saved", d.shape)
 
 

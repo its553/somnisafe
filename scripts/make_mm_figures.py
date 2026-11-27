@@ -32,7 +32,7 @@ def fig1():
              ("EEG posterior", "EEG posterior"), ("EOG", "EOG"), ("EMG", "EMG (chin)"),
              ("PSG early fusion", "PSG, early fusion"), ("PSG + stage", "PSG + stage, early"),
              ("PSG late fusion", "PSG, late fusion"), ("PSG + stage, late", "PSG + stage, late")]
-    fig, ax = plt.subplots(figsize=(3.4, 2.25))
+    fig, ax = plt.subplots(figsize=(3.4, 1.95))
     for i, (k, name) in enumerate(order[::-1]):
         r = t.loc[k]
         ax.plot([r.lab, r.random], [i, i], color="#bbbbbb", lw=1.2, zorder=1)
@@ -62,7 +62,7 @@ GROUP = {"other": ("Other-lab cal.", "#c2571a", "o"), "free": ("Label-free adapt
          "ref": ("No abstention", "#555555", "x")}
 SHORT = {"SCP": "SCP", "Threshold": "Thr", "CS": "CS", "wSCP": "wSCP", "Prior EM": "EM",
          "Prior-only": "Prior", "Platt": "Platt", "Retrain+SCP": "Re+SCP", "Always": "Always",
-         "Argmax": "Argmax", "Feedback": "FB", "Feedback+local": "FB+loc", "LORD": "LORD"}
+         "Argmax": "Argmax", "Feedback": "FB-cold", "Feedback+local": "FB+loc", "LORD": "LORD"}
 OFF = {"Prior": (-3, -5), "Platt": (3, -5), "SCP": (3, -1), "FB+loc": (3, -5), "FB": (-3, -6),
        "Re+SCP": (-3, 3), "EM": (-3, 3), "CS": (-3, 2), "Thr": (3, -2), "wSCP": (-3, -4), "LORD": (-3, 2),
        "Always": (-3, 3), "Argmax": (3, -2)}
@@ -72,7 +72,7 @@ SHOW = ["other|SCP", "other|CS", "other|Threshold", "other|LORD", "free|wSCP", "
 
 
 def fig2(eps=0.1):
-    fig, axes = plt.subplots(1, 4, figsize=(7.0, 2.55), gridspec_kw={"width_ratios": [1.35, 1, 1, 1]})
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 2.4), gridspec_kw={"width_ratios": [1.35, 1, 1, 1]})
     s = pd.read_csv(RES / f"rev_{TAG}_summary.csv")
     s["base"] = s.policy.str.split("@").str[0]
     s = s[(s.policy.str.endswith(f"@{eps}") | ~s.policy.str.contains("@")) & s.base.isin(SHOW)]
@@ -87,24 +87,24 @@ def fig2(eps=0.1):
             ax.annotate(name, (r.act_rate, r.wrong), xytext=(dx, dy), textcoords="offset points",
                         fontsize=5, color=col, ha="right" if dx < 0 else "left")
     ax.axhline(eps, color="k", lw=0.6, ls="--")
-    ax.set_xlabel("Share of test awakenings acted on")
+    ax.set_xlabel("Share acted on")
     ax.set_ylabel("Wrong-trigger rate")
     ax.set_xlim(-0.02, 1.1)
     ax.set_title("(a) All gates", fontsize=7)
     ax.legend(fontsize=5.3, loc="upper center", bbox_to_anchor=(0.5, -0.26), ncol=2,
               handlelength=1, columnspacing=0.6)
 
-    m = pd.read_csv(RES / f"site_{TAG}_matched.csv")
+    m = pd.read_csv(RES / f"site_{TAG}_matched_perlab.csv")
     ax = axes[1]
-    for name, col, st in [("Local prior only", "#555555", "o--"), ("Detector + local Platt", "#1f5fa8", "s-"),
-                          ("Detector, uncalibrated", "#c2571a", "^-")]:
-        q = m[m.score == name]
-        ax.plot(q.rate, q.wrong, st, color=col, ms=2.2, lw=0.9, label=name)
+    for lab, col in [("Noreika", "#2a9d55"), ("Wamsley", "#1f5fa8"), ("DeGennaro", "#c2571a")]:
+        q = m[m.lab == lab]
+        ax.plot(q.rate, q.wrong, "s-", color=col, ms=2.2, lw=0.9, label=f"{lab.replace('DeGennaro', 'De Gennaro')}")
         ax.fill_between(q.rate, q.lo, q.hi, color=col, alpha=0.12, lw=0)
+        ax.axhline(q.base.iloc[0], color=col, lw=0.7, ls=":")
     ax.axhline(eps, color="k", lw=0.6, ls="--")
-    ax.set_xlabel("Share acted on (matched)")
+    ax.set_xlabel("Share of site acted on")
     ax.set_ylabel("Wrong-trigger rate")
-    ax.set_title("(b) Matched act rate", fontsize=7)
+    ax.set_title("(b) Per site: detector vs base rate", fontsize=7)
     ax.legend(fontsize=5.3, loc="upper center", bbox_to_anchor=(0.5, -0.26), ncol=1, handlelength=1.5)
 
     y = pd.read_csv(RES / "synth_summary.csv")
@@ -112,7 +112,7 @@ def fig2(eps=0.1):
              ("local|Platt@0.1", "Local Platt", "#3f8fd0", "^-"),
              ("local|SCP@0.1", "Local SCP", "#1f5fa8", "s-"),
              ("other|SCP@0.1", "Other-lab SCP", "#c2571a", "o-"),
-             ("online|Feedback@0.1", "FB (no labels)", "#8fd19e", "*-"),
+             ("online|Feedback@0.1", "FB, cold start", "#8fd19e", "*-"),
              ("online|Feedback+local@0.1", "FB+local", "#2a9d55", "*-")]
     for k, (col_, ttl, lab) in enumerate([("wrong", "(c) Semi-synthetic: error", "Wrong-trigger rate"),
                                           ("recall", "(d) Semi-synthetic: recall", "Dream recall")]):
@@ -120,18 +120,22 @@ def fig2(eps=0.1):
         for pol, name, col, st in lines:
             q = y[y.policy == pol].sort_values("within_stage_auc")
             ax.plot(q.within_stage_auc, q[col_], st, color=col, ms=2.5, lw=0.9, label=name)
+        yv = pd.read_csv(RES / "synth_summary_vary.csv")
+        q = yv[yv.policy == "local|Platt@0.1"].sort_values("within_stage_auc")
+        ax.plot(q.within_stage_auc, q[col_], ":", color="#3f8fd0", lw=1.1,
+                label="Local Platt, lab-varying effect")
         if col_ == "wrong":
             ax.axhline(eps, color="k", lw=0.6, ls="--")
-        ax.axvline(0.565, color="#999999", lw=0.6, ls=":")
-        ax.set_xlabel("Detector within-stage AUROC")
+        ax.axvline(0.555, color="#999999", lw=0.6, ls=":")
+        ax.set_xlabel("Within-stage AUROC")
         ax.set_ylabel(lab)
         ax.set_title(ttl, fontsize=7)
     axes[2].legend(fontsize=5.3, loc="upper center", bbox_to_anchor=(1.2, -0.26), ncol=3,
                    handlelength=1.5, columnspacing=0.8)
-    axes[1].set_xticks([0.1, 0.3, 0.5])
+    axes[1].set_xticks([0.2, 0.6, 1.0])
     for a in axes[2:]:
         a.set_xticks([0.6, 0.7, 0.8])
-    fig.subplots_adjust(left=0.065, right=0.975, top=0.92, bottom=0.36, wspace=0.48)
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.915, bottom=0.37, wspace=0.48)
     for o in OUT:
         fig.savefig(o / "mm_fig2_gates.pdf")
 

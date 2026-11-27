@@ -78,6 +78,25 @@ def matched(d, rates=np.arange(0.05, 0.61, 0.05), B=200):
     return pd.DataFrame(rows)
 
 
+def matched_per_lab(d, labs=("Noreika", "Wamsley", "DeGennaro"), rates=np.arange(0.1, 1.01, 0.1), B=500):
+    """Within one site the prior ranks all awakenings equally, so acting on a share r by the
+    prior errs at the site's no-dream rate; the detector (local Platt) ranks within the site."""
+    rng = np.random.default_rng(0)
+    rows = []
+    for lab in labs:
+        g = d[d.lab == lab].reset_index(drop=True)
+        subj = g.subject.to_numpy()
+        us = np.unique(subj)
+        idx_of = {u: np.flatnonzero(subj == u) for u in us}
+        boots = [g.iloc[np.concatenate([idx_of[u] for u in rng.choice(us, len(us))])] for _ in range(B)]
+        for r in rates:
+            est = risk_at_rate(g, "p_platt", r)
+            bs = [risk_at_rate(b, "p_platt", r) for b in boots]
+            rows.append({"lab": lab, "rate": r, "wrong": est, "lo": np.nanpercentile(bs, 2.5),
+                         "hi": np.nanpercentile(bs, 97.5), "base": (g.y == 0).mean()})
+    return pd.DataFrame(rows)
+
+
 def budget_per_lab(d0, pols, eps):
     rows = []
     for (frac, lab), g in d0.groupby(["frac", "lab"]):
@@ -113,6 +132,9 @@ def main():
     if "pi_loc" in d:
         m = matched(d)
         m.to_csv(ROOT / f"results/site_{args.tag}_matched.csv", index=False)
+        ml = matched_per_lab(d)
+        ml.to_csv(ROOT / f"results/site_{args.tag}_matched_perlab.csv", index=False)
+        print(ml.round(3).to_string(index=False))
         print(m.round(3).pivot(index="rate", columns="score", values="wrong").to_string())
     if d0.frac.nunique() > 1:
         bp = [f"local|{k}@{args.eps}" for k in ("SCP", "CS", "Threshold", "Prior-only", "Platt", "LTT")] + \

@@ -238,3 +238,67 @@ def feedback_gate(s_stream: np.ndarray, y_stream: np.ndarray, eps: float, theta0
             act[t] = True
             th += eta * ((y[t] == 0) - eps)
     return act
+
+
+def feedback_trace(s_stream, y_stream, eps, theta0, eta=0.05, q=1.0, cap=None, seed=0):
+    """Feedback gate with partial feedback and an optional threshold cap.
+
+    After an action the dream report is requested only with probability q (each request
+    wakes the sleeper); a requested report updates theta += (eta / q) * (1{no dream} - eps).
+    The importance weight makes each update unbiased for the full-feedback update, so
+    E[wrong - eps * acts] = E[theta_T - theta_0] / eta <= (1 + eta / q - theta_0) / eta.
+    cap (e.g. the largest calibration score) prevents lock-out; clipping removes mass C from
+    the telescoping sum, so the bound gains C / eta, which is returned.
+    Returns (act, queried, theta_before_each_step, clipped_mass)."""
+    s, y = np.asarray(s_stream, float), np.asarray(y_stream)
+    rng = np.random.default_rng(seed)
+    th = min(float(theta0), 1.0 + eta)
+    act, qry, ths = np.zeros(len(s), bool), np.zeros(len(s), bool), np.zeros(len(s))
+    clipped = 0.0
+    for t in range(len(s)):
+        ths[t] = th
+        if s[t] >= th:
+            act[t] = True
+            if q >= 1 or rng.uniform() < q:
+                qry[t] = True
+                th += (eta / q) * ((y[t] == 0) - eps)
+                if cap is not None and th > cap:
+                    clipped += th - cap
+                    th = cap
+    return act, qry, ths, clipped
+
+
+def lockout_start(s_stream, act, ths, min_left=10):
+    """First step from which the gate never acts again because theta exceeds every later
+    score, if at least min_left awakenings remain; else None."""
+    s = np.asarray(s_stream, float)
+    T = len(s)
+    suffix_max = np.maximum.accumulate(s[::-1])[::-1]
+    last = np.flatnonzero(act)
+    start = last.max() + 1 if last.size else 0
+    for t in range(start, T - min_left + 1):
+        if ths[t] > suffix_max[t]:
+            return t
+    return None
+
+
+def _risk_threshold(p, y, eps):
+    order = np.argsort(-p)
+    wrong = np.cumsum(y[order] == 0) / np.arange(1, len(order) + 1)
+    ok = np.flatnonzero(wrong <= eps)
+    return float(p[order][ok.max()]) if ok.size else np.inf
+
+
+def retune_gate(s_stream, y_stream, eps, s_cal, y_cal):
+    """Fair baseline with the same feedback as the feedback gate: a batch tuned threshold,
+    re-fitted after every action on the calibration labels plus all reports received."""
+    s, y = np.asarray(s_stream, float), np.asarray(y_stream)
+    sc, yc = list(np.asarray(s_cal, float)), list(np.asarray(y_cal))
+    act = np.zeros(len(s), bool)
+    th = _risk_threshold(np.array(sc), np.array(yc), eps) if len(sc) else np.inf
+    for t in range(len(s)):
+        if s[t] >= th:
+            act[t] = True
+            sc.append(s[t]); yc.append(y[t])
+            th = _risk_threshold(np.array(sc), np.array(yc), eps)
+    return act

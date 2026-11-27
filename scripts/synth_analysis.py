@@ -34,12 +34,13 @@ GATES = ["local|Prior-only", "local|Platt", "local|SCP", "local|CS", "other|SCP"
          "online|Feedback", "online|Feedback+local", "local|LTT"]
 
 
-def main():
+def main(vary=False):
+    sfx = "v" if vary else ""
     df = pd.read_parquet(ROOT / "data/cache/features_mm_w30.parquet").reset_index(drop=True)
     stage = df.stage.astype(str).to_numpy()
     rows = []
     for dl in DELTAS:
-        d = pd.read_parquet(ROOT / f"results/rev_mm_logreg_all_stage_cf_synth{dl:g}_decisions.parquet")
+        d = pd.read_parquet(ROOT / f"results/rev_mm_logreg_all_stage_cf_synth{dl:g}{sfx}_decisions.parquet")
         pols = [f"{g}@0.1" for g in GATES]
         s = ra.summarise(ra.per_subject_sums(d, pols), pols)
         # within-stage AUROC of the detector on held-out-lab test subjects
@@ -62,7 +63,7 @@ def main():
                          **r.to_dict()})
         print(f"delta {dl}: marker AUROC {norm.cdf(dl / np.sqrt(2)):.2f}, within-stage held-out AUROC {auc:.3f}", flush=True)
     out = pd.DataFrame(rows)
-    out.to_csv(ROOT / "results/synth_summary.csv", index=False)
+    out.to_csv(ROOT / f"results/synth_summary{'_vary' if vary else ''}.csv", index=False)
     pd.set_option("display.width", 220)
     print(out.pivot(index="delta", columns="policy", values="wrong").round(3).to_string())
     print(out.pivot(index="delta", columns="policy", values="recall").round(3).to_string())
@@ -70,4 +71,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(vary="--vary" in sys.argv)

@@ -1,6 +1,97 @@
 F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
   return _nanquantile_unchecked(
-F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+== mm_late_all_stage, local share 0.3: n test rows 5730 (5 seeds), no-dream rate 0.242
+                          policy  act_rate  wrong  wrong_lo  wrong_hi  recall  ratio  ratio_lo  ratio_hi  n_act
+                  other|SCP@0.05     0.185  0.123     0.089     0.159   0.214  0.609     0.440     0.786   1059
+                  other|MCP@0.05     0.149  0.124     0.088     0.165   0.172  0.598     0.426     0.796    852
+            other|Threshold@0.05     0.163  0.160     0.122     0.200   0.181  0.636     0.491     0.795    936
+                   other|CS@0.05     0.270  0.140     0.108     0.176   0.306  0.805     0.627     1.017   1548
+                  free|wSCP@0.05     0.016  0.056     0.011     0.127   0.020  0.243     0.046     0.582     90
+                   free|wCS@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+              free|Prior EM@0.05     0.736  0.208     0.174     0.243   0.769  0.999     0.838     1.183   4218
+            free|Prior BBSE@0.05     0.659  0.199     0.165     0.234   0.697  1.004     0.837     1.187   3775
+           local|Prior-only@0.05     0.122  0.063     0.030     0.106   0.150  1.000     0.473     1.664    697
+          local|Prior shift@0.05     0.151  0.062     0.030     0.103   0.187  0.924     0.455     1.497    865
+                local|Platt@0.05     0.126  0.061     0.029     0.102   0.156  0.842     0.393     1.424    722
+            local|Threshold@0.05     0.236  0.092     0.059     0.130   0.283  0.625     0.419     0.868   1351
+                  local|SCP@0.05     0.280  0.106     0.076     0.141   0.331  0.718     0.518     0.952   1607
+                  local|MCP@0.05     0.052  0.120     0.063     0.189   0.061  0.360     0.190     0.564    300
+                   local|CS@0.05     0.173  0.082     0.044     0.127   0.209  0.799     0.456     1.222    989
+                  other|LTT@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                  local|LTT@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+             local|LTT-subj@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                   free|WCS@0.05     0.000  0.000     0.000     0.000   0.000  0.000     0.000     0.000      1
+                 other|LORD@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                 local|LORD@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+            online|Feedback@0.05     0.067  0.131     0.086     0.184   0.077  0.608     0.396     0.854    383
+        online|Feedback-cap@0.05     0.068  0.129     0.085     0.182   0.078  0.605     0.395     0.851    387
+       online|Feedback-q0.1@0.05     0.141  0.125     0.090     0.162   0.162  0.566     0.414     0.729    806
+        query|Feedback-q0.1@0.05     0.012  0.119     0.043     0.200   0.014  0.521     0.204     0.862     67
+      online|Feedback-q0.25@0.05     0.103  0.112     0.076     0.155   0.120  0.540     0.365     0.760    589
+       query|Feedback-q0.25@0.05     0.023  0.115     0.061     0.181   0.027  0.543     0.292     0.880    131
+       online|Feedback-q0.5@0.05     0.066  0.126     0.086     0.174   0.076  0.580     0.395     0.801    380
+        query|Feedback-q0.5@0.05     0.031  0.152     0.089     0.226   0.035  0.706     0.410     1.062    178
+              online|Retune@0.05     0.082  0.134     0.089     0.188   0.094  0.559     0.375     0.790    471
+      online|Feedback+local@0.05     0.176  0.059     0.034     0.088   0.219  0.520     0.299     0.785   1008
+  online|Feedback+local-cap@0.05     0.176  0.058     0.034     0.087   0.219  0.518     0.298     0.783   1010
+ online|Feedback+local-q0.1@0.05     0.198  0.089     0.047     0.142   0.238  0.724     0.405     1.074   1136
+  query|Feedback+local-q0.1@0.05     0.016  0.101     0.034     0.180   0.018  0.861     0.302     1.480     89
+online|Feedback+local-q0.25@0.05     0.186  0.081     0.051     0.115   0.225  0.644     0.412     0.927   1065
+ query|Feedback+local-q0.25@0.05     0.040  0.078     0.035     0.129   0.049  0.648     0.288     1.058    231
+ online|Feedback+local-q0.5@0.05     0.155  0.071     0.044     0.103   0.190  0.629     0.396     0.911    888
+  query|Feedback+local-q0.5@0.05     0.075  0.075     0.044     0.110   0.091  0.644     0.381     0.960    429
+        online|Retune+local@0.05     0.185  0.065     0.038     0.098   0.228  0.576     0.337     0.869   1059
+          eta|Feedback-0.02@0.05     0.097  0.138     0.096     0.189   0.111  0.591     0.413     0.799    557
+           eta|Feedback-0.1@0.05     0.064  0.101     0.064     0.142   0.076  0.565     0.367     0.814    367
+           eta|Feedback-0.2@0.05     0.045  0.118     0.072     0.172   0.052  0.642     0.399     0.951    255
+                   other|SCP@0.1     0.287  0.134     0.099     0.171   0.328  0.655     0.489     0.839   1646
+                   other|MCP@0.1     0.308  0.138     0.104     0.171   0.350  0.680     0.528     0.841   1762
+             other|Threshold@0.1     0.499  0.180     0.145     0.214   0.540  0.793     0.649     0.934   2858
+                    other|CS@0.1     0.632  0.188     0.155     0.223   0.677  0.953     0.794     1.135   3623
+                   free|wSCP@0.1     0.055  0.096     0.050     0.151   0.065  0.489     0.264     0.800    313
+                    free|wCS@0.1     0.006  0.152     0.032     0.357   0.006  0.403     0.086     0.951     33
+               free|Prior EM@0.1     0.743  0.208     0.174     0.243   0.776  0.993     0.831     1.174   4257
+             free|Prior BBSE@0.1     0.690  0.200     0.166     0.235   0.728  0.987     0.824     1.165   3956
+            local|Prior-only@0.1     0.195  0.062     0.028     0.103   0.242  1.000     0.457     1.629   1119
+           local|Prior shift@0.1     0.269  0.079     0.052     0.111   0.327  0.761     0.509     1.063   1540
+                 local|Platt@0.1     0.212  0.062     0.030     0.100   0.263  0.672     0.334     1.126   1216
+             local|Threshold@0.1     0.360  0.114     0.077     0.156   0.421  0.684     0.491     0.907   2064
+                   local|SCP@0.1     0.394  0.117     0.086     0.150   0.459  0.702     0.528     0.888   2258
+                   local|MCP@0.1     0.144  0.178     0.110     0.249   0.156  0.562     0.358     0.775    824
+                    local|CS@0.1     0.336  0.126     0.082     0.175   0.387  0.749     0.521     1.004   1925
+                   other|LTT@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                   local|LTT@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+              local|LTT-subj@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                    free|WCS@0.1     0.002  0.167     0.000     0.412   0.002  0.751     0.000     1.984     12
+                  other|LORD@0.1     0.044  0.146     0.088     0.212   0.050  1.004     0.600     1.489    253
+                  local|LORD@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+             online|Feedback@0.1     0.314  0.103     0.078     0.132   0.372  0.659     0.502     0.839   1801
+         online|Feedback-cap@0.1     0.314  0.103     0.078     0.132   0.372  0.659     0.502     0.839   1801
+        online|Feedback-q0.1@0.1     0.287  0.130     0.100     0.162   0.330  0.850     0.662     1.064   1646
+         query|Feedback-q0.1@0.1     0.025  0.132     0.075     0.194   0.029  0.839     0.513     1.202    144
+       online|Feedback-q0.25@0.1     0.260  0.109     0.078     0.146   0.306  0.770     0.554     1.033   1490
+        query|Feedback-q0.25@0.1     0.057  0.123     0.080     0.168   0.066  0.893     0.599     1.205    325
+        online|Feedback-q0.5@0.1     0.294  0.110     0.085     0.140   0.345  0.655     0.505     0.831   1683
+         query|Feedback-q0.5@0.1     0.136  0.113     0.084     0.146   0.160  0.671     0.502     0.866    782
+               online|Retune@0.1     0.372  0.126     0.101     0.155   0.429  0.653     0.524     0.799   2133
+       online|Feedback+local@0.1     0.308  0.075     0.049     0.106   0.376  0.561     0.366     0.790   1766
+   online|Feedback+local-cap@0.1     0.308  0.075     0.049     0.106   0.376  0.561     0.366     0.790   1766
+  online|Feedback+local-q0.1@0.1     0.236  0.089     0.057     0.126   0.284  0.817     0.547     1.149   1355
+   query|Feedback+local-q0.1@0.1     0.022  0.118     0.063     0.178   0.026  0.949     0.545     1.380    127
+ online|Feedback+local-q0.25@0.1     0.266  0.086     0.056     0.122   0.321  0.667     0.446     0.916   1527
+  query|Feedback+local-q0.25@0.1     0.060  0.085     0.049     0.124   0.072  0.668     0.395     0.957    341
+  online|Feedback+local-q0.5@0.1     0.321  0.083     0.055     0.115   0.389  0.582     0.391     0.812   1841
+   query|Feedback+local-q0.5@0.1     0.151  0.073     0.044     0.110   0.185  0.515     0.313     0.775    868
+         online|Retune+local@0.1     0.313  0.086     0.052     0.126   0.377  0.622     0.382     0.896   1793
+           eta|Feedback-0.02@0.1     0.379  0.119     0.094     0.149   0.440  0.655     0.518     0.813   2172
+            eta|Feedback-0.1@0.1     0.261  0.091     0.066     0.121   0.313  0.699     0.509     0.926   1497
+            eta|Feedback-0.2@0.1     0.230  0.080     0.055     0.108   0.279  0.682     0.487     0.911   1317
+                      ref|Always     1.000  0.242     0.207     0.279   1.000  1.000     0.859     1.155   5730
+                      ref|Argmax     0.713  0.188     0.156     0.221   0.764  0.885     0.742     1.040   4085
+          local|Retrain+SCP@0.05     0.129  0.108     0.071     0.148   0.152  0.713     0.479     0.994    741
+           local|Retrain+CS@0.05     0.092  0.137     0.076     0.198   0.105  0.823     0.495     1.161    526
+           local|Retrain+SCP@0.1     0.321  0.100     0.072     0.131   0.381  0.627     0.460     0.817   1839
+            local|Retrain+CS@0.1     0.314  0.162     0.112     0.213   0.347  0.896     0.677     1.132   1800F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
   ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
 F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
   rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
@@ -86,66 +177,7 @@ F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.
   return _nanquantile_unchecked(
 F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
   return _nanquantile_unchecked(
-== mm_late_all_stage, local share 0.3: n test rows 5730 (5 seeds), no-dream rate 0.242
-                    policy  act_rate  wrong  wrong_lo  wrong_hi  recall  ratio  ratio_lo  ratio_hi  n_act
-            other|SCP@0.05     0.185  0.123     0.089     0.159   0.214  0.609     0.440     0.786   1059
-            other|MCP@0.05     0.149  0.124     0.088     0.165   0.172  0.598     0.426     0.796    852
-      other|Threshold@0.05     0.163  0.160     0.122     0.200   0.181  0.636     0.491     0.795    936
-             other|CS@0.05     0.270  0.140     0.108     0.176   0.306  0.805     0.627     1.017   1548
-            free|wSCP@0.05     0.016  0.056     0.011     0.127   0.020  0.243     0.046     0.582     90
-             free|wCS@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-        free|Prior EM@0.05     0.736  0.208     0.174     0.243   0.769  0.999     0.838     1.183   4218
-      free|Prior BBSE@0.05     0.659  0.199     0.165     0.234   0.697  1.004     0.837     1.187   3775
-     local|Prior-only@0.05     0.122  0.063     0.030     0.106   0.150  1.000     0.473     1.664    697
-    local|Prior shift@0.05     0.151  0.062     0.030     0.103   0.187  0.924     0.455     1.497    865
-          local|Platt@0.05     0.126  0.061     0.029     0.102   0.156  0.842     0.393     1.424    722
-      local|Threshold@0.05     0.236  0.092     0.059     0.130   0.283  0.625     0.419     0.868   1351
-            local|SCP@0.05     0.280  0.106     0.076     0.141   0.331  0.718     0.518     0.952   1607
-            local|MCP@0.05     0.052  0.120     0.063     0.189   0.061  0.360     0.190     0.564    300
-             local|CS@0.05     0.173  0.082     0.044     0.127   0.209  0.799     0.456     1.222    989
-            other|LTT@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-            local|LTT@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-       local|LTT-subj@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-             free|WCS@0.05     0.000  0.000     0.000     0.000   0.000  0.000     0.000     0.000      1
-           other|LORD@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-           local|LORD@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-      online|Feedback@0.05     0.067  0.131     0.086     0.184   0.077  0.608     0.396     0.854    383
-online|Feedback+local@0.05     0.176  0.059     0.034     0.088   0.219  0.520     0.299     0.785   1008
-    eta|Feedback-0.02@0.05     0.097  0.138     0.096     0.189   0.111  0.591     0.413     0.799    557
-     eta|Feedback-0.1@0.05     0.064  0.101     0.064     0.142   0.076  0.565     0.367     0.814    367
-     eta|Feedback-0.2@0.05     0.045  0.118     0.072     0.172   0.052  0.642     0.399     0.951    255
-             other|SCP@0.1     0.287  0.134     0.099     0.171   0.328  0.655     0.489     0.839   1646
-             other|MCP@0.1     0.308  0.138     0.104     0.171   0.350  0.680     0.528     0.841   1762
-       other|Threshold@0.1     0.499  0.180     0.145     0.214   0.540  0.793     0.649     0.934   2858
-              other|CS@0.1     0.632  0.188     0.155     0.223   0.677  0.953     0.794     1.135   3623
-             free|wSCP@0.1     0.055  0.096     0.050     0.151   0.065  0.489     0.264     0.800    313
-              free|wCS@0.1     0.006  0.152     0.032     0.357   0.006  0.403     0.086     0.951     33
-         free|Prior EM@0.1     0.743  0.208     0.174     0.243   0.776  0.993     0.831     1.174   4257
-       free|Prior BBSE@0.1     0.690  0.200     0.166     0.235   0.728  0.987     0.824     1.165   3956
-      local|Prior-only@0.1     0.195  0.062     0.028     0.103   0.242  1.000     0.457     1.629   1119
-     local|Prior shift@0.1     0.269  0.079     0.052     0.111   0.327  0.761     0.509     1.063   1540
-           local|Platt@0.1     0.212  0.062     0.030     0.100   0.263  0.672     0.334     1.126   1216
-       local|Threshold@0.1     0.360  0.114     0.077     0.156   0.421  0.684     0.491     0.907   2064
-             local|SCP@0.1     0.394  0.117     0.086     0.150   0.459  0.702     0.528     0.888   2258
-             local|MCP@0.1     0.144  0.178     0.110     0.249   0.156  0.562     0.358     0.775    824
-              local|CS@0.1     0.336  0.126     0.082     0.175   0.387  0.749     0.521     1.004   1925
-             other|LTT@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-             local|LTT@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-        local|LTT-subj@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-              free|WCS@0.1     0.002  0.167     0.000     0.412   0.002  0.751     0.000     1.984     12
-            other|LORD@0.1     0.044  0.146     0.088     0.212   0.050  1.004     0.600     1.489    253
-            local|LORD@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
-       online|Feedback@0.1     0.314  0.103     0.078     0.132   0.372  0.659     0.502     0.839   1801
- online|Feedback+local@0.1     0.308  0.075     0.049     0.106   0.376  0.561     0.366     0.790   1766
-     eta|Feedback-0.02@0.1     0.379  0.119     0.094     0.149   0.440  0.655     0.518     0.813   2172
-      eta|Feedback-0.1@0.1     0.261  0.091     0.066     0.121   0.313  0.699     0.509     0.926   1497
-      eta|Feedback-0.2@0.1     0.230  0.080     0.055     0.108   0.279  0.682     0.487     0.911   1317
-                ref|Always     1.000  0.242     0.207     0.279   1.000  1.000     0.859     1.155   5730
-                ref|Argmax     0.713  0.188     0.156     0.221   0.764  0.885     0.742     1.040   4085
-    local|Retrain+SCP@0.05     0.129  0.108     0.071     0.148   0.152  0.713     0.479     0.994    741
-     local|Retrain+CS@0.05     0.092  0.137     0.076     0.198   0.105  0.823     0.495     1.161    526
-     local|Retrain+SCP@0.1     0.321  0.100     0.072     0.131   0.381  0.627     0.460     0.817   1839
-      local|Retrain+CS@0.1     0.314  0.162     0.112     0.213   0.347  0.896     0.677     1.132   1800
+
 
 Paired comparisons (a - b):
  eps                          a                     b  pairs  median_diff  wilcoxon_p  pooled_diff  diff_lo  diff_hi

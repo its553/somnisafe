@@ -44,10 +44,14 @@ run rev_mm_early  $PY scripts/revision.py --features $FEAT --model logreg --stag
 run rev_mm_cf     $PY scripts/revision.py --features $FEAT --model late --stage --modalities cf --fracs 0.3 --no-retrain
 for d in 0 0.25 0.5 0.75 1 1.5 2; do
   run synth_$d    $PY scripts/revision.py --features $FEAT --model logreg --stage --modalities cf --fracs 0.3 --no-retrain --synth-delta $d
+  run synthv_$d   $PY scripts/revision.py --features $FEAT --model logreg --stage --modalities cf --fracs 0.3 --no-retrain --synth-delta $d --synth-vary
 done
 for t in mm_late_all_stage mm_logreg_all_stage mm_late_all_stage_cf; do run ana_$t $PY scripts/rev_analysis.py --tag $t; done
 run site_mm       $PY scripts/site_analysis.py --tag mm_late_all_stage
 run synth_ana     $PY scripts/synth_analysis.py
+run synthv_ana    $PY scripts/synth_analysis.py --vary
+run streams       $PY scripts/stream_analysis.py
+run gates_table   $PY scripts/all_gates_table.py
 run certify       $PY scripts/certify_budget.py
 run mm_figs       $PY scripts/make_mm_figures.py
 stage "ALL_DONE"
