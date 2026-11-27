@@ -1,0 +1,651 @@
+set,scheme,fold,seed,eligible,n,auroc,auroc_within_stage
+Stage,random,random0,0,True,321,0.7109857355758995,
+EEG central/frontal,random,random0,0,True,321,0.6908132850755802,
+EEG posterior,random,random0,0,True,289,0.7165523732687912,
+EOG,random,random0,0,True,320,0.6480145369034257,
+EMG,random,random0,0,True,286,0.6129629629629629,
+EEG all,random,random0,0,True,321,0.7205130934639131,
+PSG early fusion,random,random0,0,True,321,0.7288694911645732,
+PSG + stage,random,random0,0,True,321,0.7482435597189695,
+PSG late fusion,random,random0,0,True,321,0.7251437087502661,
+"PSG + stage, late",random,random0,0,True,321,0.7391420055354482,
+Stage,random,random1,0,True,321,0.7130349159037683,
+EEG central/frontal,random,random1,0,True,321,0.7056099638066852,
+EEG posterior,random,random1,0,True,287,0.7046736502820306,
+EOG,random,random1,0,True,320,0.6391961947517502,
+EMG,random,random1,0,True,283,0.619718309859155,
+EEG all,random,random1,0,True,321,0.7091228443687461,
+PSG early fusion,random,random1,0,True,321,0.7032680434319778,
+PSG + stage,random,random1,0,True,321,0.7216840536512668,
+PSG late fusion,random,random1,0,True,321,0.7139131360442836,
+"PSG + stage, late",random,random1,0,True,321,0.7299872258888652,
+Stage,random,random2,0,True,321,0.7038801362571855,
+EEG central/frontal,random,random2,0,True,321,0.6937406855439642,
+EEG posterior,random,random2,0,True,277,0.6969292389853137,
+EOG,random,random2,0,True,319,0.6260598905227004,
+EMG,random,random2,0,True,273,0.5906390378206057,
+EEG all,random,random2,0,True,321,0.7102405790930382,
+PSG early fusion,random,random2,0,True,321,0.7094421971471151,
+PSG + stage,random,random2,0,True,321,0.7371194379391102,
+PSG late fusion,random,random2,0,True,321,0.6870875026612733,
+"PSG + stage, late",random,random2,0,True,321,0.7125292740046838,
+Stage,subject,subject0,0,True,284,0.6394335511982571,
+EEG central/frontal,subject,subject0,0,True,284,0.6383442265795207,
+EEG posterior,subject,subject0,0,True,250,0.6705280172413793,
+EOG,subject,subject0,0,True,282,0.6081638262781747,
+EMG,subject,subject0,0,True,240,0.6134469519617942,
+EEG all,subject,subject0,0,True,284,0.6518927015250544,
+PSG early fusion,subject,subject0,0,True,284,0.6524373638344226,
+PSG + stage,subject,subject0,0,True,284,0.6440631808278866,
+PSG late fusion,subject,subject0,0,True,284,0.667687908496732,
+"PSG + stage, late",subject,subject0,0,True,284,0.6690495642701525,
+Stage,subject,subject1,0,True,282,0.7242381622128458,
+EEG central/frontal,subject,subject1,0,True,282,0.6147210501640882,
+EEG posterior,subject,subject1,0,True,243,0.6189358372456963,
+EOG,subject,subject1,0,True,281,0.5973634651600752,
+EMG,subject,subject1,0,True,248,0.6218645204560698,
+EEG all,subject,subject1,0,True,282,0.6559774964838256,
+PSG early fusion,subject,subject1,0,True,282,0.6842006563525551,
+PSG + stage,subject,subject1,0,True,282,0.7197374589779654,
+PSG late fusion,subject,subject1,0,True,282,0.6313173933427098,
+"PSG + stage, late",subject,subject1,0,True,282,0.6856071261134554,
+Stage,subject,subject2,0,True,336,0.6827388468013469,
+EEG central/frontal,subject,subject2,0,True,336,0.6496212121212123,
+EEG posterior,subject,subject2,0,True,290,0.6571165817770231,
+EOG,subject,subject2,0,True,333,0.5539059174116645,
+EMG,subject,subject2,0,True,291,0.5792951541850221,
+EEG all,subject,subject2,0,True,336,0.630418771043771,
+PSG early fusion,subject,subject2,0,True,336,0.6085332491582491,
+PSG + stage,subject,subject2,0,True,336,0.6309448653198653,
+PSG late fusion,subject,subject2,0,True,336,0.6357323232323232,
+"PSG + stage, late",subject,subject2,0,True,336,0.6710858585858586,
+Stage,lolo,lolo_DeGennaro,0,True,431,0.5661324627788495,0.5
+EEG central/frontal,lolo,lolo_DeGennaro,0,True,431,0.5309393085027452,0.5216915660097479
+EEG posterior,lolo,lolo_DeGennaro,0,True,404,0.525388421143998,0.5100201305290585
+EOG,lolo,lolo_DeGennaro,0,True,431,0.460973438195578,0.4332406230133503
+EMG,lolo,lolo_DeGennaro,0,True,431,0.4723005391502201,0.4768413404777041
+EEG all,lolo,lolo_DeGennaro,0,True,431,0.568209922342583,0.5650777253049981
+PSG early fusion,lolo,lolo_DeGennaro,0,True,431,0.51516050848296,0.5018394484303575
+PSG + stage,lolo,lolo_DeGennaro,0,True,431,0.5406835831231143,0.49321587503405684
+PSG late fusion,lolo,lolo_DeGennaro,0,True,431,0.5078399366869466,0.48900077195531744
+"PSG + stage, late",lolo,lolo_DeGennaro,0,True,431,0.5377405154078252,0.48958654981382255
+Stage,lolo,lolo_LODE,0,True,140,0.6289989680082559,0.5
+EEG central/frontal,lolo,lolo_LODE,0,True,140,0.5954592363261093,0.5858024691358025
+EEG posterior,lolo,lolo_LODE,0,False,0,,
+EOG,lolo,lolo_LODE,0,True,127,0.5221378874130297,0.47299509001636664
+EMG,lolo,lolo_LODE,0,False,0,,
+EEG all,lolo,lolo_LODE,0,True,140,0.554437564499484,0.5407407407407407
+PSG early fusion,lolo,lolo_LODE,0,True,140,0.5294117647058824,0.5179012345679013
+PSG + stage,lolo,lolo_LODE,0,True,140,0.5781733746130031,0.5314814814814814
+PSG late fusion,lolo,lolo_LODE,0,True,140,0.5683694530443757,0.5555555555555556
+"PSG + stage, late",lolo,lolo_LODE,0,True,140,0.6473168214654282,0.5623456790123457
+Stage,lolo,lolo_Noreika,0,True,334,0.7114837076874407,0.5
+EEG central/frontal,lolo,lolo_Noreika,0,True,334,0.6373378677633661,0.5557698708751794
+EEG posterior,lolo,lolo_Noreika,0,True,333,0.7392340696011441,0.5935988522238165
+EOG,lolo,lolo_Noreika,0,True,334,0.5246757355267321,0.40827317073170727
+EMG,lolo,lolo_Noreika,0,True,286,0.5004563894523326,0.39531133428981347
+EEG all,lolo,lolo_Noreika,0,True,334,0.7113255298956027,0.5626410329985654
+PSG early fusion,lolo,lolo_Noreika,0,True,334,0.6514156912369502,0.4730760401721664
+PSG + stage,lolo,lolo_Noreika,0,True,334,0.7169803859538121,0.5164866571018651
+PSG late fusion,lolo,lolo_Noreika,0,True,334,0.7015185068016451,0.5215018651362984
+"PSG + stage, late",lolo,lolo_Noreika,0,True,334,0.7215279974691553,0.5215018651362984
+Stage,lolo,lolo_Oudiette,0,True,238,0.5383838383838384,0.5
+EEG central/frontal,lolo,lolo_Oudiette,0,True,238,0.6964646464646466,0.6556437389770724
+EEG posterior,lolo,lolo_Oudiette,0,True,236,0.47579001019367995,0.5704099821746881
+EOG,lolo,lolo_Oudiette,0,True,238,0.48838383838383836,0.43915343915343913
+EMG,lolo,lolo_Oudiette,0,True,238,0.39318181818181824,0.46296296296296297
+EEG all,lolo,lolo_Oudiette,0,True,238,0.6093434343434343,0.6741622574955909
+PSG early fusion,lolo,lolo_Oudiette,0,True,238,0.6088383838383838,0.687389770723104
+PSG + stage,lolo,lolo_Oudiette,0,True,238,0.5477272727272727,0.585978835978836
+PSG late fusion,lolo,lolo_Oudiette,0,True,238,0.5989898989898991,0.6344797178130512
+"PSG + stage, late",lolo,lolo_Oudiette,0,True,238,0.6353535353535354,0.6344797178130512
+Stage,lolo,lolo_TWC_USA,0,False,24,,
+EEG central/frontal,lolo,lolo_TWC_USA,0,False,24,,
+EEG posterior,lolo,lolo_TWC_USA,0,False,22,,
+EOG,lolo,lolo_TWC_USA,0,False,24,,
+EMG,lolo,lolo_TWC_USA,0,False,24,,
+EEG all,lolo,lolo_TWC_USA,0,False,24,,
+PSG early fusion,lolo,lolo_TWC_USA,0,False,24,,
+PSG + stage,lolo,lolo_TWC_USA,0,False,24,,
+PSG late fusion,lolo,lolo_TWC_USA,0,False,24,,
+"PSG + stage, late",lolo,lolo_TWC_USA,0,False,24,,
+Stage,lolo,lolo_Turku,0,False,132,,
+EEG central/frontal,lolo,lolo_Turku,0,False,132,,
+EEG posterior,lolo,lolo_Turku,0,False,131,,
+EOG,lolo,lolo_Turku,0,False,132,,
+EMG,lolo,lolo_Turku,0,False,132,,
+EEG all,lolo,lolo_Turku,0,False,132,,
+PSG early fusion,lolo,lolo_Turku,0,False,132,,
+PSG + stage,lolo,lolo_Turku,0,False,132,,
+PSG late fusion,lolo,lolo_Turku,0,False,132,,
+"PSG + stage, late",lolo,lolo_Turku,0,False,132,,
+Stage,lolo,lolo_Wamsley,0,True,304,0.645945112550108,0.5
+EEG central/frontal,lolo,lolo_Wamsley,0,True,304,0.6341658957755165,0.5051030599811087
+EEG posterior,lolo,lolo_Wamsley,0,True,301,0.5890179910044977,0.44442050138252676
+EOG,lolo,lolo_Wamsley,0,True,304,0.5179771816219549,0.560465517782591
+EMG,lolo,lolo_Wamsley,0,True,304,0.40086339808818994,0.41738614604468266
+EEG all,lolo,lolo_Wamsley,0,True,304,0.607400555041628,0.49602306614501734
+PSG early fusion,lolo,lolo_Wamsley,0,True,304,0.5619488128276288,0.4510750455872407
+PSG + stage,lolo,lolo_Wamsley,0,True,304,0.5513413506012951,0.4648218459194069
+PSG late fusion,lolo,lolo_Wamsley,0,True,304,0.6155411655874191,0.47616943043772314
+"PSG + stage, late",lolo,lolo_Wamsley,0,True,304,0.650077089115017,0.4766049705074095
+Stage,random,random0,1,True,321,0.7184639131360442,
+EEG central/frontal,random,random0,1,True,321,0.7100276772407921,
+EEG posterior,random,random0,1,True,284,0.7349179872115652,
+EOG,random,random0,1,True,318,0.623923182441701,
+EMG,random,random0,1,True,284,0.5841121495327103,
+EEG all,random,random0,1,True,321,0.7260485416223122,
+PSG early fusion,random,random0,1,True,321,0.7125824994677455,
+PSG + stage,random,random0,1,True,321,0.7249308068980201,
+PSG late fusion,random,random0,1,True,321,0.7225356610602512,
+"PSG + stage, late",random,random0,1,True,321,0.7391420055354482,
+Stage,random,random1,1,True,321,0.7155365126676603,
+EEG central/frontal,random,random1,1,True,321,0.7471790504577389,
+EEG posterior,random,random1,1,True,280,0.7783184257602862,
+EOG,random,random1,1,True,316,0.6695175438596491,
+EMG,random,random1,1,True,277,0.5922459893048128,
+EEG all,random,random1,1,True,321,0.7521290185224613,
+PSG early fusion,random,random1,1,True,321,0.7398339365552481,
+PSG + stage,random,random1,1,True,321,0.7451032573983395,
+PSG late fusion,random,random1,1,True,321,0.7443581009154779,
+"PSG + stage, late",random,random1,1,True,321,0.7584096231637215,
+Stage,random,random2,1,True,321,0.6857302533532041,
+EEG central/frontal,random,random2,1,True,321,0.7019906323185011,
+EEG posterior,random,random2,1,True,290,0.7339015151515151,
+EOG,random,random2,1,True,319,0.596865943973382,
+EMG,random,random2,1,True,291,0.5497439180537772,
+EEG all,random,random2,1,True,321,0.7354162231211412,
+PSG early fusion,random,random2,1,True,321,0.7262614434745582,
+PSG + stage,random,random2,1,True,321,0.7345646157121568,
+PSG late fusion,random,random2,1,True,321,0.7076325314030232,
+"PSG + stage, late",random,random2,1,True,321,0.7172131147540985,
+Stage,subject,subject0,1,True,346,0.7230995124113475,
+EEG central/frontal,subject,subject0,1,True,346,0.649822695035461,
+EEG posterior,subject,subject0,1,True,317,0.7122641509433962,
+EOG,subject,subject0,1,True,343,0.6322562358276644,
+EMG,subject,subject0,1,True,316,0.5693964641333062,
+EEG all,subject,subject0,1,True,346,0.6647273936170214,
+PSG early fusion,subject,subject0,1,True,346,0.6591312056737589,
+PSG + stage,subject,subject0,1,True,346,0.6812389184397163,
+PSG late fusion,subject,subject0,1,True,346,0.6797429078014183,
+"PSG + stage, late",subject,subject0,1,True,346,0.7194703014184398,
+Stage,subject,subject1,1,True,288,0.6148105625717567,
+EEG central/frontal,subject,subject1,1,True,288,0.5681096778550687,
+EEG posterior,subject,subject1,1,True,264,0.5602611315701372,
+EOG,subject,subject1,1,True,282,0.5905246559633027,
+EMG,subject,subject1,1,True,270,0.6133732075761061,
+EEG all,subject,subject1,1,True,288,0.5955966772472481,
+PSG early fusion,subject,subject1,1,True,288,0.6059971635037483,
+PSG + stage,subject,subject1,1,True,288,0.6063348416289593,
+PSG late fusion,subject,subject1,1,True,288,0.616195042885122,
+"PSG + stage, late",subject,subject1,1,True,288,0.6311204160194502,
+Stage,subject,subject2,1,True,417,0.6908688975961029,
+EEG central/frontal,subject,subject2,1,True,417,0.693556073281796,
+EEG posterior,subject,subject2,1,True,378,0.7343474426807759,
+EOG,subject,subject2,1,True,414,0.7036095577020843,
+EMG,subject,subject2,1,True,377,0.5852779358755454,
+EEG all,subject,subject2,1,True,417,0.6878110769882452,
+PSG early fusion,subject,subject2,1,True,417,0.674812030075188,
+PSG + stage,subject,subject2,1,True,417,0.6606745737583395,
+PSG late fusion,subject,subject2,1,True,417,0.7349094567404426,
+"PSG + stage, late",subject,subject2,1,True,417,0.7349094567404426,
+Stage,lolo,lolo_DeGennaro,1,True,431,0.5661324627788495,0.5
+EEG central/frontal,lolo,lolo_DeGennaro,1,True,431,0.5309393085027452,0.5216915660097479
+EEG posterior,lolo,lolo_DeGennaro,1,True,404,0.525388421143998,0.5100201305290585
+EOG,lolo,lolo_DeGennaro,1,True,431,0.460973438195578,0.4332406230133503
+EMG,lolo,lolo_DeGennaro,1,True,431,0.4723005391502201,0.4768413404777041
+EEG all,lolo,lolo_DeGennaro,1,True,431,0.568209922342583,0.5650777253049981
+PSG early fusion,lolo,lolo_DeGennaro,1,True,431,0.51516050848296,0.5018394484303575
+PSG + stage,lolo,lolo_DeGennaro,1,True,431,0.5406835831231143,0.49321587503405684
+PSG late fusion,lolo,lolo_DeGennaro,1,True,431,0.5078399366869466,0.48900077195531744
+"PSG + stage, late",lolo,lolo_DeGennaro,1,True,431,0.5377405154078252,0.48958654981382255
+Stage,lolo,lolo_LODE,1,True,140,0.6289989680082559,0.5
+EEG central/frontal,lolo,lolo_LODE,1,True,140,0.5954592363261093,0.5858024691358025
+EEG posterior,lolo,lolo_LODE,1,False,0,,
+EOG,lolo,lolo_LODE,1,True,127,0.5221378874130297,0.47299509001636664
+EMG,lolo,lolo_LODE,1,False,0,,
+EEG all,lolo,lolo_LODE,1,True,140,0.554437564499484,0.5407407407407407
+PSG early fusion,lolo,lolo_LODE,1,True,140,0.5294117647058824,0.5179012345679013
+PSG + stage,lolo,lolo_LODE,1,True,140,0.5781733746130031,0.5314814814814814
+PSG late fusion,lolo,lolo_LODE,1,True,140,0.5683694530443757,0.5555555555555556
+"PSG + stage, late",lolo,lolo_LODE,1,True,140,0.6473168214654282,0.5623456790123457
+Stage,lolo,lolo_Noreika,1,True,334,0.7114837076874407,0.5
+EEG central/frontal,lolo,lolo_Noreika,1,True,334,0.6373378677633661,0.5557698708751794
+EEG posterior,lolo,lolo_Noreika,1,True,333,0.7392340696011441,0.5935988522238165
+EOG,lolo,lolo_Noreika,1,True,334,0.5246757355267321,0.40827317073170727
+EMG,lolo,lolo_Noreika,1,True,286,0.5004563894523326,0.39531133428981347
+EEG all,lolo,lolo_Noreika,1,True,334,0.7113255298956027,0.5626410329985654
+PSG early fusion,lolo,lolo_Noreika,1,True,334,0.6514156912369502,0.4730760401721664
+PSG + stage,lolo,lolo_Noreika,1,True,334,0.7169803859538121,0.5164866571018651
+PSG late fusion,lolo,lolo_Noreika,1,True,334,0.7015185068016451,0.5215018651362984
+"PSG + stage, late",lolo,lolo_Noreika,1,True,334,0.7215279974691553,0.5215018651362984
+Stage,lolo,lolo_Oudiette,1,True,238,0.5383838383838384,0.5
+EEG central/frontal,lolo,lolo_Oudiette,1,True,238,0.6964646464646466,0.6556437389770724
+EEG posterior,lolo,lolo_Oudiette,1,True,236,0.47579001019367995,0.5704099821746881
+EOG,lolo,lolo_Oudiette,1,True,238,0.48838383838383836,0.43915343915343913
+EMG,lolo,lolo_Oudiette,1,True,238,0.39318181818181824,0.46296296296296297
+EEG all,lolo,lolo_Oudiette,1,True,238,0.6093434343434343,0.6741622574955909
+PSG early fusion,lolo,lolo_Oudiette,1,True,238,0.6088383838383838,0.687389770723104
+PSG + stage,lolo,lolo_Oudiette,1,True,238,0.5477272727272727,0.585978835978836
+PSG late fusion,lolo,lolo_Oudiette,1,True,238,0.5989898989898991,0.6344797178130512
+"PSG + stage, late",lolo,lolo_Oudiette,1,True,238,0.6353535353535354,0.6344797178130512
+Stage,lolo,lolo_TWC_USA,1,False,24,,
+EEG central/frontal,lolo,lolo_TWC_USA,1,False,24,,
+EEG posterior,lolo,lolo_TWC_USA,1,False,22,,
+EOG,lolo,lolo_TWC_USA,1,False,24,,
+EMG,lolo,lolo_TWC_USA,1,False,24,,
+EEG all,lolo,lolo_TWC_USA,1,False,24,,
+PSG early fusion,lolo,lolo_TWC_USA,1,False,24,,
+PSG + stage,lolo,lolo_TWC_USA,1,False,24,,
+PSG late fusion,lolo,lolo_TWC_USA,1,False,24,,
+"PSG + stage, late",lolo,lolo_TWC_USA,1,False,24,,
+Stage,lolo,lolo_Turku,1,False,132,,
+EEG central/frontal,lolo,lolo_Turku,1,False,132,,
+EEG posterior,lolo,lolo_Turku,1,False,131,,
+EOG,lolo,lolo_Turku,1,False,132,,
+EMG,lolo,lolo_Turku,1,False,132,,
+EEG all,lolo,lolo_Turku,1,False,132,,
+PSG early fusion,lolo,lolo_Turku,1,False,132,,
+PSG + stage,lolo,lolo_Turku,1,False,132,,
+PSG late fusion,lolo,lolo_Turku,1,False,132,,
+"PSG + stage, late",lolo,lolo_Turku,1,False,132,,
+Stage,lolo,lolo_Wamsley,1,True,304,0.645945112550108,0.5
+EEG central/frontal,lolo,lolo_Wamsley,1,True,304,0.6341658957755165,0.5051030599811087
+EEG posterior,lolo,lolo_Wamsley,1,True,301,0.5890179910044977,0.44442050138252676
+EOG,lolo,lolo_Wamsley,1,True,304,0.5179771816219549,0.560465517782591
+EMG,lolo,lolo_Wamsley,1,True,304,0.40086339808818994,0.41738614604468266
+EEG all,lolo,lolo_Wamsley,1,True,304,0.607400555041628,0.49602306614501734
+PSG early fusion,lolo,lolo_Wamsley,1,True,304,0.5619488128276288,0.4510750455872407
+PSG + stage,lolo,lolo_Wamsley,1,True,304,0.5513413506012951,0.4648218459194069
+PSG late fusion,lolo,lolo_Wamsley,1,True,304,0.6155411655874191,0.47616943043772314
+"PSG + stage, late",lolo,lolo_Wamsley,1,True,304,0.650077089115017,0.4766049705074095
+Stage,random,random0,2,True,321,0.685517351500958,
+EEG central/frontal,random,random0,2,True,321,0.6938471364700873,
+EEG posterior,random,random0,2,True,288,0.6997170781893004,
+EOG,random,random0,2,True,319,0.6141998497370398,
+EMG,random,random0,2,True,281,0.59165687426557,
+EEG all,random,random0,2,True,321,0.7138066851181605,
+PSG early fusion,random,random0,2,True,321,0.7034277198211625,
+PSG + stage,random,random0,2,True,321,0.7233872684692357,
+PSG late fusion,random,random0,2,True,321,0.6919310197998724,
+"PSG + stage, late",random,random0,2,True,321,0.7022035341707473,
+Stage,random,random1,2,True,321,0.7045188418139238,
+EEG central/frontal,random,random1,2,True,321,0.7692676176282732,
+EEG posterior,random,random1,2,True,287,0.7705479452054794,
+EOG,random,random1,2,True,319,0.7018626813948451,
+EMG,random,random1,2,True,291,0.6017884322678844,
+EEG all,random,random1,2,True,321,0.7594209069618907,
+PSG early fusion,random,random1,2,True,321,0.7568660847349372,
+PSG + stage,random,random1,2,True,321,0.7372258888652331,
+PSG late fusion,random,random1,2,True,321,0.773153076431765,
+"PSG + stage, late",random,random1,2,True,321,0.7770917606983181,
+Stage,random,random2,2,True,321,0.7065680221417926,
+EEG central/frontal,random,random2,2,True,321,0.7232275920800512,
+EEG posterior,random,random2,2,True,289,0.7320816864295125,
+EOG,random,random2,2,True,319,0.6277771814961898,
+EMG,random,random2,2,True,288,0.5902984580768976,
+EEG all,random,random2,2,True,321,0.7148711943793912,
+PSG early fusion,random,random2,2,True,321,0.7060889929742388,
+PSG + stage,random,random2,2,True,321,0.7144453906748989,
+PSG late fusion,random,random2,2,True,321,0.7143921652118375,
+"PSG + stage, late",random,random2,2,True,321,0.7268469235682352,
+Stage,subject,subject0,2,True,323,0.7811244979919678,
+EEG central/frontal,subject,subject0,2,True,323,0.7014544665147076,
+EEG posterior,subject,subject0,2,True,299,0.7330182734719598,
+EOG,subject,subject0,2,True,321,0.6894056562085727,
+EMG,subject,subject0,2,True,302,0.5853911346869094,
+EEG all,subject,subject0,2,True,323,0.7413980245305547,
+PSG early fusion,subject,subject0,2,True,323,0.7385216541843048,
+PSG + stage,subject,subject0,2,True,323,0.7571366547270162,
+PSG late fusion,subject,subject0,2,True,323,0.7362965375013567,
+"PSG + stage, late",subject,subject0,2,True,323,0.7652773255182893,
+Stage,subject,subject1,2,True,354,0.7339820686638968,
+EEG central/frontal,subject,subject1,2,True,354,0.6969604198556747,
+EEG posterior,subject,subject1,2,True,333,0.7173868523448699,
+EOG,subject,subject1,2,True,353,0.6523705004389815,
+EMG,subject,subject1,2,True,326,0.5912824389014866,
+EEG all,subject,subject1,2,True,354,0.7319046577738901,
+PSG early fusion,subject,subject1,2,True,354,0.7354034550623223,
+PSG + stage,subject,subject1,2,True,354,0.7546031051825935,
+PSG late fusion,subject,subject1,2,True,354,0.7443691231139297,
+"PSG + stage, late",subject,subject1,2,True,354,0.7663678110649464,
+Stage,subject,subject2,2,True,300,0.7452390658668685,
+EEG central/frontal,subject,subject2,2,True,300,0.614233300331955,
+EEG posterior,subject,subject2,2,True,269,0.6544657097288676,
+EOG,subject,subject2,2,True,297,0.6165158371040724,
+EMG,subject,subject2,2,True,275,0.5785347985347985,
+EEG all,subject,subject2,2,True,300,0.6464387630306913,
+PSG early fusion,subject,subject2,2,True,300,0.6466717139362879,
+PSG + stage,subject,subject2,2,True,300,0.6884281637644866,
+PSG late fusion,subject,subject2,2,True,300,0.6391008095043968,
+"PSG + stage, late",subject,subject2,2,True,300,0.6947178382155962,
+Stage,lolo,lolo_DeGennaro,2,True,431,0.5661324627788495,0.5
+EEG central/frontal,lolo,lolo_DeGennaro,2,True,431,0.5309393085027452,0.5216915660097479
+EEG posterior,lolo,lolo_DeGennaro,2,True,404,0.525388421143998,0.5100201305290585
+EOG,lolo,lolo_DeGennaro,2,True,431,0.460973438195578,0.4332406230133503
+EMG,lolo,lolo_DeGennaro,2,True,431,0.4723005391502201,0.4768413404777041
+EEG all,lolo,lolo_DeGennaro,2,True,431,0.568209922342583,0.5650777253049981
+PSG early fusion,lolo,lolo_DeGennaro,2,True,431,0.51516050848296,0.5018394484303575
+PSG + stage,lolo,lolo_DeGennaro,2,True,431,0.5406835831231143,0.49321587503405684
+PSG late fusion,lolo,lolo_DeGennaro,2,True,431,0.5078399366869466,0.48900077195531744
+"PSG + stage, late",lolo,lolo_DeGennaro,2,True,431,0.5377405154078252,0.48958654981382255
+Stage,lolo,lolo_LODE,2,True,140,0.6289989680082559,0.5
+EEG central/frontal,lolo,lolo_LODE,2,True,140,0.5954592363261093,0.5858024691358025
+EEG posterior,lolo,lolo_LODE,2,False,0,,
+EOG,lolo,lolo_LODE,2,True,127,0.5221378874130297,0.47299509001636664
+EMG,lolo,lolo_LODE,2,False,0,,
+EEG all,lolo,lolo_LODE,2,True,140,0.554437564499484,0.5407407407407407
+PSG early fusion,lolo,lolo_LODE,2,True,140,0.5294117647058824,0.5179012345679013
+PSG + stage,lolo,lolo_LODE,2,True,140,0.5781733746130031,0.5314814814814814
+PSG late fusion,lolo,lolo_LODE,2,True,140,0.5683694530443757,0.5555555555555556
+"PSG + stage, late",lolo,lolo_LODE,2,True,140,0.6473168214654282,0.5623456790123457
+Stage,lolo,lolo_Noreika,2,True,334,0.7114837076874407,0.5
+EEG central/frontal,lolo,lolo_Noreika,2,True,334,0.6373378677633661,0.5557698708751794
+EEG posterior,lolo,lolo_Noreika,2,True,333,0.7392340696011441,0.5935988522238165
+EOG,lolo,lolo_Noreika,2,True,334,0.5246757355267321,0.40827317073170727
+EMG,lolo,lolo_Noreika,2,True,286,0.5004563894523326,0.39531133428981347
+EEG all,lolo,lolo_Noreika,2,True,334,0.7113255298956027,0.5626410329985654
+PSG early fusion,lolo,lolo_Noreika,2,True,334,0.6514156912369502,0.4730760401721664
+PSG + stage,lolo,lolo_Noreika,2,True,334,0.7169803859538121,0.5164866571018651
+PSG late fusion,lolo,lolo_Noreika,2,True,334,0.7015185068016451,0.5215018651362984
+"PSG + stage, late",lolo,lolo_Noreika,2,True,334,0.7215279974691553,0.5215018651362984
+Stage,lolo,lolo_Oudiette,2,True,238,0.5383838383838384,0.5
+EEG central/frontal,lolo,lolo_Oudiette,2,True,238,0.6964646464646466,0.6556437389770724
+EEG posterior,lolo,lolo_Oudiette,2,True,236,0.47579001019367995,0.5704099821746881
+EOG,lolo,lolo_Oudiette,2,True,238,0.48838383838383836,0.43915343915343913
+EMG,lolo,lolo_Oudiette,2,True,238,0.39318181818181824,0.46296296296296297
+EEG all,lolo,lolo_Oudiette,2,True,238,0.6093434343434343,0.6741622574955909
+PSG early fusion,lolo,lolo_Oudiette,2,True,238,0.6088383838383838,0.687389770723104
+PSG + stage,lolo,lolo_Oudiette,2,True,238,0.5477272727272727,0.585978835978836
+PSG late fusion,lolo,lolo_Oudiette,2,True,238,0.5989898989898991,0.6344797178130512
+"PSG + stage, late",lolo,lolo_Oudiette,2,True,238,0.6353535353535354,0.6344797178130512
+Stage,lolo,lolo_TWC_USA,2,False,24,,
+EEG central/frontal,lolo,lolo_TWC_USA,2,False,24,,
+EEG posterior,lolo,lolo_TWC_USA,2,False,22,,
+EOG,lolo,lolo_TWC_USA,2,False,24,,
+EMG,lolo,lolo_TWC_USA,2,False,24,,
+EEG all,lolo,lolo_TWC_USA,2,False,24,,
+PSG early fusion,lolo,lolo_TWC_USA,2,False,24,,
+PSG + stage,lolo,lolo_TWC_USA,2,False,24,,
+PSG late fusion,lolo,lolo_TWC_USA,2,False,24,,
+"PSG + stage, late",lolo,lolo_TWC_USA,2,False,24,,
+Stage,lolo,lolo_Turku,2,False,132,,
+EEG central/frontal,lolo,lolo_Turku,2,False,132,,
+EEG posterior,lolo,lolo_Turku,2,False,131,,
+EOG,lolo,lolo_Turku,2,False,132,,
+EMG,lolo,lolo_Turku,2,False,132,,
+EEG all,lolo,lolo_Turku,2,False,132,,
+PSG early fusion,lolo,lolo_Turku,2,False,132,,
+PSG + stage,lolo,lolo_Turku,2,False,132,,
+PSG late fusion,lolo,lolo_Turku,2,False,132,,
+"PSG + stage, late",lolo,lolo_Turku,2,False,132,,
+Stage,lolo,lolo_Wamsley,2,True,304,0.645945112550108,0.5
+EEG central/frontal,lolo,lolo_Wamsley,2,True,304,0.6341658957755165,0.5051030599811087
+EEG posterior,lolo,lolo_Wamsley,2,True,301,0.5890179910044977,0.44442050138252676
+EOG,lolo,lolo_Wamsley,2,True,304,0.5179771816219549,0.560465517782591
+EMG,lolo,lolo_Wamsley,2,True,304,0.40086339808818994,0.41738614604468266
+EEG all,lolo,lolo_Wamsley,2,True,304,0.607400555041628,0.49602306614501734
+PSG early fusion,lolo,lolo_Wamsley,2,True,304,0.5619488128276288,0.4510750455872407
+PSG + stage,lolo,lolo_Wamsley,2,True,304,0.5513413506012951,0.4648218459194069
+PSG late fusion,lolo,lolo_Wamsley,2,True,304,0.6155411655874191,0.47616943043772314
+"PSG + stage, late",lolo,lolo_Wamsley,2,True,304,0.650077089115017,0.4766049705074095
+Stage,random,random0,3,True,321,0.7274324036619119,
+EEG central/frontal,random,random0,3,True,321,0.657866723440494,
+EEG posterior,random,random0,3,True,273,0.6741784037558683,
+EOG,random,random0,3,True,317,0.635426997245179,
+EMG,random,random0,3,True,275,0.6232968009478673,
+EEG all,random,random0,3,True,321,0.6665956993825847,
+PSG early fusion,random,random0,3,True,321,0.6774536938471365,
+PSG + stage,random,random0,3,True,321,0.7071535022354696,
+PSG late fusion,random,random0,3,True,321,0.6859165424739194,
+"PSG + stage, late",random,random0,3,True,321,0.7170002129018523,
+Stage,random,random1,3,True,321,0.7343251011283798,
+EEG central/frontal,random,random1,3,True,321,0.6894826484990421,
+EEG posterior,random,random1,3,True,284,0.7022518765638032,
+EOG,random,random1,3,True,318,0.6724119182253154,
+EMG,random,random1,3,True,286,0.5474681387582635,
+EEG all,random,random1,3,True,321,0.7151905471577603,
+PSG early fusion,random,random1,3,True,321,0.7079518841813923,
+PSG + stage,random,random1,3,True,321,0.7180647221630828,
+PSG late fusion,random,random1,3,True,321,0.698850329997871,
+"PSG + stage, late",random,random1,3,True,321,0.7251969342133278,
+Stage,random,random2,3,True,321,0.7051841601021929,
+EEG central/frontal,random,random2,3,True,321,0.7597934852033212,
+EEG posterior,random,random2,3,True,289,0.7653846153846154,
+EOG,random,random2,3,True,319,0.6510721247563352,
+EMG,random,random2,3,True,287,0.5447662936142199,
+EEG all,random,random2,3,True,321,0.7617628273365978,
+PSG early fusion,random,random2,3,True,321,0.7292420694060039,
+PSG + stage,random,random2,3,True,321,0.7311581860762187,
+PSG late fusion,random,random2,3,True,321,0.7393016819246327,
+"PSG + stage, late",random,random2,3,True,321,0.7492016180540771,
+Stage,subject,subject0,3,True,300,0.70445,
+EEG central/frontal,subject,subject0,3,True,300,0.715,
+EEG posterior,subject,subject0,3,True,264,0.7766012396694215,
+EOG,subject,subject0,3,True,300,0.67785,
+EMG,subject,subject0,3,True,269,0.642649727767695,
+EEG all,subject,subject0,3,True,300,0.7362500000000001,
+PSG early fusion,subject,subject0,3,True,300,0.7268,
+PSG + stage,subject,subject0,3,True,300,0.7208,
+PSG late fusion,subject,subject0,3,True,300,0.7644000000000001,
+"PSG + stage, late",subject,subject0,3,True,300,0.7684500000000001,
+Stage,subject,subject1,3,True,221,0.6734717416378315,
+EEG central/frontal,subject,subject1,3,True,221,0.6913494809688582,
+EEG posterior,subject,subject1,3,True,193,0.6972079589216946,
+EOG,subject,subject1,3,True,220,0.5929922264763894,
+EMG,subject,subject1,3,True,189,0.6390432098765432,
+EEG all,subject,subject1,3,True,221,0.7003460207612457,
+PSG early fusion,subject,subject1,3,True,221,0.7170703575547867,
+PSG + stage,subject,subject1,3,True,221,0.7349480968858131,
+PSG late fusion,subject,subject1,3,True,221,0.6745098039215686,
+"PSG + stage, late",subject,subject1,3,True,221,0.6945790080738177,
+Stage,subject,subject2,3,True,237,0.6772687798523666,
+EEG central/frontal,subject,subject2,3,True,237,0.5599218410768563,
+EEG posterior,subject,subject2,3,True,179,0.5747398297067171,
+EOG,subject,subject2,3,True,229,0.5775362318840581,
+EMG,subject,subject2,3,True,178,0.6058782689192317,
+EEG all,subject,subject2,3,True,237,0.6014980460269215,
+PSG early fusion,subject,subject2,3,True,237,0.6121363438992619,
+PSG + stage,subject,subject2,3,True,237,0.6504559270516717,
+PSG late fusion,subject,subject2,3,True,237,0.558076422058185,
+"PSG + stage, late",subject,subject2,3,True,237,0.6417716022579244,
+Stage,lolo,lolo_DeGennaro,3,True,431,0.5661324627788495,0.5
+EEG central/frontal,lolo,lolo_DeGennaro,3,True,431,0.5309393085027452,0.5216915660097479
+EEG posterior,lolo,lolo_DeGennaro,3,True,404,0.525388421143998,0.5100201305290585
+EOG,lolo,lolo_DeGennaro,3,True,431,0.460973438195578,0.4332406230133503
+EMG,lolo,lolo_DeGennaro,3,True,431,0.4723005391502201,0.4768413404777041
+EEG all,lolo,lolo_DeGennaro,3,True,431,0.568209922342583,0.5650777253049981
+PSG early fusion,lolo,lolo_DeGennaro,3,True,431,0.51516050848296,0.5018394484303575
+PSG + stage,lolo,lolo_DeGennaro,3,True,431,0.5406835831231143,0.49321587503405684
+PSG late fusion,lolo,lolo_DeGennaro,3,True,431,0.5078399366869466,0.48900077195531744
+"PSG + stage, late",lolo,lolo_DeGennaro,3,True,431,0.5377405154078252,0.48958654981382255
+Stage,lolo,lolo_LODE,3,True,140,0.6289989680082559,0.5
+EEG central/frontal,lolo,lolo_LODE,3,True,140,0.5954592363261093,0.5858024691358025
+EEG posterior,lolo,lolo_LODE,3,False,0,,
+EOG,lolo,lolo_LODE,3,True,127,0.5221378874130297,0.47299509001636664
+EMG,lolo,lolo_LODE,3,False,0,,
+EEG all,lolo,lolo_LODE,3,True,140,0.554437564499484,0.5407407407407407
+PSG early fusion,lolo,lolo_LODE,3,True,140,0.5294117647058824,0.5179012345679013
+PSG + stage,lolo,lolo_LODE,3,True,140,0.5781733746130031,0.5314814814814814
+PSG late fusion,lolo,lolo_LODE,3,True,140,0.5683694530443757,0.5555555555555556
+"PSG + stage, late",lolo,lolo_LODE,3,True,140,0.6473168214654282,0.5623456790123457
+Stage,lolo,lolo_Noreika,3,True,334,0.7114837076874407,0.5
+EEG central/frontal,lolo,lolo_Noreika,3,True,334,0.6373378677633661,0.5557698708751794
+EEG posterior,lolo,lolo_Noreika,3,True,333,0.7392340696011441,0.5935988522238165
+EOG,lolo,lolo_Noreika,3,True,334,0.5246757355267321,0.40827317073170727
+EMG,lolo,lolo_Noreika,3,True,286,0.5004563894523326,0.39531133428981347
+EEG all,lolo,lolo_Noreika,3,True,334,0.7113255298956027,0.5626410329985654
+PSG early fusion,lolo,lolo_Noreika,3,True,334,0.6514156912369502,0.4730760401721664
+PSG + stage,lolo,lolo_Noreika,3,True,334,0.7169803859538121,0.5164866571018651
+PSG late fusion,lolo,lolo_Noreika,3,True,334,0.7015185068016451,0.5215018651362984
+"PSG + stage, late",lolo,lolo_Noreika,3,True,334,0.7215279974691553,0.5215018651362984
+Stage,lolo,lolo_Oudiette,3,True,238,0.5383838383838384,0.5
+EEG central/frontal,lolo,lolo_Oudiette,3,True,238,0.6964646464646466,0.6556437389770724
+EEG posterior,lolo,lolo_Oudiette,3,True,236,0.47579001019367995,0.5704099821746881
+EOG,lolo,lolo_Oudiette,3,True,238,0.48838383838383836,0.43915343915343913
+EMG,lolo,lolo_Oudiette,3,True,238,0.39318181818181824,0.46296296296296297
+EEG all,lolo,lolo_Oudiette,3,True,238,0.6093434343434343,0.6741622574955909
+PSG early fusion,lolo,lolo_Oudiette,3,True,238,0.6088383838383838,0.687389770723104
+PSG + stage,lolo,lolo_Oudiette,3,True,238,0.5477272727272727,0.585978835978836
+PSG late fusion,lolo,lolo_Oudiette,3,True,238,0.5989898989898991,0.6344797178130512
+"PSG + stage, late",lolo,lolo_Oudiette,3,True,238,0.6353535353535354,0.6344797178130512
+Stage,lolo,lolo_TWC_USA,3,False,24,,
+EEG central/frontal,lolo,lolo_TWC_USA,3,False,24,,
+EEG posterior,lolo,lolo_TWC_USA,3,False,22,,
+EOG,lolo,lolo_TWC_USA,3,False,24,,
+EMG,lolo,lolo_TWC_USA,3,False,24,,
+EEG all,lolo,lolo_TWC_USA,3,False,24,,
+PSG early fusion,lolo,lolo_TWC_USA,3,False,24,,
+PSG + stage,lolo,lolo_TWC_USA,3,False,24,,
+PSG late fusion,lolo,lolo_TWC_USA,3,False,24,,
+"PSG + stage, late",lolo,lolo_TWC_USA,3,False,24,,
+Stage,lolo,lolo_Turku,3,False,132,,
+EEG central/frontal,lolo,lolo_Turku,3,False,132,,
+EEG posterior,lolo,lolo_Turku,3,False,131,,
+EOG,lolo,lolo_Turku,3,False,132,,
+EMG,lolo,lolo_Turku,3,False,132,,
+EEG all,lolo,lolo_Turku,3,False,132,,
+PSG early fusion,lolo,lolo_Turku,3,False,132,,
+PSG + stage,lolo,lolo_Turku,3,False,132,,
+PSG late fusion,lolo,lolo_Turku,3,False,132,,
+"PSG + stage, late",lolo,lolo_Turku,3,False,132,,
+Stage,lolo,lolo_Wamsley,3,True,304,0.645945112550108,0.5
+EEG central/frontal,lolo,lolo_Wamsley,3,True,304,0.6341658957755165,0.5051030599811087
+EEG posterior,lolo,lolo_Wamsley,3,True,301,0.5890179910044977,0.44442050138252676
+EOG,lolo,lolo_Wamsley,3,True,304,0.5179771816219549,0.560465517782591
+EMG,lolo,lolo_Wamsley,3,True,304,0.40086339808818994,0.41738614604468266
+EEG all,lolo,lolo_Wamsley,3,True,304,0.607400555041628,0.49602306614501734
+PSG early fusion,lolo,lolo_Wamsley,3,True,304,0.5619488128276288,0.4510750455872407
+PSG + stage,lolo,lolo_Wamsley,3,True,304,0.5513413506012951,0.4648218459194069
+PSG late fusion,lolo,lolo_Wamsley,3,True,304,0.6155411655874191,0.47616943043772314
+"PSG + stage, late",lolo,lolo_Wamsley,3,True,304,0.650077089115017,0.4766049705074095
+Stage,random,random0,4,True,321,0.7083776878858846,
+EEG central/frontal,random,random0,4,True,321,0.6816052799659358,
+EEG posterior,random,random0,4,True,285,0.7293706293706294,
+EOG,random,random0,4,True,319,0.6583664269614683,
+EMG,random,random0,4,True,282,0.5646650468587296,
+EEG all,random,random0,4,True,321,0.6996487119437939,
+PSG early fusion,random,random0,4,True,321,0.7014051522248242,
+PSG + stage,random,random0,4,True,321,0.7244517777304663,
+PSG late fusion,random,random0,4,True,321,0.7090696189056844,
+"PSG + stage, late",random,random0,4,True,321,0.7276985309772195,
+Stage,random,random1,4,True,321,0.7073664040877156,
+EEG central/frontal,random,random1,4,True,321,0.7091760698318076,
+EEG posterior,random,random1,4,True,281,0.746322994029416,
+EOG,random,random1,4,True,317,0.6708539944903581,
+EMG,random,random1,4,True,281,0.6114672364672364,
+EEG all,random,random1,4,True,321,0.7285501383862041,
+PSG early fusion,random,random1,4,True,321,0.7167873110496061,
+PSG + stage,random,random1,4,True,321,0.732488822652757,
+PSG late fusion,random,random1,4,True,321,0.726527570789866,
+"PSG + stage, late",random,random1,4,True,321,0.7459016393442622,
+Stage,random,random2,4,True,321,0.7058228656589313,
+EEG central/frontal,random,random2,4,True,321,0.7043325526932085,
+EEG posterior,random,random2,4,True,285,0.6993006993006994,
+EOG,random,random2,4,True,318,0.6296759460635059,
+EMG,random,random2,4,True,285,0.5865116279069768,
+EEG all,random,random2,4,True,321,0.7153502235469448,
+PSG early fusion,random,random2,4,True,321,0.7163082818820524,
+PSG + stage,random,random2,4,True,321,0.7170002129018522,
+PSG late fusion,random,random2,4,True,321,0.7072599531615925,
+"PSG + stage, late",random,random2,4,True,321,0.7201405152224826,
+Stage,subject,subject0,4,True,367,0.7009054149085795,
+EEG central/frontal,subject,subject0,4,True,367,0.6755889592123768,
+EEG posterior,subject,subject0,4,True,333,0.6789251844046365,
+EOG,subject,subject0,4,True,366,0.5615489789617606,
+EMG,subject,subject0,4,True,329,0.49293960008245724,
+EEG all,subject,subject0,4,True,367,0.6921149789029536,
+PSG early fusion,subject,subject0,4,True,367,0.6762482419127989,
+PSG + stage,subject,subject0,4,True,367,0.6877197609001408,
+PSG late fusion,subject,subject0,4,True,367,0.677654711673699,
+"PSG + stage, late",subject,subject0,4,True,367,0.6940928270042195,
+Stage,subject,subject1,4,True,294,0.8148479427549195,
+EEG central/frontal,subject,subject1,4,True,294,0.809425313059034,
+EEG posterior,subject,subject1,4,True,265,0.8181052631578947,
+EOG,subject,subject1,4,True,288,0.7267740429505135,
+EMG,subject,subject1,4,True,257,0.6827102134364705,
+EEG all,subject,subject1,4,True,294,0.8297182468694096,
+PSG early fusion,subject,subject1,4,True,294,0.8268671735241503,
+PSG + stage,subject,subject1,4,True,294,0.8265876565295168,
+PSG late fusion,subject,subject1,4,True,294,0.840339892665474,
+"PSG + stage, late",subject,subject1,4,True,294,0.8545952593917711,
+Stage,subject,subject2,4,True,327,0.6508311688311688,
+EEG central/frontal,subject,subject2,4,True,327,0.6589090909090909,
+EEG posterior,subject,subject2,4,True,308,0.679764720150385,
+EOG,subject,subject2,4,True,327,0.5409350649350649,
+EMG,subject,subject2,4,True,307,0.5940146154738429,
+EEG all,subject,subject2,4,True,327,0.6683636363636364,
+PSG early fusion,subject,subject2,4,True,327,0.6627532467532468,
+PSG + stage,subject,subject2,4,True,327,0.6817142857142857,
+PSG late fusion,subject,subject2,4,True,327,0.6536623376623376,
+"PSG + stage, late",subject,subject2,4,True,327,0.6652467532467533,
+Stage,lolo,lolo_DeGennaro,4,True,431,0.5661324627788495,0.5
+EEG central/frontal,lolo,lolo_DeGennaro,4,True,431,0.5309393085027452,0.5216915660097479
+EEG posterior,lolo,lolo_DeGennaro,4,True,404,0.525388421143998,0.5100201305290585
+EOG,lolo,lolo_DeGennaro,4,True,431,0.460973438195578,0.4332406230133503
+EMG,lolo,lolo_DeGennaro,4,True,431,0.4723005391502201,0.4768413404777041
+EEG all,lolo,lolo_DeGennaro,4,True,431,0.568209922342583,0.5650777253049981
+PSG early fusion,lolo,lolo_DeGennaro,4,True,431,0.51516050848296,0.5018394484303575
+PSG + stage,lolo,lolo_DeGennaro,4,True,431,0.5406835831231143,0.49321587503405684
+PSG late fusion,lolo,lolo_DeGennaro,4,True,431,0.5078399366869466,0.48900077195531744
+"PSG + stage, late",lolo,lolo_DeGennaro,4,True,431,0.5377405154078252,0.48958654981382255
+Stage,lolo,lolo_LODE,4,True,140,0.6289989680082559,0.5
+EEG central/frontal,lolo,lolo_LODE,4,True,140,0.5954592363261093,0.5858024691358025
+EEG posterior,lolo,lolo_LODE,4,False,0,,
+EOG,lolo,lolo_LODE,4,True,127,0.5221378874130297,0.47299509001636664
+EMG,lolo,lolo_LODE,4,False,0,,
+EEG all,lolo,lolo_LODE,4,True,140,0.554437564499484,0.5407407407407407
+PSG early fusion,lolo,lolo_LODE,4,True,140,0.5294117647058824,0.5179012345679013
+PSG + stage,lolo,lolo_LODE,4,True,140,0.5781733746130031,0.5314814814814814
+PSG late fusion,lolo,lolo_LODE,4,True,140,0.5683694530443757,0.5555555555555556
+"PSG + stage, late",lolo,lolo_LODE,4,True,140,0.6473168214654282,0.5623456790123457
+Stage,lolo,lolo_Noreika,4,True,334,0.7114837076874407,0.5
+EEG central/frontal,lolo,lolo_Noreika,4,True,334,0.6373378677633661,0.5557698708751794
+EEG posterior,lolo,lolo_Noreika,4,True,333,0.7392340696011441,0.5935988522238165
+EOG,lolo,lolo_Noreika,4,True,334,0.5246757355267321,0.40827317073170727
+EMG,lolo,lolo_Noreika,4,True,286,0.5004563894523326,0.39531133428981347
+EEG all,lolo,lolo_Noreika,4,True,334,0.7113255298956027,0.5626410329985654
+PSG early fusion,lolo,lolo_Noreika,4,True,334,0.6514156912369502,0.4730760401721664
+PSG + stage,lolo,lolo_Noreika,4,True,334,0.7169803859538121,0.5164866571018651
+PSG late fusion,lolo,lolo_Noreika,4,True,334,0.7015185068016451,0.5215018651362984
+"PSG + stage, late",lolo,lolo_Noreika,4,True,334,0.7215279974691553,0.5215018651362984
+Stage,lolo,lolo_Oudiette,4,True,238,0.5383838383838384,0.5
+EEG central/frontal,lolo,lolo_Oudiette,4,True,238,0.6964646464646466,0.6556437389770724
+EEG posterior,lolo,lolo_Oudiette,4,True,236,0.47579001019367995,0.5704099821746881
+EOG,lolo,lolo_Oudiette,4,True,238,0.48838383838383836,0.43915343915343913
+EMG,lolo,lolo_Oudiette,4,True,238,0.39318181818181824,0.46296296296296297
+EEG all,lolo,lolo_Oudiette,4,True,238,0.6093434343434343,0.6741622574955909
+PSG early fusion,lolo,lolo_Oudiette,4,True,238,0.6088383838383838,0.687389770723104
+PSG + stage,lolo,lolo_Oudiette,4,True,238,0.5477272727272727,0.585978835978836
+PSG late fusion,lolo,lolo_Oudiette,4,True,238,0.5989898989898991,0.6344797178130512
+"PSG + stage, late",lolo,lolo_Oudiette,4,True,238,0.6353535353535354,0.6344797178130512
+Stage,lolo,lolo_TWC_USA,4,False,24,,
+EEG central/frontal,lolo,lolo_TWC_USA,4,False,24,,
+EEG posterior,lolo,lolo_TWC_USA,4,False,22,,
+EOG,lolo,lolo_TWC_USA,4,False,24,,
+EMG,lolo,lolo_TWC_USA,4,False,24,,
+EEG all,lolo,lolo_TWC_USA,4,False,24,,
+PSG early fusion,lolo,lolo_TWC_USA,4,False,24,,
+PSG + stage,lolo,lolo_TWC_USA,4,False,24,,
+PSG late fusion,lolo,lolo_TWC_USA,4,False,24,,
+"PSG + stage, late",lolo,lolo_TWC_USA,4,False,24,,
+Stage,lolo,lolo_Turku,4,False,132,,
+EEG central/frontal,lolo,lolo_Turku,4,False,132,,
+EEG posterior,lolo,lolo_Turku,4,False,131,,
+EOG,lolo,lolo_Turku,4,False,132,,
+EMG,lolo,lolo_Turku,4,False,132,,
+EEG all,lolo,lolo_Turku,4,False,132,,
+PSG early fusion,lolo,lolo_Turku,4,False,132,,
+PSG + stage,lolo,lolo_Turku,4,False,132,,
+PSG late fusion,lolo,lolo_Turku,4,False,132,,
+"PSG + stage, late",lolo,lolo_Turku,4,False,132,,
+Stage,lolo,lolo_Wamsley,4,True,304,0.645945112550108,0.5
+EEG central/frontal,lolo,lolo_Wamsley,4,True,304,0.6341658957755165,0.5051030599811087
+EEG posterior,lolo,lolo_Wamsley,4,True,301,0.5890179910044977,0.44442050138252676
+EOG,lolo,lolo_Wamsley,4,True,304,0.5179771816219549,0.560465517782591
+EMG,lolo,lolo_Wamsley,4,True,304,0.40086339808818994,0.41738614604468266
+EEG all,lolo,lolo_Wamsley,4,True,304,0.607400555041628,0.49602306614501734
+PSG early fusion,lolo,lolo_Wamsley,4,True,304,0.5619488128276288,0.4510750455872407
+PSG + stage,lolo,lolo_Wamsley,4,True,304,0.5513413506012951,0.4648218459194069
+PSG late fusion,lolo,lolo_Wamsley,4,True,304,0.6155411655874191,0.47616943043772314
+"PSG + stage, late",lolo,lolo_Wamsley,4,True,304,0.650077089115017,0.4766049705074095

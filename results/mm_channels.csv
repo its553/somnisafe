@@ -1,0 +1,11 @@
+dataset,lab,_eog_chs,_emg_chs,_post_n,mm__eog_proxy
+DATA1,Noreika,E1+E2,SM-M2,8,0.0
+Dream_YoungAdults,DeGennaro,EOG,EMG,5,0.0
+LODE,LODE,EEG F8-F7,,0,1.0
+Multiple_awakenings,DeGennaro,EOG1+EOG2,EMG1+EMG2,8,0.0
+Noreika_Motor_tDCS,Noreika,Eh1+Eh2,,5,0.0
+Older_adults,DeGennaro,EOG1+,EMG1+,5,0.0
+Oudiette_N1Data,Oudiette,EOG G+EOG D,EMG 1-EMG 2,1,0.0
+REM_Turku,Turku,EOG-HL+EOG-HR,EMG,8,0.0
+TWC_USA,TWC_USA,R-HEOG,EMG,6,0.0
+Zhang_and_Wamsley_2019,Wamsley,LOC-A2+ROC-A1,EMG 1-2,14,0.0

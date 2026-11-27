@@ -1,6 +1,6 @@
-# Somnisafe: cross-lab dream detection with conformal abstention
+# Somnisafe: multimodal cross-lab dream detection with closed-loop abstention
 
-Code and paper for *Knowing When Not to Act: Cross-Lab Dream Detection with Conformal Abstention*
+Code and paper for *Knowing When Not to Act: Multimodal Dream Detection and Closed-Loop Abstention Under Site Shift*
 (target: IEEE ICMI 2027, deadline 15 Dec 2026). Uses the openly downloadable subsets of the
 DREAM database (Wong et al., Nature Communications 16:7495, 2025; CC BY 4.0).
 
@@ -39,13 +39,13 @@ z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.pa
 
 ## ICMI 2027 submission checklist (from icmiconf.com/author.html, checked 2026-11-24)
 
-- [x] IEEE conference template (IEEEtran `conference`), 5 pages incl. references (extra pages $25 each)
+- [x] IEEE conference template (IEEEtran `conference`); currently 6 pages incl. references = 1 extra page ($25 at registration)
 - [x] Index terms, PDF output
 - [ ] Author names, affiliations, e-mails in `paper/main.tex` (marked `TODO(authors)`)
 - [ ] Edit the "Use of AI Tools" statement so it is accurate (ICMI requires AI-use disclosure)
 - [ ] Create the anonymised code link cited in the paper: sign in at https://anonymous.4open.science
       with GitHub, anonymise `its553/somnisafe` with the ID `somnisafe-icmi27`, check the link works
-- [ ] Topic: submit under "Cybersecurity and Trustworthy Computing" if CMT asks for a topic area
+- [ ] Topic: "Brain–Computer Interfaces" / "Cybersecurity and Trustworthy Computing" if CMT asks for a topic area
 - [ ] Paper size: IEEEtran defaults to US letter; ICMI's Word template is A4 — ask info@icmiconf.com if unsure
 - [ ] Submit PDF on CMT (https://cmt3.research.microsoft.com/ICMI2027) by 15 Dec 2026
 - [ ] Similarity report must stay under 15%
@@ -62,9 +62,28 @@ z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.pa
 | `detect_extra.py [--cnn]` | `results/detect_extra.csv` (stage only, EEG, stage + EEG, strict labels), `detect_cnn.csv` |
 | `revision.py [--model cnn] [--labels strict] [--stage]` | `results/rev_<tag>_decisions.parquet`, `rev_<tag>_auroc.csv` |
 | `rev_analysis.py --tag <tag>` | `rev_<tag>_summary.csv` (bootstrap CIs, ratio R), `_paired.csv`, `_perlab.csv`, `_budget.csv` |
-| `make_rev_figures.py` | `paper/figures/rev_fig1_detection.pdf`, `rev_fig2_gates.pdf` (figures used in the paper) |
+| `make_rev_figures.py` | `rev_fig1_detection.pdf`, `rev_fig2_gates.pdf` (EEG-only revision figures) |
+| `build_mm_cache.py` | `data/cache/features_mm_w30.parquet` (+ posterior EEG, EOG, chin EMG), `results/mm_channels.csv` |
+| `mm_detect.py` | `results/mm_detect.csv`, `mm_transfer.csv` (AUROC per modality, within-stage, lab ID) |
+| `revision.py --features ...mm... --model late --stage` | gates incl. LTT, subject LTT, WCS, LORD++, feedback gate |
+| `site_analysis.py --tag mm_late_all_stage` | `site_*_guarantees.csv` (per site), `_matched.csv` (matched act rate), `_budget_rule.csv` |
+| `revision.py ... --synth-delta d`, `synth_analysis.py` | semi-synthetic marker experiment, `results/synth_summary.csv` |
+| `certify_budget.py` | `results/certify_budget.csv` (labelled awakenings needed for an LTT certificate) |
+| `make_mm_figures.py` | `paper/figures/mm_fig1_modalities.pdf`, `mm_fig2_gates.pdf` (figures used in the paper) |
 
-### Revision experiment (the paper's main analysis)
+### Multimodal experiment (the paper's main analysis)
+
+`build_mm_cache.py` adds posterior EEG (O/P electrodes), EOG (left-minus-right horizontal
+derivation, or one channel; F8-F7 as a proxy for the LODE headband) and chin EMG to the same
+1,603 windows; missing modalities stay NaN. The main detector is late fusion (`--model late`):
+one logistic model per modality plus stage, log-odds averaged over the modalities present.
+New gates (`src/somnisafe/selection.py`): `ltt_threshold` (Learn-then-Test, binomial p-values,
+fixed-sequence), `ltt_subject_threshold` (one awakening per subject),
+`weighted_conformal_selection` (Jin & Candes WCS with heterogeneous pruning), `lord_pp`
+(online FDR) and `feedback_gate` (closed-loop threshold update after each action; deterministic
+bound wrong - eps*acts <= (1 + eta - theta0)/eta).
+
+### Revision experiment (EEG only)
 
 `revision.py` evaluates 17 gates on the *same* model and the *same* test subjects per seed and
 held-out lab: other-lab calibration (split/Mondrian CP, tuned threshold, conformal selection with
@@ -97,6 +116,6 @@ Gate metrics in the paper are pooled over held-out labs (total wrong triggers / 
 
 `paper/main.tex` + `paper/refs.bib` (IEEEtran). 
 Figures are copied to `paper/figures/` by `make_figures.py`, so the `paper/` folder is
-self-contained. `paper/main.pdf` is the compiled draft (5 pages incl. references, US letter), built with
+self-contained. `paper/main.pdf` is the compiled draft (6 pages incl. references, US letter), built with
 Tectonic 0.17 (`tectonic -X compile paper/main.tex`). `somnisafe_paper_overleaf.zip` holds
 `main.tex`, `refs.bib` and `figures/` for upload to Overleaf (New Project → Upload Project).

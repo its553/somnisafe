@@ -1,0 +1,28 @@
+seed 0 done
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+                     random  subject    lab  lab_sd  lab_within_stage  lab_id_bacc  drop_random_to_lab
+EEG all               0.722    0.682  0.610     0.0             0.568        0.780               0.112
+EEG central/frontal   0.709    0.662  0.619     0.0             0.565        0.790               0.090
+EEG posterior         0.726    0.686  0.582     0.0             0.530        0.645               0.143
+EMG                   0.587    0.600  0.442     0.0             0.438        0.643               0.146
+EOG                   0.644    0.621  0.503     0.0             0.463        0.669               0.142
+PSG + stage           0.728    0.696  0.587     0.0             0.518        0.913               0.141
+PSG + stage, late     0.733    0.710  0.638     0.0             0.537          NaN               0.094
+PSG early fusion      0.716    0.682  0.573     0.0             0.526        0.900               0.142
+PSG late fusion       0.716    0.684  0.598     0.0             0.535          NaN               0.118
+Stage                 0.709    0.704  0.618     0.0             0.500        0.450               0.091
+fold                 lolo_DeGennaro  lolo_LODE  lolo_Noreika  lolo_Oudiette  lolo_Wamsley
+set                                                                                      
+EEG all                        0.57       0.55          0.71           0.61          0.61
+EEG central/frontal            0.53       0.60          0.64           0.70          0.63
+EEG posterior                  0.53        NaN          0.74           0.48          0.59
+EMG                            0.47        NaN          0.50           0.39          0.40
+EOG                            0.46       0.52          0.52           0.49          0.52
+PSG + stage                    0.54       0.58          0.72           0.55          0.55
+PSG + stage, late              0.54       0.65          0.72           0.64          0.65
+PSG early fusion               0.52       0.53          0.65           0.61          0.56
+PSG late fusion                0.51       0.57          0.70           0.60          0.62
+Stage                          0.57       0.63          0.71           0.54          0.65

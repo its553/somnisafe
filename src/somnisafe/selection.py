@@ -124,3 +124,117 @@ def platt(p1_cal: np.ndarray, y_cal: np.ndarray, p1_test: np.ndarray) -> np.ndar
         return np.full(len(p1_test), (y_cal.sum() + 1) / (len(y_cal) + 2))
     m = LogisticRegression(C=1.0).fit(_logit(p1_cal)[:, None], y_cal)
     return m.predict_proba(_logit(p1_test)[:, None])[:, 1]
+
+
+# --------------------------------------------------------------------------------------
+# Gates with high-probability or deterministic guarantees (multimodal revision)
+# --------------------------------------------------------------------------------------
+def ltt_threshold(s_cal: np.ndarray, y_cal: np.ndarray, eps: float, delta: float = 0.1,
+                  grid: np.ndarray | None = None) -> float:
+    """Learn-then-Test (Angelopoulos et al., 2025) with fixed-sequence testing over thresholds
+    from strict to lenient, and a binomial-tail p-value for H_t: P(no dream | s >= t) > eps
+    (selective risk, as in SGR, Geifman & El-Yaniv, 2017). With prob. >= 1 - delta over the
+    calibration draw, the returned threshold has selective risk <= eps. inf = never act."""
+    from scipy.stats import binom
+    s_cal, y_cal = np.asarray(s_cal, float), np.asarray(y_cal)
+    grid = np.quantile(s_cal, np.linspace(0.99, 0.0, 100)) if grid is None else grid
+    best = np.inf
+    for t in grid:  # decreasing thresholds
+        acc = s_cal >= t
+        n = int(acc.sum())
+        if n == 0:
+            continue
+        k = int((acc & (y_cal == 0)).sum())
+        if binom.cdf(k, n, eps) <= delta:
+            best = t
+        else:
+            break
+    return best
+
+
+def ltt_subject_threshold(s_cal, y_cal, subj_cal, eps, delta=0.1, seed=0) -> float:
+    """Subject-level LTT: one random awakening per calibration subject, so calibration points
+    are i.i.d. across subjects even when subjects contribute many awakenings."""
+    rng = np.random.default_rng(seed)
+    subj_cal = np.asarray(subj_cal)
+    pick = np.array([rng.choice(np.flatnonzero(subj_cal == s)) for s in np.unique(subj_cal)])
+    return ltt_threshold(np.asarray(s_cal)[pick], np.asarray(y_cal)[pick], eps, delta)
+
+
+def weighted_conformal_selection(s_cal, y_cal, s_test, eps, w_cal, w_test, seed=0) -> np.ndarray:
+    """Weighted conformal selection (Jin & Candes, 2025) with heterogeneous pruning. Plain
+    BH on weighted conformal p-values is not guaranteed (the p-values are not PRDS); WCS
+    computes, for each test point j, auxiliary p-values in which j's weight replaces the
+    others', then prunes the first-step selection with independent uniforms."""
+    s_cal, s_test = np.asarray(s_cal, float), np.asarray(s_test, float)
+    w_cal, w_test = np.asarray(w_cal, float), np.asarray(w_test, float)
+    m = len(s_test)
+    if m == 0:
+        return np.zeros(0, bool)
+    null = np.asarray(y_cal) == 0
+    sn, wn = s_cal[null], w_cal[null]
+    order = np.argsort(sn)
+    sn, wn = sn[order], wn[order]
+    tail = np.r_[np.cumsum(wn[::-1])[::-1], 0.0]
+    base = tail[np.searchsorted(sn, s_test, side="left")]       # sum_{null, s_i >= s_l} w_i
+    W = w_cal.sum()
+    p = (base + w_test) / (W + w_test)
+    # aux[j, l] = (base_l + w_j 1{s_j >= s_l}) / (W + w_j)
+    aux = (base[None, :] + w_test[:, None] * (s_test[:, None] >= s_test[None, :])) / (W + w_test[:, None])
+    np.fill_diagonal(aux, 0.0)  # p_j^{(j)} is set to 0 in the BH step for j
+    r_hat = np.zeros(m, int)
+    ks = np.arange(1, m + 1)
+    for j in range(m):
+        srt = np.sort(aux[j])
+        ok = np.flatnonzero(srt <= eps * ks / m)
+        r_hat[j] = ok.max() + 1 if ok.size else 1
+    first = np.flatnonzero(p <= eps * r_hat / m)
+    sel = np.zeros(m, bool)
+    if first.size == 0:
+        return sel
+    xi = np.random.default_rng(seed).uniform(size=first.size)
+    v = xi * r_hat[first]
+    r_star = 0
+    for r in range(first.size, 0, -1):
+        if (v <= r).sum() >= r:
+            r_star = r
+            break
+    sel[first[v <= r_star]] = True
+    return sel
+
+
+def lord_pp(pvals: np.ndarray, alpha: float, w0: float | None = None) -> np.ndarray:
+    """LORD++ online FDR control (Javanmard & Montanari, 2018; Ramdas et al., 2017): decisions
+    are made one awakening at a time, in stream order, without seeing future p-values."""
+    p = np.asarray(pvals, float)
+    T = len(p)
+    w0 = alpha / 2 if w0 is None else w0
+    j = np.arange(1, T + 2)
+    g = np.log(np.maximum(j, 2)) / (j * np.exp(np.sqrt(np.log(np.maximum(j, 1)))))
+    g = g / g.sum() * 0.999  # gamma_1, gamma_2, ...
+    rej, taus = np.zeros(T, bool), []
+    for t in range(1, T + 1):
+        a = g[t - 1] * w0
+        if taus:
+            a += (alpha - w0) * g[t - taus[0] - 1]
+            a += alpha * sum(g[t - tj - 1] for tj in taus[1:])
+        if p[t - 1] <= a:
+            rej[t - 1] = True
+            taus.append(t)
+    return rej
+
+
+def feedback_gate(s_stream: np.ndarray, y_stream: np.ndarray, eps: float, theta0: float,
+                  eta: float = 0.05) -> np.ndarray:
+    """Closed-loop feedback gate. Act when s >= theta; after each action the dream report
+    arrives and theta += eta * (1{no dream} - eps). No label is used when the gate abstains.
+    Because actions stop once theta > 1, theta <= 1 + eta, so for ANY sequence (no
+    exchangeability, any site shift):  wrong - eps * acts <= (1 + eta - theta0) / eta."""
+    s, y = np.asarray(s_stream, float), np.asarray(y_stream)
+    th = min(float(theta0), 1.0 + eta)
+    act = np.zeros(len(s), bool)
+    for t in range(len(s)):
+        if s[t] >= th:
+            act[t] = True
+            th += eta * ((y[t] == 0) - eps)
+    return act

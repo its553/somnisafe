@@ -35,4 +35,19 @@ run detect_cnn    $PY scripts/detect_extra.py --cnn --seeds 3 --max-folds 1
 run rev_cnn       $PY scripts/revision.py --model cnn --seeds 3 --fracs 0.3 --no-retrain
 run ana_cnn       $PY scripts/rev_analysis.py --tag cnn_all
 run rev_figs      $PY scripts/make_rev_figures.py
+# multimodal revision: posterior EEG, EOG, EMG; certified, online and feedback gates
+run mm_cache      $PY scripts/build_mm_cache.py --jobs 8
+run mm_detect     $PY scripts/mm_detect.py
+FEAT=data/cache/features_mm_w30.parquet
+run rev_mm_late   $PY scripts/revision.py --features $FEAT --model late --stage
+run rev_mm_early  $PY scripts/revision.py --features $FEAT --model logreg --stage --fracs 0.3 --no-retrain
+run rev_mm_cf     $PY scripts/revision.py --features $FEAT --model late --stage --modalities cf --fracs 0.3 --no-retrain
+for d in 0 0.25 0.5 0.75 1 1.5 2; do
+  run synth_$d    $PY scripts/revision.py --features $FEAT --model logreg --stage --modalities cf --fracs 0.3 --no-retrain --synth-delta $d
+done
+for t in mm_late_all_stage mm_logreg_all_stage mm_late_all_stage_cf; do run ana_$t $PY scripts/rev_analysis.py --tag $t; done
+run site_mm       $PY scripts/site_analysis.py --tag mm_late_all_stage
+run synth_ana     $PY scripts/synth_analysis.py
+run certify       $PY scripts/certify_budget.py
+run mm_figs       $PY scripts/make_mm_figures.py
 stage "ALL_DONE"

@@ -34,11 +34,15 @@ from run_detection import META, risk_threshold  # noqa: E402
 from somnisafe.conformal import SplitConformal, gate_decision  # noqa: E402
 from somnisafe.models import fit_predict  # noqa: E402
 from somnisafe.records import annotate  # noqa: E402
-from somnisafe.selection import (bbse_prior, conformal_selection, density_ratio,  # noqa: E402
-                                 em_prior, platt, prior_shift, weighted_split_sets)
+from somnisafe.selection import (bbse_prior, conformal_pvalues, conformal_selection,  # noqa: E402
+                                 density_ratio, em_prior, feedback_gate, lord_pp, ltt_subject_threshold,
+                                 ltt_threshold, platt, prior_shift, weighted_conformal_selection,
+                                 weighted_split_sets)
 
 EPS = [0.05, 0.10]
-EXTRA = ["experience", "file"]
+EXTRA = ["experience", "file", "mm__eog_proxy"]
+DELTA = 0.1  # LTT failure probability
+ETA = 0.05  # feedback-gate step size, fixed a priori
 
 
 def load(args):
@@ -51,13 +55,40 @@ def load(args):
         keep = (df.experience != "without recall").to_numpy()
         df, win = df[keep].reset_index(drop=True), (win[keep] if win is not None else None)
     feat = [c for c in df.columns if c not in META + EXTRA]
+    if getattr(args, "modalities", "all") == "cf":
+        feat = [c for c in feat if c.startswith(("central__", "frontal__"))]
     X = df[feat].to_numpy(float)
     if args.stage:
         X = np.c_[X, pd.get_dummies(df["stage"]).to_numpy(float)]
+    if args.synth_delta is not None:
+        X = np.c_[X, synthetic_marker(df, args.synth_delta)]
     return df, X, win
 
 
-def make_predictor(args, X, y, win):
+def synthetic_marker(df, delta, seed=12345):
+    """Semi-synthetic within-stage signal: z = a_lab + b_lab * (delta * y + N(0, 1)).
+    Independent of stage given the label, so its AUROC within every stage is
+    Phi(delta / sqrt(2)); a_lab ~ N(0, 0.5) and b_lab ~ U(0.7, 1.3) add a site shift."""
+    rng = np.random.default_rng(seed)
+    labs = df["lab"].astype(str).to_numpy()
+    a = {l: rng.normal(0, 0.5) for l in sorted(set(labs))}
+    b = {l: rng.uniform(0.7, 1.3) for l in sorted(set(labs))}
+    noise = rng.normal(0, 1, len(df))
+    y = df["label"].to_numpy(float)
+    return np.array([a[l] + b[l] * (delta * yy + e) for l, yy, e in zip(labs, y, noise)])
+
+
+def make_predictor(args, X, y, win, df=None):
+    if args.model == "late":  # one logistic model per modality (+ stage), logits averaged
+        from mm_detect import late_fusion, modality_columns
+        mods = modality_columns(df)
+        if args.modalities == "cf":
+            mods = {k: v for k, v in mods.items() if k == "EEG central/frontal"}
+        avail = {m: df[c].notna().any(axis=1).to_numpy() for m, c in mods.items()}
+
+        def pred(tr, evals, seed):
+            return [late_fusion(df, mods, avail, tr, e, y, seed, with_stage=True) for e in evals]
+        return pred
     if args.model == "cnn":
         from somnisafe.cnn import fit_predict_cnn
 
@@ -70,8 +101,12 @@ def make_predictor(args, X, y, win):
     return pred
 
 
-def gates(p_srccal, y_srccal, p_loc, y_loc, p_te, w_srccal, w_te, eps):
-    """All decisions for one level eps. Returns {policy: bool array over test}."""
+def gates(p_srccal, y_srccal, p_loc, y_loc, p_te, w_srccal, w_te, eps,
+          subj_srccal=None, subj_loc=None, y_te=None, order=None, seed=0):
+    """All decisions for one level eps. Returns {policy: bool array over test}.
+    Online gates see the test awakenings in stream `order` (subjects in random order, each
+    subject's awakenings in recording order); the feedback gate uses a test label only after
+    it has acted on that awakening (the dream report collected when the sleeper is woken)."""
     P = lambda p: np.c_[1 - p, p]  # noqa: E731
     out = {}
     for mond in (False, True):
@@ -95,6 +130,23 @@ def gates(p_srccal, y_srccal, p_loc, y_loc, p_te, w_srccal, w_te, eps):
         cp = SplitConformal(eps, mond).fit(P(p_loc), y_loc)
         out[f"local|{'MCP' if mond else 'SCP'}"] = gate_decision(cp.predict_sets(P(p_te)), 1)
     out["local|CS"] = conformal_selection(p_loc, y_loc, p_te, eps)
+    if subj_srccal is None:
+        return out
+    # high-probability and online gates
+    out["other|LTT"] = p_te >= ltt_threshold(p_srccal, y_srccal, eps, DELTA)
+    out["local|LTT"] = p_te >= ltt_threshold(p_loc, y_loc, eps, DELTA)
+    out["local|LTT-subj"] = p_te >= ltt_subject_threshold(p_loc, y_loc, subj_loc, eps, DELTA, seed)
+    out["free|WCS"] = weighted_conformal_selection(p_srccal, y_srccal, p_te, eps, w_srccal, w_te, seed)
+    inv = np.argsort(order)
+    for name, (sc, yc) in {"other": (p_srccal, y_srccal), "local": (p_loc, y_loc)}.items():
+        pv = conformal_pvalues(sc, yc, p_te)
+        out[f"{name}|LORD"] = lord_pp(pv[order], eps)[inv]
+    th_src = min(risk_threshold(p_srccal, y_srccal, eps), 1.0)
+    th_loc = min(risk_threshold(p_loc, y_loc, eps), 1.0)
+    out["online|Feedback"] = feedback_gate(p_te[order], y_te[order], eps, th_src, ETA)[inv]
+    out["online|Feedback+local"] = feedback_gate(p_te[order], y_te[order], eps, th_loc, ETA)[inv]
+    for eta in (0.02, 0.1, 0.2):  # step-size sensitivity (main analysis uses ETA)
+        out[f"eta|Feedback-{eta}"] = feedback_gate(p_te[order], y_te[order], eps, th_src, eta)[inv]
     return out
 
 
@@ -107,14 +159,20 @@ def main():
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--fracs", default="0.1,0.2,0.3,0.4,0.5")
     ap.add_argument("--no-retrain", action="store_true")
+    ap.add_argument("--synth-delta", type=float, default=None, help="add a semi-synthetic marker")
+    ap.add_argument("--modalities", default="all", help="mm features: all | cf (central/frontal only)")
     args = ap.parse_args()
     fracs = [float(f) for f in args.fracs.split(",")]
     tag = f"{args.model}_{args.labels}" + ("_stage" if args.stage else "")
+    if "mm" in Path(args.features).stem:
+        tag = "mm_" + tag + (f"_{args.modalities}" if args.modalities != "all" else "")
+    if args.synth_delta is not None:
+        tag += f"_synth{args.synth_delta:g}"
     df, X, win = load(args)
     y = df["label"].to_numpy(int)
     subj = (df.dataset + "/" + df.subject).to_numpy()
     labs = df["lab"].astype(str).to_numpy()
-    pred = make_predictor(args, X, y, win)
+    pred = make_predictor(args, X, y, win, df)
     print(f"{tag}: n={len(df)} prev={y.mean():.3f}", flush=True)
 
     rows, auc_rows = [], []
@@ -141,10 +199,17 @@ def main():
                 rec = pd.DataFrame({"seed": seed, "frac": frac, "lab": lab, "idx": te,
                                     "subject": subj[te], "y": y[te], "p": p_te,
                                     "n_loc": len(loc), "n_loc_subj": len(np.unique(subj[loc])),
-                                    "n_loc_c0": int((y[loc] == 0).sum())})
+                                    "n_loc_c0": int((y[loc] == 0).sum()),
+                                    "pi_loc": (y[loc].sum() + 1) / (len(loc) + 2),
+                                    "p_platt": platt(p_loc, y[loc], p_te)})
+                rng = np.random.default_rng(seed)
+                su = rng.permutation(np.unique(subj[te]))
+                rank = {s_: i for i, s_ in enumerate(su)}
+                order = np.lexsort((te, [rank[s_] for s_ in subj[te]]))
                 for eps in EPS:
                     for k, v in gates(p_srccal, y[srccal], p_loc, y[loc], p_te,
-                                      w_srccal, w_te, eps).items():
+                                      w_srccal, w_te, eps, subj[srccal], subj[loc], y[te],
+                                      order, seed).items():
                         rec[f"{k}@{eps}"] = v
                 rec["ref|Always"] = True
                 rec["ref|Argmax"] = p_te >= 0.5

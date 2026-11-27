@@ -117,7 +117,8 @@ def main():
     for eps in (0.05, 0.1):
         for a, b in [("other|SCP", "local|SCP"), ("other|CS", "local|CS"),
                      ("local|SCP", "local|Prior-only"), ("local|CS", "local|Prior-only"),
-                     ("free|wCS", "other|CS")]:
+                     ("free|wCS", "other|CS"), ("online|Feedback", "other|SCP"),
+                     ("online|Feedback+local", "local|SCP"), ("online|Feedback+local", "local|Prior-only")]:
             if f"{a}@{eps}" in d and f"{b}@{eps}" in d:
                 pr.append({"eps": eps, **paired(d, f"{a}@{eps}", f"{b}@{eps}", sums)})
     pr = pd.DataFrame(pr)
@@ -126,7 +127,10 @@ def main():
     print(pr.round(4).to_string(index=False))
 
     key = [p for p in pols if p.split("@")[0] in ("ref|Always", "other|SCP", "other|CS", "local|SCP",
-                                                    "local|CS", "local|Prior-only")
+                                                    "local|CS", "local|Prior-only", "local|Platt",
+                                                    "local|Threshold", "free|wSCP", "free|Prior EM",
+                                                    "online|Feedback", "online|Feedback+local",
+                                                    "local|LTT", "other|LTT", "free|WCS")
            and (p.endswith("@0.1") or "@" not in p)]
     pl = per_lab(d, key)
     auc = pd.read_csv(ROOT / f"results/rev_{args.tag}_auroc.csv")

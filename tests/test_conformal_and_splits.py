@@ -147,3 +147,52 @@ def test_em_prior_recovers_shift():
     p_bal = 1 / (1 + np.exp(-2 * z))  # Bayes posterior at prior 0.5
     assert abs(em_prior(p_bal) - 0.8) < 0.03
     assert np.all(np.diff(prior_shift(np.array([0.2, 0.5, 0.8]), 0.8)) > 0)
+
+
+def test_feedback_gate_deterministic_bound():
+    from somnisafe.selection import feedback_gate
+    rng = np.random.default_rng(0)
+    for eps in (0.05, 0.1):
+        s = rng.uniform(size=3000)
+        y = (rng.uniform(size=3000) < 0.3).astype(int)  # adversarially poor: mostly no dream
+        a = feedback_gate(s, y, eps, theta0=0.5, eta=0.05)
+        wrong = (a & (y == 0)).sum()
+        assert wrong - eps * a.sum() <= (1 + 0.05 - 0.5) / 0.05 + 1e-9
+
+
+def test_ltt_threshold_controls_selective_risk():
+    from somnisafe.selection import ltt_threshold
+    rng = np.random.default_rng(1)
+    fails = 0
+    for r in range(100):
+        n = 400
+        y = (rng.uniform(size=n) < 0.6).astype(int)
+        s = np.clip(0.5 + 0.25 * (2 * y - 1) + rng.normal(0, 0.25, n), 0, 1)
+        t = ltt_threshold(s, y, 0.1, 0.1)
+        yt = (rng.uniform(size=20000) < 0.6).astype(int)
+        st = np.clip(0.5 + 0.25 * (2 * yt - 1) + rng.normal(0, 0.25, 20000), 0, 1)
+        a = st >= t
+        if a.sum() and (yt[a] == 0).mean() > 0.1:
+            fails += 1
+    assert fails / 100 <= 0.1 + 0.06
+
+
+def test_wcs_unit_weights_close_to_bh_and_controls_fdr():
+    from somnisafe.selection import weighted_conformal_selection
+    rng = np.random.default_rng(2)
+    fdp = []
+    for r in range(100):
+        yc = (rng.uniform(size=300) < 0.5).astype(int)
+        sc = rng.normal(yc * 1.5, 1)
+        yt = (rng.uniform(size=100) < 0.5).astype(int)
+        st = rng.normal(yt * 1.5, 1)
+        sel = weighted_conformal_selection(sc, yc, st, 0.1, np.ones(300), np.ones(100), seed=r)
+        fdp.append((sel & (yt == 0)).sum() / max(sel.sum(), 1))
+    assert np.mean(fdp) <= 0.1 + 0.03
+
+
+def test_lord_pp_never_exceeds_alpha_budget_on_nulls():
+    from somnisafe.selection import lord_pp
+    rng = np.random.default_rng(3)
+    rej = [lord_pp(rng.uniform(size=500), 0.1).any() for _ in range(300)]
+    assert np.mean(rej) <= 0.1 + 0.04
