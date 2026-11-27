@@ -1,0 +1,341 @@
+pred,scheme,fold,seed,eligible,auroc
+Stage only,random,random0,0,True,0.7109857355758995
+EEG,random,random0,0,True,0.6934213327655951
+"EEG, strict labels",random,random0,0,True,0.7046024151287309
+Stage + EEG,random,random0,0,True,0.7376516925697254
+Stage only,random,random1,0,True,0.7130349159037683
+EEG,random,random1,0,True,0.69533744943581
+"EEG, strict labels",random,random1,0,True,0.7143455622718295
+Stage + EEG,random,random1,0,True,0.7354694485842027
+Stage only,random,random2,0,True,0.7038801362571855
+EEG,random,random2,0,True,0.6929955290611028
+"EEG, strict labels",random,random2,0,True,0.7062111801242237
+Stage + EEG,random,random2,0,True,0.7207259953161592
+Stage only,random,random3,0,True,0.7262880562060889
+EEG,random,random3,0,True,0.7229614647647434
+"EEG, strict labels",random,random3,0,True,0.7369282891022022
+Stage + EEG,random,random3,0,True,0.7556951245475835
+Stage only,random,random4,0,True,0.7018841813923781
+EEG,random,random4,0,True,0.6932084309133488
+"EEG, strict labels",random,random4,0,True,0.7134121483897269
+Stage + EEG,random,random4,0,True,0.7231743666169895
+Stage only,subject,subject0,0,True,0.6341230936819172
+EEG,subject,subject0,0,True,0.6455610021786492
+"EEG, strict labels",subject,subject0,0,True,0.6996539792387544
+Stage + EEG,subject,subject0,0,True,0.6486247276688453
+Stage only,subject,subject1,0,True,0.7242381622128458
+EEG,subject,subject1,0,True,0.6212845757149555
+"EEG, strict labels",subject,subject1,0,True,0.6175232501223691
+Stage + EEG,subject,subject1,0,True,0.7080168776371307
+Stage only,subject,subject2,0,True,0.6969960016835017
+EEG,subject,subject2,0,True,0.6503051346801346
+"EEG, strict labels",subject,subject2,0,True,0.6569100091827365
+Stage + EEG,subject,subject2,0,True,0.6836069023569024
+Stage only,subject,subject3,0,True,0.6394560357675112
+EEG,subject,subject3,0,True,0.6748882265275707
+"EEG, strict labels",subject,subject3,0,True,0.6967213114754098
+Stage + EEG,subject,subject3,0,True,0.6441132637853951
+Stage only,subject,subject4,0,True,0.6956034375389214
+EEG,subject,subject4,0,True,0.6680782164653133
+"EEG, strict labels",subject,subject4,0,True,0.6786600496277916
+Stage + EEG,subject,subject4,0,True,0.6740565450242869
+Stage only,lolo,lolo_DeGennaro,0,True,0.5661324627788495
+EEG,lolo,lolo_DeGennaro,0,True,0.516792798140179
+"EEG, strict labels",lolo,lolo_DeGennaro,0,True,0.5215412771429985
+Stage + EEG,lolo,lolo_DeGennaro,0,True,0.5611613988227728
+Stage only,lolo,lolo_LODE,0,True,0.6289989680082559
+EEG,lolo,lolo_LODE,0,True,0.577141382868937
+"EEG, strict labels",lolo,lolo_LODE,0,True,0.5989702517162472
+Stage + EEG,lolo,lolo_LODE,0,True,0.6354489164086689
+Stage only,lolo,lolo_Noreika,0,True,0.7114837076874407
+EEG,lolo,lolo_Noreika,0,True,0.5937994305599494
+"EEG, strict labels",lolo,lolo_Noreika,0,True,0.5890433815350391
+Stage + EEG,lolo,lolo_Noreika,0,True,0.6913555836760519
+Stage only,lolo,lolo_Oudiette,0,True,0.5383838383838384
+EEG,lolo,lolo_Oudiette,0,True,0.652020202020202
+"EEG, strict labels",lolo,lolo_Oudiette,0,True,0.6655879180151025
+Stage + EEG,lolo,lolo_Oudiette,0,True,0.5598484848484848
+Stage only,lolo,lolo_TWC_USA,0,False,
+EEG,lolo,lolo_TWC_USA,0,False,
+"EEG, strict labels",lolo,lolo_TWC_USA,0,False,
+Stage + EEG,lolo,lolo_TWC_USA,0,False,
+Stage only,lolo,lolo_Turku,0,False,
+EEG,lolo,lolo_Turku,0,False,
+"EEG, strict labels",lolo,lolo_Turku,0,False,
+Stage + EEG,lolo,lolo_Turku,0,False,
+Stage only,lolo,lolo_Wamsley,0,True,0.645945112550108
+EEG,lolo,lolo_Wamsley,0,True,0.6265186555658341
+"EEG, strict labels",lolo,lolo_Wamsley,0,True,0.6290471785383904
+Stage + EEG,lolo,lolo_Wamsley,0,True,0.5883441258094357
+Stage only,random,random0,1,True,0.7184639131360442
+EEG,random,random0,1,True,0.7150840962316373
+"EEG, strict labels",random,random0,1,True,0.7328715728715728
+Stage + EEG,random,random0,1,True,0.7330210772833723
+Stage only,random,random1,1,True,0.7155365126676603
+EEG,random,random1,1,True,0.7421226314668937
+"EEG, strict labels",random,random1,1,True,0.7544697455011357
+Stage + EEG,random,random1,1,True,0.7250904832872046
+Stage only,random,random2,1,True,0.6857302533532041
+EEG,random,random2,1,True,0.6999148392591016
+"EEG, strict labels",random,random2,1,True,0.711929663257097
+Stage + EEG,random,random2,1,True,0.7187034277198211
+Stage only,random,random3,1,True,0.6853842878433042
+EEG,random,random3,1,True,0.6893761975729189
+"EEG, strict labels",random,random3,1,True,0.6999376169681846
+Stage + EEG,random,random3,1,True,0.7047051309346392
+Stage only,random,random4,1,True,0.6750053225463062
+EEG,random,random4,1,True,0.6460506706408345
+"EEG, strict labels",random,random4,1,True,0.6639683186768389
+Stage + EEG,random,random4,1,True,0.6751117734724292
+Stage only,subject,subject0,1,True,0.6812666223404256
+EEG,subject,subject0,1,True,0.6588541666666667
+"EEG, strict labels",subject,subject0,1,True,0.6864704457364341
+Stage + EEG,subject,subject0,1,True,0.6929853723404256
+Stage only,subject,subject1,1,True,0.6148105625717567
+EEG,subject,subject1,1,True,0.5705409603565881
+"EEG, strict labels",subject,subject1,1,True,0.5696402778733063
+Stage + EEG,subject,subject1,1,True,0.6088336597555211
+Stage only,subject,subject2,1,True,0.6908688975961029
+EEG,subject,subject2,1,True,0.68368103356984
+"EEG, strict labels",subject,subject2,1,True,0.7147368421052631
+Stage + EEG,subject,subject2,1,True,0.6807688234671185
+Stage only,subject,subject3,1,True,0.6745309535521047
+EEG,subject,subject3,1,True,0.6451408896071955
+"EEG, strict labels",subject,subject3,1,True,0.6469570976525131
+Stage + EEG,subject,subject3,1,True,0.6566298924882299
+Stage only,subject,subject4,1,True,0.7124194562313375
+EEG,subject,subject4,1,True,0.6897296872544397
+"EEG, strict labels",subject,subject4,1,True,0.7178432128927178
+Stage + EEG,subject,subject4,1,True,0.7015951595159516
+Stage only,lolo,lolo_DeGennaro,1,True,0.5661324627788495
+EEG,lolo,lolo_DeGennaro,1,True,0.5325715981599644
+"EEG, strict labels",lolo,lolo_DeGennaro,1,True,0.5364050056882821
+Stage + EEG,lolo,lolo_DeGennaro,1,True,0.5712271850422911
+Stage only,lolo,lolo_LODE,1,True,0.6289989680082559
+EEG,lolo,lolo_LODE,1,True,0.5784313725490197
+"EEG, strict labels",lolo,lolo_LODE,1,True,0.5903890160183066
+Stage + EEG,lolo,lolo_LODE,1,True,0.6447368421052632
+Stage only,lolo,lolo_Noreika,1,True,0.7114837076874407
+EEG,lolo,lolo_Noreika,1,True,0.6237345776652958
+"EEG, strict labels",lolo,lolo_Noreika,1,True,0.6326473859844272
+Stage + EEG,lolo,lolo_Noreika,1,True,0.6938864283454602
+Stage only,lolo,lolo_Oudiette,1,True,0.5383838383838384
+EEG,lolo,lolo_Oudiette,1,True,0.6997474747474748
+"EEG, strict labels",lolo,lolo_Oudiette,1,True,0.72680690399137
+Stage + EEG,lolo,lolo_Oudiette,1,True,0.6032828282828282
+Stage only,lolo,lolo_TWC_USA,1,False,
+EEG,lolo,lolo_TWC_USA,1,False,
+"EEG, strict labels",lolo,lolo_TWC_USA,1,False,
+Stage + EEG,lolo,lolo_TWC_USA,1,False,
+Stage only,lolo,lolo_Turku,1,False,
+EEG,lolo,lolo_Turku,1,False,
+"EEG, strict labels",lolo,lolo_Turku,1,False,
+Stage + EEG,lolo,lolo_Turku,1,False,
+Stage only,lolo,lolo_Wamsley,1,True,0.645945112550108
+EEG,lolo,lolo_Wamsley,1,True,0.6253469010175763
+"EEG, strict labels",lolo,lolo_Wamsley,1,True,0.6215232809127351
+Stage + EEG,lolo,lolo_Wamsley,1,True,0.6672217082947887
+Stage only,random,random0,2,True,0.685517351500958
+EEG,random,random0,2,True,0.6789440068128593
+"EEG, strict labels",random,random0,2,True,0.7039565086076714
+Stage + EEG,random,random0,2,True,0.6969874387907175
+Stage only,random,random1,2,True,0.7045188418139238
+EEG,random,random1,2,True,0.7739514583776879
+"EEG, strict labels",random,random1,2,True,0.7910962910962912
+Stage + EEG,random,random1,2,True,0.7555354481583991
+Stage only,random,random2,2,True,0.7065680221417926
+EEG,random,random2,2,True,0.7112518628912072
+"EEG, strict labels",random,random2,2,True,0.7267532467532467
+Stage + EEG,random,random2,2,True,0.7327549499680647
+Stage only,random,random3,2,True,0.6968277624015329
+EEG,random,random3,2,True,0.7133276559506068
+"EEG, strict labels",random,random3,2,True,0.7273881673881674
+Stage + EEG,random,random3,2,True,0.7226953374494358
+Stage only,random,random4,2,True,0.6925963380881414
+EEG,random,random4,2,True,0.6919310197998723
+"EEG, strict labels",random,random4,2,True,0.7053786921043559
+Stage + EEG,random,random4,2,True,0.7251969342133278
+Stage only,subject,subject0,2,True,0.774123521111473
+EEG,subject,subject0,2,True,0.6808857049820906
+"EEG, strict labels",subject,subject0,2,True,0.708383161922985
+Stage + EEG,subject,subject0,2,True,0.7392271789862151
+Stage only,subject,subject1,2,True,0.7339820686638968
+EEG,subject,subject1,2,True,0.6923682484146074
+"EEG, strict labels",subject,subject1,2,True,0.6877450980392157
+Stage + EEG,subject,subject1,2,True,0.7417450251476057
+Stage only,subject,subject2,2,True,0.7452390658668685
+EEG,subject,subject2,2,True,0.6114961271911945
+"EEG, strict labels",subject,subject2,2,True,0.6196220840770604
+Stage + EEG,subject,subject2,2,True,0.6768970939374527
+Stage only,subject,subject3,2,True,0.7675554092604784
+EEG,subject,subject3,2,True,0.671201814058957
+"EEG, strict labels",subject,subject3,2,True,0.6749699879951981
+Stage + EEG,subject,subject3,2,True,0.7054348621168898
+Stage only,subject,subject4,2,True,0.675628184853277
+EEG,subject,subject4,2,True,0.6062554911263398
+"EEG, strict labels",subject,subject4,2,True,0.6401129943502823
+Stage + EEG,subject,subject4,2,True,0.6529256721138639
+Stage only,lolo,lolo_DeGennaro,2,True,0.5661324627788495
+EEG,lolo,lolo_DeGennaro,2,True,0.5148142652223376
+"EEG, strict labels",lolo,lolo_DeGennaro,2,True,0.5120937824603056
+Stage + EEG,lolo,lolo_DeGennaro,2,True,0.5742197160805262
+Stage only,lolo,lolo_LODE,2,True,0.6289989680082559
+EEG,lolo,lolo_LODE,2,True,0.5799793601651188
+"EEG, strict labels",lolo,lolo_LODE,2,True,0.6046910755148741
+Stage + EEG,lolo,lolo_LODE,2,True,0.6302889576883385
+Stage only,lolo,lolo_Noreika,2,True,0.7114837076874407
+EEG,lolo,lolo_Noreika,2,True,0.6231809553938628
+"EEG, strict labels",lolo,lolo_Noreika,2,True,0.628698553948832
+Stage + EEG,lolo,lolo_Noreika,2,True,0.6966940841505853
+Stage only,lolo,lolo_Oudiette,2,True,0.5974747474747475
+EEG,lolo,lolo_Oudiette,2,True,0.618939393939394
+"EEG, strict labels",lolo,lolo_Oudiette,2,True,0.6426645091693636
+Stage + EEG,lolo,lolo_Oudiette,2,True,0.5522727272727274
+Stage only,lolo,lolo_TWC_USA,2,False,
+EEG,lolo,lolo_TWC_USA,2,False,
+"EEG, strict labels",lolo,lolo_TWC_USA,2,False,
+Stage + EEG,lolo,lolo_TWC_USA,2,False,
+Stage only,lolo,lolo_Turku,2,False,
+EEG,lolo,lolo_Turku,2,False,
+"EEG, strict labels",lolo,lolo_Turku,2,False,
+Stage + EEG,lolo,lolo_Turku,2,False,
+Stage only,lolo,lolo_Wamsley,2,True,0.645945112550108
+EEG,lolo,lolo_Wamsley,2,True,0.6260869565217391
+"EEG, strict labels",lolo,lolo_Wamsley,2,True,0.6252235584335492
+Stage + EEG,lolo,lolo_Wamsley,2,True,0.5991982732038236
+Stage only,random,random0,3,True,0.7274324036619119
+EEG,random,random0,3,True,0.6613796040025549
+"EEG, strict labels",random,random0,3,True,0.6734778982485404
+Stage + EEG,random,random0,3,True,0.727858207366404
+Stage only,random,random1,3,True,0.7343251011283798
+EEG,random,random1,3,True,0.6876197572918884
+"EEG, strict labels",random,random1,3,True,0.7115825351119469
+Stage + EEG,random,random1,3,True,0.731371087928465
+Stage only,random,random2,3,True,0.6984245262933788
+EEG,random,random2,3,True,0.7614967000212902
+"EEG, strict labels",random,random2,3,True,0.7804906204906206
+Stage + EEG,random,random2,3,True,0.7503193527783691
+Stage only,random,random3,3,True,0.7259953161592505
+EEG,random,random3,3,True,0.7129018522461146
+"EEG, strict labels",random,random3,3,True,0.7383877383877384
+Stage + EEG,random,random3,3,True,0.7262082180114966
+Stage only,random,random4,3,True,0.7253033851394507
+EEG,random,random4,3,True,0.7330743027464339
+"EEG, strict labels",random,random4,3,True,0.7454431533378901
+Stage + EEG,random,random4,3,True,0.7511709601873536
+Stage only,subject,subject0,3,True,0.70445
+EEG,subject,subject0,3,True,0.6976
+"EEG, strict labels",subject,subject0,3,True,0.7185869565217391
+Stage + EEG,subject,subject0,3,True,0.69025
+Stage only,subject,subject1,3,True,0.6734717416378315
+EEG,subject,subject1,3,True,0.6915801614763551
+"EEG, strict labels",subject,subject1,3,True,0.6700556765916243
+Stage + EEG,subject,subject1,3,True,0.7333333333333334
+Stage only,subject,subject2,3,True,0.6772687798523666
+EEG,subject,subject2,3,True,0.5821754233608338
+"EEG, strict labels",subject,subject2,3,True,0.5843353557639271
+Stage + EEG,subject,subject2,3,True,0.6404689535388624
+Stage only,subject,subject3,3,True,0.6867578849721707
+EEG,subject,subject3,3,True,0.6536178107606678
+"EEG, strict labels",subject,subject3,3,True,0.6692307692307693
+Stage + EEG,subject,subject3,3,True,0.6920222634508348
+Stage only,subject,subject4,3,True,0.7800581395348838
+EEG,subject,subject4,3,True,0.7440116279069767
+"EEG, strict labels",subject,subject4,3,True,0.7702400198980226
+Stage + EEG,subject,subject4,3,True,0.7650581395348837
+Stage only,lolo,lolo_DeGennaro,3,True,0.5661324627788495
+EEG,lolo,lolo_DeGennaro,3,True,0.5589355492902013
+"EEG, strict labels",lolo,lolo_DeGennaro,3,True,0.5549290201315724
+Stage + EEG,lolo,lolo_DeGennaro,3,True,0.6076074590691003
+Stage only,lolo,lolo_LODE,3,True,0.6289989680082559
+EEG,lolo,lolo_LODE,3,True,0.5825593395252838
+"EEG, strict labels",lolo,lolo_LODE,3,True,0.6052631578947367
+Stage + EEG,lolo,lolo_LODE,3,True,0.6230650154798762
+Stage only,lolo,lolo_Noreika,3,True,0.7114837076874407
+EEG,lolo,lolo_Noreika,3,True,0.6983549509648845
+"EEG, strict labels",lolo,lolo_Noreika,3,True,0.7241935483870967
+Stage + EEG,lolo,lolo_Noreika,3,True,0.7151613413476747
+Stage only,lolo,lolo_Oudiette,3,True,0.5383838383838384
+EEG,lolo,lolo_Oudiette,3,True,0.6684343434343435
+"EEG, strict labels",lolo,lolo_Oudiette,3,True,0.6933656957928803
+Stage + EEG,lolo,lolo_Oudiette,3,True,0.5805555555555555
+Stage only,lolo,lolo_TWC_USA,3,False,
+EEG,lolo,lolo_TWC_USA,3,False,
+"EEG, strict labels",lolo,lolo_TWC_USA,3,False,
+Stage + EEG,lolo,lolo_TWC_USA,3,False,
+Stage only,lolo,lolo_Turku,3,False,
+EEG,lolo,lolo_Turku,3,False,
+"EEG, strict labels",lolo,lolo_Turku,3,False,
+Stage + EEG,lolo,lolo_Turku,3,False,
+Stage only,lolo,lolo_Wamsley,3,True,0.645945112550108
+EEG,lolo,lolo_Wamsley,3,True,0.6083256244218316
+"EEG, strict labels",lolo,lolo_Wamsley,3,True,0.6071538698735739
+Stage + EEG,lolo,lolo_Wamsley,3,True,0.6215849522047486
+Stage only,random,random0,4,True,0.7083776878858846
+EEG,random,random0,4,True,0.6775069193101979
+"EEG, strict labels",random,random0,4,True,0.6946892393320965
+Stage + EEG,random,random0,4,True,0.7208856717053438
+Stage only,random,random1,4,True,0.7073664040877156
+EEG,random,random1,4,True,0.7172131147540983
+"EEG, strict labels",random,random1,4,True,0.7354112554112554
+Stage + EEG,random,random1,4,True,0.7335533319139876
+Stage only,random,random2,4,True,0.7058228656589313
+EEG,random,random2,4,True,0.699648711943794
+"EEG, strict labels",random,random2,4,True,0.7096555618294749
+Stage + EEG,random,random2,4,True,0.7143921652118373
+Stage only,random,random3,4,True,0.6731424313391526
+EEG,random,random3,4,True,0.651532893336172
+"EEG, strict labels",random,random3,4,True,0.6666859925788498
+Stage + EEG,random,random3,4,True,0.6860229934000426
+Stage only,random,random4,4,True,0.6696561635086226
+EEG,random,random4,4,True,0.7099744517777306
+"EEG, strict labels",random,random4,4,True,0.724963924963925
+Stage + EEG,random,random4,4,True,0.7069938258462849
+Stage only,subject,subject0,4,True,0.7009054149085795
+EEG,subject,subject0,4,True,0.6938730661040787
+"EEG, strict labels",subject,subject0,4,True,0.7014388489208633
+Stage + EEG,subject,subject0,4,True,0.7136954992967652
+Stage only,subject,subject1,4,True,0.8148479427549195
+EEG,subject,subject1,4,True,0.8095371198568873
+"EEG, strict labels",subject,subject1,4,True,0.8058769618513003
+Stage + EEG,subject,subject1,4,True,0.824966457960644
+Stage only,subject,subject2,4,True,0.6518701298701299
+EEG,subject,subject2,4,True,0.6576103896103895
+"EEG, strict labels",subject,subject2,4,True,0.6632731675104557
+Stage + EEG,subject,subject2,4,True,0.6909090909090909
+Stage only,subject,subject3,4,True,0.6810843598357597
+EEG,subject,subject3,4,True,0.6638204553938036
+"EEG, strict labels",subject,subject3,4,True,0.6806220095693779
+Stage + EEG,subject,subject3,4,True,0.7018943635684958
+Stage only,subject,subject4,4,True,0.7031579641350211
+EEG,subject,subject4,4,True,0.6663040611814346
+"EEG, strict labels",subject,subject4,4,True,0.696138211382114
+Stage + EEG,subject,subject4,4,True,0.6976529535864979
+Stage only,lolo,lolo_DeGennaro,4,True,0.5661324627788495
+EEG,lolo,lolo_DeGennaro,4,True,0.48380076173517345
+"EEG, strict labels",lolo,lolo_DeGennaro,4,True,0.48214374041648117
+Stage + EEG,lolo,lolo_DeGennaro,4,True,0.543132017608943
+Stage only,lolo,lolo_LODE,4,True,0.6289989680082559
+EEG,lolo,lolo_LODE,4,True,0.58875128998968
+"EEG, strict labels",lolo,lolo_LODE,4,True,0.5932494279176203
+Stage + EEG,lolo,lolo_LODE,4,True,0.6431888544891641
+Stage only,lolo,lolo_Noreika,4,True,0.7114837076874407
+EEG,lolo,lolo_Noreika,4,True,0.6653748813666561
+"EEG, strict labels",lolo,lolo_Noreika,4,True,0.6754171301446051
+Stage + EEG,lolo,lolo_Noreika,4,True,0.7093483074976273
+Stage only,lolo,lolo_Oudiette,4,True,0.5383838383838384
+EEG,lolo,lolo_Oudiette,4,True,0.6664141414141413
+"EEG, strict labels",lolo,lolo_Oudiette,4,True,0.6925566343042071
+Stage + EEG,lolo,lolo_Oudiette,4,True,0.6106060606060606
+Stage only,lolo,lolo_TWC_USA,4,False,
+EEG,lolo,lolo_TWC_USA,4,False,
+"EEG, strict labels",lolo,lolo_TWC_USA,4,False,
+Stage + EEG,lolo,lolo_TWC_USA,4,False,
+Stage only,lolo,lolo_Turku,4,False,
+EEG,lolo,lolo_Turku,4,False,
+"EEG, strict labels",lolo,lolo_Turku,4,False,
+Stage + EEG,lolo,lolo_Turku,4,False,
+Stage only,lolo,lolo_Wamsley,4,True,0.645945112550108
+EEG,lolo,lolo_Wamsley,4,True,0.6237434474252235
+"EEG, strict labels",lolo,lolo_Wamsley,4,True,0.6185630588960838
+Stage + EEG,lolo,lolo_Wamsley,4,True,0.6372494603761949

@@ -6,18 +6,16 @@
 % The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{newtxtext,newtxmath} % Times, as in the IEEE template, for any TeX engine
-\usepackage{algorithm}
 
 \begin{document}
 
-\title{Knowing When Not to Act: Cross-Lab Dream Detection with Conformal Abstention}
+\title{Knowing When Not to Act: Safe Abstention Under Deployment-Site Shift in Cross-Lab Dream Detection}
 
 % TODO(authors): fill in names, affiliations and e-mails (ICMI asks for accurate author data).
 \author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
@@ -36,51 +34,48 @@ email address or ORCID}
 \maketitle
 
 \begin{abstract}
-Closed-loop sleep devices that deliver cues during dreaming must avoid disturbing healthy sleep, so a dream detector must know when it is unsure. Using the openly downloadable subsets of the DREAM database (1{,}603 awakenings, 284 subjects, 7 laboratories), we (i) quantify how much random train/test splits inflate dream-presence decoding compared with held-out-subject and held-out-lab testing, and (ii) wrap the detector in split and class-conditional (Mondrian) conformal prediction so that it acts only when its prediction set contains dreaming alone. AUROC falls from 0.70 on random splits to 0.67 on new subjects and 0.61 on new labs, while the same features identify the laboratory with 79\% balanced accuracy. When the gate is calibrated on other labs, abstention lowers the wrong-trigger rate only from 24\% (always acting) and 19\% (argmax) to 17\%, and both conformal coverage and a risk-tuned threshold miss their targets for the no-dream class. Calibrating on a few subjects from the new lab, without retraining, restores coverage and brings the pooled wrong-trigger rate to 10--11\% while acting on 22--36\% of awakenings. The gain does not come from better accuracy within a lab but from the gate no longer acting confidently in labs where the model has no signal. We argue that site calibration is a precondition for safe closed-loop dream detection, and that per-site wrong-trigger rates, not pooled accuracy, should be reported.
+A model that triggers an action at a new deployment site needs an abstention rule whose error guarantee survives the change of site. We study this in a high-stakes case: delivering sleep cues only while a sleeper is dreaming, using the openly downloadable subsets of the DREAM database (1{,}603 awakenings, 284 subjects, 7 laboratories). Detection AUROC falls from 0.70 on random splits to 0.61 on held-out labs, the same EEG features identify the laboratory with 79\% balanced accuracy, and the sleep stage of awakening alone matches the EEG model across labs; within a stage, cross-lab AUROC is near chance. We compare 17 abstention gates on identical test subjects against a 10\% target for the wrong-trigger rate. Every gate calibrated on other labs, including conformal selection with false discovery rate control, and every label-free site adaptation, including weighted conformal prediction with density ratios from a lab classifier and EM or BBSE prior correction, erred on 14--23\% of the awakenings it acted on. With labelled awakenings from about nine subjects of the new lab, conformal and threshold gates erred on 12--14\%, and gates that target the wrong-trigger rate directly met the target from eleven subjects. Yet a gate that knew only the new lab's dream rate was the safest (6\% wrong), while EEG-based gates beat the lab base rate by a modest margin. Site calibration mostly fixes the prior. We give a budget rule for local calibration and argue for reporting per-site, base-rate-adjusted wrong-trigger rates.
 \end{abstract}
 
 \begin{IEEEkeywords}
-EEG, sleep, dreaming, brain--computer interfaces, conformal prediction, selective classification, domain shift, trustworthy machine learning
+trustworthy machine learning, conformal prediction, selective classification, false discovery rate, distribution shift, label shift, EEG, brain--computer interfaces
 \end{IEEEkeywords}
 
 \section{Introduction}
-Closed-loop sleep interventions, such as targeted memory reactivation and cue-based treatments for nightmares, need to know whether a sleeper is currently having an experience. A false trigger wakes or disturbs a person who was not dreaming; a missed trigger only delays the intervention. The cost is asymmetric, so a deployable detector should be allowed to say ``I do not know'' and wait.
+Many machine-learning systems act on their predictions: a cue is delivered, an alarm is raised, a robot moves. When such a system is deployed at a new site, its data differ from the training sites, and the question is not only how accurate it is but whether its rule for \emph{not} acting still keeps errors below a promised rate. Conformal prediction and selective classification offer finite-sample guarantees, but only when calibration and deployment data are exchangeable, which a new site breaks.
 
-The DREAM database~\cite{wong2025dream} pools serial-awakening studies from many laboratories and makes cross-lab evaluation possible. Its baseline decoders, however, were reported with splits that mix awakenings from the same subjects and laboratories, and earlier blinded analyses found spectral markers of dreaming hard to replicate~\cite{wong2020catcher}. A recent preprint proposes topological features and a leave-one-dataset-out protocol for DREAM, but its reported accuracies are projections pending empirical validation~\cite{phinn2026}. To our knowledge, no study has measured cross-lab dream detection on the open data, asked when a detector should abstain, or tested whether its uncertainty estimates survive a change of laboratory.
+We study this question in a case where wrong actions are costly and the shift between sites is large. Closed-loop sleep studies deliver sounds or odours during sleep to reactivate memories~\cite{rasch2007odor,ngo2013auditory}, and pairing a cue with a rehearsed dream scenario has reduced nightmares~\cite{schwartz2022enhancing}. Sleep is scored in stages (N1--N3, REM, wake), and dreams can be reported after awakenings from any stage. A cue should reach a sleeper who is having an experience; a cue delivered to a sleeper who is not dreaming disturbs sleep for nothing, while waiting costs only a delay. The detector should therefore act only when it is confident, and its wrong-trigger rate, the share of actions taken when the sleeper was not dreaming, is the safety metric.
 
-We make four contributions: (1) we measure how decoding degrades from random to held-out-subject to held-out-lab evaluation on all openly downloadable DREAM subsets; (2) we release a leakage-checked benchmark with per-lab results; (3) we add a conformal abstention gate and report safety metrics (act rate, wrong-trigger rate) against always-act, argmax and risk-tuned threshold baselines; and (4) we show that coverage fails under lab shift and that calibrating on a few subjects from the new lab, without retraining, restores it.
+The DREAM database~\cite{wong2025dream} pools serial-awakening studies from many laboratories and makes a cross-site test possible. Its baseline decoders were evaluated on splits that mix subjects and laboratories, blinded analyses found spectral markers of dreaming hard to replicate~\cite{wong2020catcher}, and a recent preprint reports projected rather than measured accuracies~\cite{phinn2026}.
+
+Our contributions are: (1) a leakage-checked cross-lab benchmark on all openly downloadable DREAM subsets, with sleep-stage and lab-identification controls showing what the features actually encode; (2) a comparison of 17 abstention gates on identical test subjects, covering conformal coverage, gates that control the wrong-trigger rate directly (conformal selection with Benjamini--Hochberg~\cite{jin2023selection}), label-free site adaptation (weighted conformal prediction, EM and BBSE label-shift correction), and gates that use labels from the new site, including a prior-only gate and local recalibration or retraining; (3) a base-rate-adjusted error ratio and subject-level confidence intervals, which show that the safety gain from site calibration comes mostly from knowing the site's dream rate; and (4) a budget rule for how many local subjects a gate needs.
 
 \section{Related Work}
-\textbf{Dream decoding from EEG.} Posterior low-frequency power and high-frequency activity have been linked to dream reports in both NREM and REM sleep~\cite{siclari2017neural}, but blinded replication attempts found weak spectral markers~\cite{wong2020catcher}. The DREAM database~\cite{wong2025dream} standardises 20 datasets of awakenings with experience reports; PHINN-EEG~\cite{phinn2026} outlines topological (Betti-curve) features with leave-one-dataset-out testing, without measured cross-lab results. We use simple, interpretable features and focus on evaluation and abstention rather than a new architecture.
+\textbf{Dream decoding.} Posterior low-frequency power and high-frequency activity have been linked to dream reports in NREM and REM sleep~\cite{siclari2017neural}, but blinded analyses found weak spectral markers~\cite{wong2020catcher}. DREAM~\cite{wong2025dream} standardises 20 datasets of awakenings with experience reports. Splitting EEG data by sample rather than by subject or site inflates accuracy~\cite{brookshire2024leakage}.
 
-\textbf{Leakage in EEG evaluation.} Splitting EEG data by sample rather than by subject or site inflates accuracy~\cite{brookshire2024leakage}. We hold out entire laboratories and assert in code that no subject or lab crosses the train, calibration and test sets.
+\textbf{Distribution-free guarantees.} Split conformal prediction gives marginal coverage under exchangeability~\cite{vovk2005algorithmic,angelopoulos2021gentle}; Mondrian conformal prediction conditions on the class. Coverage does not bound the error among selected (acted-on) cases. Conformal selection turns conformal p-values into a selection rule with false discovery rate (FDR) control through Benjamini--Hochberg (BH)~\cite{jin2023selection,benjamini1995fdr}, and conformal risk control and Learn-then-Test calibrate thresholds for general risks~\cite{angelopoulos2024crc,angelopoulos2025ltt}. Under covariate shift, weighted conformal prediction and weighted conformal p-values use density ratios~\cite{tibshirani2019covariate,jin2025weighted,barber2023beyond}; under label shift, class priors can be re-estimated from unlabelled data by EM~\cite{saerens2002adjusting} or black-box shift estimation (BBSE)~\cite{lipton2018bbse}. Selective classification trades coverage for risk~\cite{geifman2017selective}.
 
-\textbf{Conformal prediction and selective classification.} Split conformal prediction gives distribution-free marginal coverage under exchangeability~\cite{vovk2005algorithmic,angelopoulos2021gentle}; Mondrian conformal prediction conditions coverage on the class. Exchangeability fails under distribution shift~\cite{tibshirani2019covariate,barber2023beyond}, which is exactly the cross-lab setting. Selective classification~\cite{geifman2017selective} trades coverage for risk; we use conformal sets to define the abstention rule.
+\section{Data}
+We used the latest amendment of the DREAM records table~\cite{wong2025dream} and every dataset whose EEG package could be downloaded under its open licence: 10 datasets from 7 laboratories, 1{,}603 awakenings from 284 subjects after exclusions (Table~\ref{tab:data}). Datasets from one laboratory are grouped so that each held-out fold is a whole laboratory. \emph{Experience} and \emph{experience without recall} were labelled dreaming (1), \emph{no experience} not dreaming (0); ambiguous and unknown labels were excluded. All recordings were collected under the ethics approvals of the contributing laboratories and are distributed de-identified. The laboratories differ in protocol: one dataset awakens subjects from N1 or wake (Oudiette), another only from REM (Turku), others mostly from N2 and N3. Across all data, 48\% of N3, 65\% of N2, 87\% of REM and 89--91\% of N1 and wake awakenings were followed by a dream report.
 
-\section{Data and Preprocessing}
-\textbf{Datasets.} We used the latest amendment of the DREAM records table~\cite{wong2025dream} and every dataset whose EEG package could be downloaded under its open licence: 10 datasets from 7 laboratories, 1{,}603 awakenings from 284 subjects after exclusions (Table~\ref{tab:data}). Datasets from the same laboratory are grouped, so that each held-out fold is a whole laboratory. Awakenings labelled \emph{experience} or \emph{experience without recall} were treated as dreaming (1) and \emph{no experience} as not dreaming (0); ambiguous (\emph{no experience or without recall}) and unknown labels were excluded. Three EEG files of one dataset are corrupt in the published archive and were dropped.
-
-\textbf{Signal processing.} Each DREAM file ends at the awakening. We took the last 30\,s (15\,s and 60\,s in ablations), band-pass filtered it at 0.5--40\,Hz and resampled it to 100\,Hz. Channels were harmonised into a \emph{central} region (C3, C4, Cz, C1, C2) and a \emph{frontal} region (F3, F4, Fz, F1, F2, Fp1, Fp2, AF3, AF4) and averaged within region. References to mastoids or a common reference were accepted. One headband dataset records only frontal bipolar derivations; we used its all-frontal pairs (Fp1--F7, Fp1--F8) as the frontal signal and removed channels the dataset marks as bad. All recordings were collected under the ethics approvals of the contributing laboratories and are distributed de-identified~\cite{wong2025dream}. Channels without a voltage unit in the EDF header were treated as microvolts. Windows with a peak-to-peak amplitude above 500\,\textmu V in any region were rejected (154 windows, mostly movement around the awakening; a further 56 had ambiguous or unknown labels and 27 were too short or lacked usable channels). All exclusions are logged per file.
+Each file ends at the awakening. We took the last 30\,s, band-pass filtered it at 0.5--40\,Hz, resampled it to 100\,Hz and averaged channels into a central (C3, C4, Cz, C1, C2) and a frontal region (F3, F4, Fz, F1, F2, Fp1, Fp2, AF3, AF4); one headband dataset contributes only frontal bipolar pairs (Fp1--F7, Fp1--F8). Windows with peak-to-peak amplitude above 500\,\textmu V were rejected (154 windows; 56 more had ambiguous labels and 27 were unusable). For each region we computed relative band power (delta to beta), the aperiodic offset and exponent~\cite{donoghue2020fooof}, sample entropy and the Hjorth parameters: 22 features.
 
 \begin{table}[t]
-\caption{Open DREAM subsets used. $n$: awakenings kept; dream: share labelled dreaming.}
+\caption{Open DREAM subsets used. $n$: awakenings kept; dream: share labelled dreaming; stage: most common stage of awakening.}
 \label{tab:data}
 \centering\footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llrrl}
 \toprule
-Lab & Dataset & $n$ & dream & Regions\\
+Lab & Datasets & $n$ & dream & Stage\\
 \midrule
-De Gennaro & Young adults & 61 & 0.61 & C+F\\
- & Multiple awakenings & 335 & 0.72 & C+F\\
- & Older adults & 35 & 0.46 & C+F\\
-LODE & LODE & 140 & 0.73 & F\\
-Noreika & DATA1 & 286 & 0.59 & C+F\\
- & Motor tDCS & 48 & 1.00 & F\\
-Oudiette & N1 data & 238 & 0.92 & C+F\\
-TWC & TWC USA & 24 & 0.83 & C+F\\
-Turku & REM Turku & 132 & 0.98 & C+F\\
-Wamsley & Zhang \& Wamsley & 304 & 0.77 & C+F\\
+De Gennaro & Young, multiple, older & 431 & 0.68 & N2, REM\\
+LODE & LODE & 140 & 0.73 & N2\\
+Noreika & DATA1, Motor tDCS & 334 & 0.65 & N3\\
+Oudiette & N1 data & 238 & 0.92 & wake\\
+TWC & TWC USA & 24 & 0.83 & REM\\
+Turku & REM Turku & 132 & 0.98 & REM\\
+Wamsley & Zhang \& Wamsley & 304 & 0.77 & N2, wake\\
 \midrule
 7 labs & 10 datasets & 1603 & 0.76 & \\
 \bottomrule
@@ -88,107 +83,136 @@ Wamsley & Zhang \& Wamsley & 304 & 0.77 & C+F\\
 \end{table}
 
 \section{Method}
-\subsection{Features and models}
-For each region we computed relative band power in five bands (delta 0.5--4, theta 4--8, alpha 8--12, sigma 12--16, beta 16--30\,Hz) from a Welch spectrum, the offset and exponent of the aperiodic component~\cite{donoghue2020fooof}, sample entropy and the three Hjorth parameters: 11 features per region, 22 in total. Features of a region missing from a dataset were imputed with the training median. We trained class-balanced logistic regression and LightGBM~\cite{ke2017lightgbm}; imputation and scaling are fit inside the pipeline on training data only.
+\subsection{Detectors}
+The main detector is class-balanced logistic regression on the 22 features, with imputation and scaling fit on training data only. We also report LightGBM~\cite{ke2017lightgbm}, a small 1D convolutional network on the raw two-region window (four convolutional layers, 25 epochs, class-balanced loss, fixed recipe), a model on the one-hot sleep stage alone, and stage plus EEG features. Let $s(x)=\hat p(\text{dream}\mid x)$.
 
-\subsection{Evaluation splits}
-\emph{Random} (leaky reference): stratified 80/20 train/test splits of awakenings, with 20\% of the training part held out for calibration; subjects and labs appear on both sides. \emph{Held-out subjects}: subjects are split 80/20 into training and test across all labs, with 20\% of training subjects held out for calibration. \emph{Leave-one-lab-out} (strict): one laboratory forms the test set; the remaining laboratories are split by subject into training (75\%) and calibration (25\%). \emph{New-lab calibration}: the same model trained on the other labs, but calibrated on 30\% of the held-out lab's subjects and tested on the remaining 70\%. Every strict split is checked in code to be disjoint in lab and subject. All results are averaged over five seeds. Balanced accuracy and AUROC are averaged over held-out labs with at least 10 awakenings of each class.
+\subsection{Splits}
+\emph{Random}: stratified awakenings (leaky reference). \emph{Held-out subjects}: subjects split across all labs. \emph{Held-out lab}: one laboratory is the test site. For the gates, the other labs are split by subject into training (75\%) and \emph{other-lab calibration} (25\%); the held-out lab is split by subject into \emph{local} subjects (30\% in the main analysis, 10--50\% in the budget analysis) and \emph{test} subjects (the rest). Every gate uses the same trained model and is evaluated on the same test subjects of each seed and lab; disjointness of subjects and labs is asserted in code.
+\subsection{Gates}
+All gates take a target level $\varepsilon$ for the wrong-trigger rate (we report $\varepsilon=0.1$ and $0.05$) and are calibrated on one of three sources.
 
-\subsection{Conformal abstention gate}
-Given nonconformity scores $s_i = 1-\hat p(y_i\mid x_i)$ on $n$ calibration awakenings, split conformal prediction takes $\hat q$ as the $\lceil (n+1)(1-\alpha)\rceil$-th smallest score and returns $C(x)=\{y: 1-\hat p(y\mid x)\le \hat q\}$, which covers the true label with probability at least $1-\alpha$ when calibration and test data are exchangeable. Mondrian conformal prediction computes $\hat q_y$ separately for each class, giving class-conditional coverage. The gate \emph{acts} only if $C(x)=\{\text{dreaming}\}$; empty or two-label sets mean \emph{wait}. We report the act rate, the wrong-trigger rate among acted-on awakenings, and the share of dreaming awakenings acted on, and compare with acting whenever $\hat p\ge0.5$ (argmax), with always acting, and with a selective baseline that acts when $\hat p(\text{dream}\mid x)\ge t$, where $t$ is the lowest threshold whose calibration wrong-trigger rate is at most a target $\varepsilon$. Gate metrics are pooled over held-out labs (total wrong triggers over total actions) and averaged over seeds. Algorithm~\ref{alg:gate} summarises the gate; with new-lab calibration, step 1 uses awakenings from the deployment site.
+\emph{Coverage gates.} Split conformal prediction (SCP) with score $1-\hat p(y\mid x)$ returns a set $C(x)$ covering the true label with probability $\ge 1-\varepsilon$; Mondrian CP (MCP) does so per class. The gate acts only if $C(x)=\{\text{dream}\}$. A tuned threshold acts if $s(x)\ge t$, with $t$ the lowest threshold whose calibration wrong-trigger rate is at most $\varepsilon$.
 
-\begin{algorithm}[t]
-\caption{Conformal abstention gate (one deployment site)}
-\label{alg:gate}
-\begin{algorithmic}[1]
-\REQUIRE trained classifier $\hat p$, calibration awakenings $\{(x_i,y_i)\}$, level $\alpha$, Mondrian flag
-\FOR{each class $y\in\{0,1\}$}
-\STATE $S_y \leftarrow \{1-\hat p(y_i\mid x_i)\}$ over calibration awakenings with $y_i=y$ (Mondrian) or over all $i$ (split)
-\STATE $\hat q_y \leftarrow$ the $\lceil(|S_y|+1)(1-\alpha)\rceil$-th smallest element of $S_y$ ($+\infty$ if it does not exist)
-\ENDFOR
-\STATE \textbf{at run time}, for a new window $x$:
-\STATE $C(x)\leftarrow\{y: 1-\hat p(y\mid x)\le \hat q_y\}$
-\IF{$C(x)=\{1\}$}
-\STATE \textbf{act} (deliver cue)
-\ELSE
-\STATE \textbf{wait} (empty or two-label set)
-\ENDIF
-\end{algorithmic}
-\end{algorithm}
+\emph{Conformal selection (CS).} Each test awakening $j$ gets a conformal p-value for the null ``not dreaming'',
+\begin{equation}
+p_j=\frac{1+\left|\{i: y_i=0,\ s(x_i)\ge s(x_j)\}\right|}{n+1},
+\end{equation}
+over the $n$ calibration awakenings, and the gate acts on the BH selection at level $\varepsilon$ over the test batch, which controls the expected wrong-trigger rate (FDR) under exchangeability~\cite{jin2023selection}.
+
+\emph{Label-free site adaptation} uses the local windows without their labels. A regularised logistic classifier separates other-lab calibration windows from local windows on the same 22 features, giving density ratios $w(x)=\hat P(\text{site}\mid x)/\hat P(\text{source}\mid x)\cdot n_{\text{src}}/n_{\text{site}}$ for weighted SCP (wSCP)~\cite{tibshirani2019covariate} and weighted conformal p-values (wCS)~\cite{jin2025weighted}, in which each calibration count is replaced by its weight and the test point contributes $w(x_j)$. For label shift, the site's dream prior $\hat\pi$ is estimated by EM~\cite{saerens2002adjusting} or BBSE~\cite{lipton2018bbse}, the posterior is shifted by the prior log-odds, $\operatorname{logit}\tilde p=\operatorname{logit}s(x)+\operatorname{logit}\hat\pi-\operatorname{logit}\tfrac12$ (the detector is trained with balanced classes), and the gate acts if $\tilde p\ge1-\varepsilon$.
+
+\emph{Local labels.} Besides SCP, MCP, threshold and CS calibrated on the local awakenings, we include: a \emph{prior-only} gate that acts on every awakening if the local dream rate is at least $1-\varepsilon$ and otherwise never; a prior shift with the labelled local rate; local Platt scaling~\cite{platt1999probabilistic}, acting if the recalibrated probability is at least $1-\varepsilon$; and \emph{retraining}, which adds half of the local subjects to the training set and calibrates SCP or CS on the other half.
+
+\subsection{Metrics and uncertainty}
+We pool over held-out labs and five seeds: act rate, wrong-trigger rate (total wrong actions over total actions) and dream recall. Because labs differ in their no-dream rate $b_\ell$, we also report the base-rate-adjusted error ratio
+\begin{equation}
+R=\frac{\sum_\ell \text{wrong}_\ell}{\sum_\ell \text{acts}_\ell\, b_\ell},
+\end{equation}
+the errors of a gate relative to one acting on the same number of awakenings in each lab at random. $R<1$ means the gate selects better than the lab base rate. 95\% confidence intervals come from a cluster bootstrap over test subjects stratified by lab (2{,}000 replicates; all seeds of a resampled subject move together), and paired differences between gates use the same replicates.
 
 \section{Results}
-\textbf{Evaluation leakage.} Decoding performance fell at each step towards a realistic deployment (Fig.~\ref{fig:splits}). With logistic regression, AUROC was $0.70\pm0.01$ for random awakenings, $0.67\pm0.02$ for held-out subjects and $0.61\pm0.01$ for held-out labs (balanced accuracy $0.65$, $0.63$, $0.55$). LightGBM matched logistic regression on random splits ($0.71$) but generalised worse to new labs ($0.56\pm0.02$), consistent with fitting lab-specific structure. Per held-out lab, AUROC ranged from $0.52$ (De Gennaro) to $0.66$ (Oudiette). Calibration error roughly doubled across labs (ECE $0.13\rightarrow0.19$ for LightGBM).
-
-\textbf{The features encode the lab more than the dream.} A multinomial logistic regression on the same 22 features identified the laboratory of an awakening with a balanced accuracy of $0.79\pm0.01$ (subject-grouped 5-fold cross-validation, chance $0.14$). Across features, the laboratory explained a median of $30\%$ of the variance ($\eta^2$, up to $74\%$ for central signal power), whereas the within-lab difference between dream and no-dream awakenings was small (median $|d|=0.31$, at most $0.47$). The directions agree with prior physiology~\cite{siclari2017neural}: before dream reports, delta power, signal power and the aperiodic offset were lower and sample entropy, theta and alpha power higher. The features with the strongest lab effects (signal power, aperiodic offset) also carry part of the dream signal, which explains why a decision rule learned in some labs transfers poorly to others.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/features_w30_fig1_splits.pdf}
-\caption{Dream-presence decoding by evaluation scheme (mean $\pm$ s.d. over five seeds). Held-out-lab scores are averaged over the five labs with $\ge$10 awakenings of each class.}
-\label{fig:splits}
-\end{figure}
-
-\textbf{Abstention calibrated on other labs.} Always acting is wrong on $24.1\%$ of awakenings (the share without a dream) and the argmax classifier on $18.8\%$ while acting on $67\%$. Calibrated on held-out subjects of the training labs, the gate at $\alpha=0.1$ acted on $37\%$ of awakenings and was wrong on $17.2\pm1.2\%$ of them, with either split or Mondrian conformal prediction (Fig.~\ref{fig:risk}, left). Abstention therefore helps, but neither method kept its promise: coverage of the no-dream class was $0.74$ instead of $0.90$ (Fig.~\ref{fig:coverage}, left), and a probability threshold tuned for a $10\%$ wrong-trigger rate realised $22.2\pm2.4\%$. Exchangeability between calibration and deployment fails across laboratories, and the failure falls on the class whose errors are unsafe.
+\subsection{What the features encode}
+Decoding fell at each step towards deployment (Fig.~\ref{fig:det}): logistic regression reached AUROC $0.70$ on random awakenings, $0.67$ on held-out subjects and $0.61$ on held-out labs, LightGBM $0.71$, $0.66$ and $0.56$, and the CNN on the raw signal $0.70$, $0.67$ and $0.54$ (three seeds): the deep model matches the others on leaky splits and transfers worst. The sleep stage of awakening alone, with no EEG, reached $0.70$, $0.70$ and $0.62$, and stage plus EEG $0.72$, $0.70$ and $0.62$. Within a single stage, held-out-lab AUROC of the EEG model was $0.47$--$0.55$ for every stage. The same 22 features identified the laboratory of an awakening with balanced accuracy $0.79\pm0.01$ (subject-grouped 5-fold cross-validation, chance $0.14$); the laboratory explained a median of 30\% of feature variance, while the within-lab dream effect was small (median $|d|=0.31$). Across labs, the EEG features therefore carry little dream information beyond the stage and the laboratory. Counting only \emph{experience} as dreaming (dropping 96 awakenings without recall) gave the same picture (AUROC $0.72$, $0.68$, $0.62$).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/features_w30_fig2_coverage.pdf}
-\caption{Class-wise empirical coverage of conformal sets on held-out labs (logistic regression, pooled over labs, mean over seeds). Left: calibration on other labs. Right: calibration on 30\% of the new lab's subjects, without retraining.}
-\label{fig:coverage}
+\includegraphics[width=\columnwidth]{figures/rev_fig1_detection.pdf}
+\caption{Dream-presence AUROC by evaluation scheme (mean $\pm$ s.d. over seeds; held-out-lab scores averaged over the five labs with $\ge$10 awakenings of each class). The stage of awakening alone matches the EEG models across labs.}
+\label{fig:det}
 \end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/features_w30_fig3_risk.pdf}
-\caption{Wrong-trigger rate against the share of awakenings acted on, as $\alpha$ (or the target risk of the tuned threshold) varies from $0.05$ to $0.30$.}
-\label{fig:risk}
-\end{figure}
-
-\textbf{Calibrating at the new lab.} Re-using the same model but calibrating on 30\% of the new lab's subjects restored the guarantees (Fig.~\ref{fig:coverage}, right). Split conformal coverage of the no-dream class rose to $0.83$ at $\alpha=0.1$ and Mondrian coverage met the target ($0.90$ and $0.91$ for the two classes). The split gate then acted on $36\%$ of awakenings with an $11.4\pm1.1\%$ wrong-trigger rate, and on $22\%$ with $9.7\pm0.8\%$ at $\alpha=0.05$, catching about a quarter of all dreams (Fig.~\ref{fig:risk}, right); a threshold tuned at the new lab behaved similarly ($11.2\%$ at a $10\%$ target). Mondrian prediction met class-wise coverage but acted rarely ($11\%$): with $\alpha=0.1$ it needs at least nine no-dream calibration awakenings, so it never acted in the three labs that had fewer, which is a safe default. Little local data is needed: varying the calibration share from 10\% to 50\% of the new lab's subjects (a median of 3 to 14 subjects per lab), split conformal coverage of the no-dream class stayed at $0.90$--$0.91$ for $\alpha=0.05$, while the wrong-trigger rate fell from $13\%$ with three subjects to $10\%$ from nine subjects on (Fig.~\ref{fig:sitecal}). A threshold tuned at the new lab for a $5\%$ wrong-trigger rate realised $7$--$13\%$, and Mondrian prediction acted on at most $6\%$ of awakenings at $\alpha=0.05$.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/features_w30_fig4_sitecal.pdf}
-\caption{How much new-lab data calibration needs ($\alpha=0.05$; threshold target $5\%$). Mean $\pm$ s.d. over five seeds, pooled over held-out labs.}
-\label{fig:sitecal}
-\end{figure}
-
-\textbf{Where the gain comes from.} Table~\ref{tab:labs} breaks the gate down by held-out lab. Within a lab, new-lab calibration barely changed the error among acted-on awakenings (e.g. De Gennaro $0.22\rightarrow0.20$, Wamsley $0.17\rightarrow0.19$); what changed is where the gate acts. Calibrated on other labs, it acted on 85\% of LODE awakenings with a $26\%$ error, no better than LODE's $27\%$ no-dream base rate, and on 67\% of Wamsley awakenings. Calibrated locally, it acted on $22\%$ and $28\%$ of them and instead acted more in labs where the model was reliable or dreams were frequent (Turku, Oudiette). Site calibration therefore does not make the detector more accurate; it stops the detector from acting confidently where it has no signal. Within labs where AUROC is near $0.5$, the error among acted-on awakenings stays close to that lab's base rate.
 
 \begin{table}[t]
-\caption{Per held-out lab (logistic regression, 30-second windows, mean over seeds). No dream: share of no-dream awakenings, i.e.\ the error of always acting. Gate: split CP, $\alpha=0.05$; share acted on / wrong-trigger rate.}
-\label{tab:labs}
+\caption{Gates on identical held-out-lab test subjects (logistic regression, 30\% of each lab's subjects for local calibration, pooled over labs and 5 seeds). Wrong: wrong-trigger rate with 95\% subject-bootstrap CI. $R$: base-rate-adjusted error ratio.}
+\label{tab:gates}
 \centering\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lrrrcc}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llrcrrc}
 \toprule
-Lab & $n$ & No dream & AUROC & Other-lab cal. & New-lab cal.\\
+ & & \multicolumn{4}{c}{$\varepsilon=0.10$} & $\varepsilon=0.05$\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-7}
+Source & Gate & Acted & Wrong [CI] & Recall & $R$ & Wrong\\
 \midrule
-De Gennaro & 431 & 0.32 & 0.52 & 0.07 / 0.22 & 0.06 / 0.20\\
-LODE & 140 & 0.27 & 0.58 & 0.85 / 0.26 & 0.22 / 0.22\\
-Noreika & 334 & 0.35 & 0.64 & 0.02 / 0.00 & 0.03 / 0.00\\
-Oudiette & 238 & 0.08 & 0.66 & 0.19 / 0.04 & 0.36 / 0.03\\
-TWC & 24 & 0.17 & -- & 0.07 / 0.12 & 0.00 / --\\
-Turku & 132 & 0.02 & -- & 0.19 / 0.00 & 0.88 / 0.02\\
-Wamsley & 304 & 0.23 & 0.62 & 0.67 / 0.17 & 0.28 / 0.19\\
+None & Always act & 1.00 & .24 [.21,.28] & 1.00 & 1.00 & --\\
+ & Argmax & .67 & .19 [.16,.23] & .72 & .90 & --\\
+\midrule
+Other labs & SCP & .36 & .18 [.14,.22] & .39 & .82 & .18\\
+ & MCP & .36 & .18 [.14,.22] & .39 & .83 & .19\\
+ & Threshold & .39 & .23 [.18,.28] & .39 & .86 & .21\\
+ & CS (BH) & .51 & .19 [.15,.23] & .55 & .94 & .21\\
+\midrule
+Site, & wSCP & .16 & .14 [.10,.18] & .18 & .81 & .16\\
+no labels & wCS & .15 & .18 [.14,.23] & .16 & .76 & .14\\
+ & Prior EM & .54 & .17 [.13,.21] & .59 & .99 & .16\\
+ & Prior BBSE & .57 & .18 [.14,.22] & .62 & 1.01 & .17\\
+\midrule
+Site, & Prior-only & .20 & .06 [.03,.10] & .24 & 1.00 & .06\\
+labels & Prior shift & .43 & .14 [.11,.18] & .49 & .83 & .12\\
+ & Platt & .21 & .07 [.04,.11] & .26 & .78 & .06\\
+ & Threshold & .35 & .12 [.09,.16] & .40 & .75 & .12\\
+ & SCP & .34 & .13 [.10,.16] & .40 & .73 & .10\\
+ & MCP & .13 & .22 [.15,.29] & .13 & .70 & .17\\
+ & CS (BH) & .31 & .14 [.09,.18] & .36 & .87 & .10\\
+ & Retrain+SCP & .26 & .10 [.07,.13] & .31 & .65 & .09\\
+ & Retrain+CS & .31 & .17 [.12,.23] & .34 & .94 & .12\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{REM only and window length.} Restricting to REM awakenings ($n=472$, 87\% dreaming) left only one held-out lab with enough no-dream reports, where AUROC was at chance ($0.44$--$0.54$). Results were insensitive to window length: held-out-lab AUROC of logistic regression was $0.61$ for 15, 30 and 60\,s windows, and with new-lab calibration at $\alpha=0.05$ the split gate's wrong-trigger rate was $9.7\%$, $9.7\%$ and $8.6\%$, against $17$--$21\%$ when calibrated on other labs. Relaxing the artifact threshold to 1000\,\textmu V (1{,}690 awakenings) left held-out-lab AUROC at $0.60$ and the split gate's wrong-trigger rate at $\alpha=0.1$ at $16.8\%$ (other-lab) versus $11.6\%$ (new-lab calibration).
+\subsection{Gates calibrated elsewhere miss their target}
+Table~\ref{tab:gates} and Fig.~\ref{fig:gates}a compare all gates on the same test subjects. Always acting is wrong on 24\% of awakenings and argmax on 19\%. Calibrated on other labs, every gate erred on 18--23\% of the awakenings it acted on at $\varepsilon=0.1$ and on 18--21\% at $\varepsilon=0.05$, and its base-rate-adjusted ratio was 0.82--0.94. This includes conformal selection, whose FDR guarantee is the right one for this metric but which, like coverage, needs exchangeable calibration data. Label-free adaptation helped little. Weighted SCP with density ratios from the lab classifier was the best of these (14\% wrong at 16\% acted), but its CI reached 18\%. Re-estimating the dream prior from unlabelled windows (EM, BBSE) left the error at 17--18\%: the shift between labs is not a pure label shift.
 
-\textbf{Unsupervised site normalisation is not enough.} Standardising every feature within each dataset, which needs no labels from the new site, did not improve held-out-lab AUROC ($0.59$) but lowered random-split AUROC from $0.70$ to $0.60$: part of the apparent accuracy of random splits came from recognising the lab and its dream base rate. Coverage of the no-dream class calibrated on other labs improved ($0.87$ at $\alpha=0.1$), but the gate still erred on $16$--$18\%$ of acted-on awakenings, against $10$--$11\%$ with a few labelled awakenings from the new site.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/rev_fig2_gates.pdf}
+\caption{(a) Every gate at $\varepsilon=0.1$ on identical test subjects: share of awakenings acted on against wrong-trigger rate (95\% subject-bootstrap CI). Thr: tuned threshold; CS: conformal selection; w: weighted; EM, BBSE, Shift: prior correction; Re+: retrained with half of the local subjects. (b) Wrong-trigger rate against the number of local calibration subjects (median per lab), with 95\% CI bands, at $\varepsilon=0.1$.}
+\label{fig:gates}
+\end{figure*}
+
+\subsection{Local labels help, mostly through the base rate}
+With labelled awakenings from about nine local subjects (median 72 awakenings, 13 without a dream), the errors fell: local SCP erred on 12.6\% (CI 9.5--16.0) of acted-on awakenings at $\varepsilon=0.1$ and 10.1\% at $0.05$, 5.1 percentage points below the same gate calibrated on other labs (paired bootstrap CI 2.9--7.8). However, the prior-only gate, which ignores the EEG, was the safest: it acted only in the two labs whose dream rate exceeded 90\% (Oudiette, Turku) and erred on 6.2\% (2.8--10.3) of its actions, 6.4 points (2.2--10.5) less than local SCP. The EEG-based local gates acted on more awakenings (dream recall 0.40 against 0.24) and selected better than the lab base rate ($R=0.73$, CI 0.56--0.92, for SCP; 0.65 for retraining plus SCP), so the EEG adds a modest within-lab signal on top of the prior. Local Platt scaling behaved like the prior-only gate: with a weak detector it rarely moves a probability above $1-\varepsilon$ outside high-prior labs. Retraining with local subjects barely changed held-out AUROC ($0.57\rightarrow0.58$ on the test subjects) but gave the best EEG-based gate (9.9\% wrong). Mondrian CP needs at least $\lceil1/\varepsilon\rceil-1$ local no-dream awakenings to act; with fewer it never acts, and with barely enough its decisions were noisy (22\% wrong).
+
+Table~\ref{tab:labs} shows why pooled numbers mislead. In Turku 2\% of awakenings lack a dream, so a 2\% error there only reproduces the base rate. In LODE and Wamsley, gates calibrated on other labs acted on most awakenings at about the base-rate error; local calibration acted less, with errors still near the base rate. The only lab where the gate clearly beat its base rate was Noreika ($R=0.05$), where it acted rarely.
+
+\begin{table*}[t]
+\caption{Per held-out lab, $\varepsilon=0.1$ (logistic regression; 5 seeds; test = the 70\% of each lab's subjects not used for local calibration). No dream: base rate = error of always acting. AUROC on test subjects; -- marks labs with fewer than 10 no-dream test awakenings, where AUROC and $R$ are unreliable. Wrong: wrong-trigger rate with 95\% subject-bootstrap CI.}
+\label{tab:labs}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrccrccrc}
+\toprule
+ & & & & \multicolumn{2}{c}{Other-lab SCP} & & \multicolumn{3}{c}{Local SCP} & Prior-only\\
+\cmidrule(lr){5-6}\cmidrule(lr){8-10}\cmidrule(lr){11-11}
+Lab & $n$ test & No dream & AUROC & Acted & Wrong [CI] & & Acted & Wrong [CI] & $R$ & Acted\\
+\midrule
+De Gennaro & 334 & 0.32 & 0.52 & 0.15 & 0.26 [0.18, 0.35] & & 0.15 & 0.26 [0.17, 0.35] & 0.81 & 0.00\\
+LODE & 95 & 0.27 & 0.59 & 0.92 & 0.27 [0.16, 0.39] & & 0.41 & 0.22 [0.08, 0.36] & 0.79 & 0.00\\
+Noreika & 233 & 0.34 & 0.65 & 0.06 & 0.03 [0.00, 0.10] & & 0.05 & 0.02 [0.00, 0.06] & 0.05 & 0.00\\
+Oudiette & 166 & 0.08 & 0.71 & 0.33 & 0.05 [0.01, 0.11] & & 0.58 & 0.06 [0.02, 0.11] & 0.66 & 0.80\\
+TWC & 18 & 0.15 & -- & 0.22 & 0.26 [0.00, 0.89] & & 0.01 & (1 action) & -- & 0.00\\
+Turku & 91 & 0.02 & -- & 0.43 & 0.02 [0.00, 0.05] & & 0.91 & 0.02 [0.00, 0.07] & -- & 1.00\\
+Wamsley & 209 & 0.24 & 0.63 & 0.80 & 0.19 [0.12, 0.28] & & 0.54 & 0.18 [0.11, 0.26] & 0.76 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{How much local data a gate needs}
+Fig.~\ref{fig:gates}b varies the local share from 10\% to 50\% of a lab's subjects (median 3--14 subjects, 23--121 awakenings, 3--18 without a dream). Gates that target the wrong-trigger rate directly improved with more local data: at $\varepsilon=0.1$, CS erred on 16\% with three subjects and on 8.6--8.7\% from eleven subjects on, and the tuned threshold on 8.9--9.2\% from eleven subjects. Local SCP stayed at 12.5--13.3\% at every budget, as expected from a coverage guarantee that does not bound the error among selected awakenings. At $\varepsilon=0.05$, CS reached 6.5--7.2\% from eleven subjects, still above target. Two necessary conditions follow from the finite-sample corrections: SCP and CS cannot act at all with fewer than $\lceil1/\varepsilon\rceil-1$ local awakenings (9 at $\varepsilon=0.1$, 19 at $0.05$), and MCP needs that many without a dream.
+
+\subsection{Robustness}
+Adding the one-hot stage to the features made other-lab calibration much better (SCP 12.6\% wrong instead of 17.7\% at $\varepsilon=0.1$; $R=0.65$), consistent with stage being the part of the signal that transfers; local SCP was unchanged (11.5\%). With the strict label definition, other-lab SCP erred on 18.7\% and local SCP on 12.4\%. With the CNN as detector (three seeds; test AUROC 0.51), gates calibrated on other labs erred on 20--26\%, local gates did no better than the lab base rate ($R=0.95$--$1.08$), and the prior-only gate was again the safest (5.7\%). Held-out-lab AUROC was 0.61 for 15, 30 and 60\,s windows and 0.60 with a 1000\,\textmu V artifact threshold. Per-dataset feature standardisation lowered random-split AUROC from 0.70 to 0.60 without raising held-out-lab AUROC (0.59): random splits reward recognising the lab.
 
 \section{Discussion and Limitations}
-\textbf{Deployment protocol.} Our results suggest a simple protocol for closed-loop dream interventions at a new site: (i) train on the pooled multi-lab data; (ii) record a short calibration session at the site, with at least $\lceil 1/\alpha\rceil-1$ awakenings of each class for Mondrian sets ($9$ at $\alpha=0.1$) or about nine subjects for split sets; (iii) deploy the gate of Algorithm~\ref{alg:gate} with the site's own quantiles; and (iv) monitor the realised wrong-trigger rate and recalibrate when it drifts. A gate that cannot certify a class should default to waiting, as Mondrian prediction does.
+\textbf{What site calibration does.} Our first hypothesis was that local calibration repairs a detector's uncertainty under site shift. The base-rate controls show a simpler mechanism: most of the safety gain comes from learning the site's dream rate, which tells the gate where not to act. A detector whose cross-lab signal is largely the sleep stage cannot do much more, and a model that only knows the base rate is a baseline every closed-loop study should report.
 
-\textbf{Limitations.} Only the openly downloadable DREAM subsets were used, and labs differ in montage, population and protocol, so lab and dataset effects cannot be fully separated. The data are single awakenings rather than continuous nights, so the gate is evaluated offline, not in a closed loop. Labels mix REM and NREM awakenings and say nothing about dream valence; detecting \emph{bad} dreams requires emotion-labelled data such as DEED and is left to future work. Conformal guarantees assume exchangeability, which a new laboratory breaks; weighted or online conformal methods~\cite{tibshirani2019covariate,barber2023beyond} are a natural next step.
+\textbf{Deployment protocol.} (i) Train on pooled multi-site data and include the sleep stage, which transfers better than spectral features; (ii) record labelled awakenings at the site, at least $\lceil1/\varepsilon\rceil-1$ in total (and that many without a dream for Mondrian sets), and in our data about eleven subjects (about 100 awakenings) for an FDR-targeting gate to meet $\varepsilon=0.1$; (iii) use a gate that targets the wrong-trigger rate (conformal selection or a tuned threshold), not a coverage gate; (iv) compare against the prior-only gate and report per-site wrong-trigger rates with their base rates and $R$.
+
+\textbf{Limitations.} We used only the openly downloadable DREAM subsets, and lab, protocol and population are confounded. The data are single awakenings, so gates are evaluated offline; conformal selection here uses a whole test batch, whereas a closed loop needs an online rule. FDR control is in expectation per site and assumes local calibration and test subjects are exchangeable, which nine subjects do not guarantee. Dream valence is not labelled, so bad-dream detection needs emotion-labelled data.
 
 \section{Conclusion}
-Dream presence can be decoded from the 30\,s of EEG before an awakening, but most of the accuracy reported on random splits does not survive a change of laboratory. An abstention gate makes the detector safer only if its calibration data come from the site where it is deployed: calibrated elsewhere, conformal and threshold rules silently break their error guarantees and act most confidently where the model is weakest; calibrated on a handful of local subjects, they meet their coverage targets and hold back where there is no signal. They do not, however, create signal: within labs where decoding is near chance, acted-on awakenings are wrong about as often as the base rate. Closed-loop dream interventions should therefore budget a short calibration session per site and report wrong-trigger rates, not only accuracy.
+Abstention gates calibrated on other sites, or adapted without labels, did not keep their promised wrong-trigger rate at a new laboratory, whichever guarantee they used. Labelled data from about ten subjects at the site restored rates near the target, but mostly by teaching the gate the site's dream rate; the EEG added a modest within-site signal. Cross-site claims for closed-loop dream detection should therefore be checked against the sleep stage and the site's base rate, and gates should target the wrong-trigger rate directly.
 
 \section*{Data and Code Availability}
-All data are the openly licensed DREAM subsets~\cite{wong2025dream}. Code for data preparation, all splits (with leakage assertions), the gate, and every number and figure in this paper will be released upon publication.
+All data are the openly licensed DREAM subsets~\cite{wong2025dream}. Code for data preparation, every split (with leakage assertions), all gates and every number, table and figure is available at \url{https://anonymous.4open.science/r/somnisafe-icmi27} (anonymised for review). % TODO(authors): create this anonymised link from the GitHub repository before submission
 
 \section*{Use of AI Tools}
 % TODO(authors): ICMI requires disclosure of AI-generated text, figures, images or code under IEEE

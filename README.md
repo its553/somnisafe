@@ -26,7 +26,7 @@ About 16 GB to download, ~25 GB unpacked.
 ## Pipeline
 
 ```bash
-bash scripts/run_all.sh          # ~20 min: caches (15/30/60 s), all experiments, figures
+bash scripts/run_all.sh          # caches (15/30/60 s), all experiments incl. revision + CNN (~3 h on CPU), figures
 python scripts/sitecal_sweep.py  # how many new-lab subjects calibration needs
 python scripts/paper_numbers.py --tag features_w30   # pooled headline numbers + data table
 python scripts/build_cache.py --win 30 --artifact-uv 1000   # artifact-threshold robustness
@@ -43,6 +43,9 @@ z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.pa
 - [x] Index terms, PDF output
 - [ ] Author names, affiliations, e-mails in `paper/main.tex` (marked `TODO(authors)`)
 - [ ] Edit the "Use of AI Tools" statement so it is accurate (ICMI requires AI-use disclosure)
+- [ ] Create the anonymised code link cited in the paper: sign in at https://anonymous.4open.science
+      with GitHub, anonymise `its553/somnisafe` with the ID `somnisafe-icmi27`, check the link works
+- [ ] Topic: submit under "Cybersecurity and Trustworthy Computing" if CMT asks for a topic area
 - [ ] Paper size: IEEEtran defaults to US letter; ICMI's Word template is A4 — ask info@icmiconf.com if unsure
 - [ ] Submit PDF on CMT (https://cmt3.research.microsoft.com/ICMI2027) by 15 Dec 2026
 - [ ] Similarity report must stay under 15%
@@ -56,6 +59,20 @@ z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.pa
 | `paper_numbers.py --tag ...` | `results/paper_detection_*.csv`, `paper_gate_*.csv`, `table_data.csv` |
 | `make_figures.py --tag ...` | `results/figures/<tag>_fig{1,2,3}_*.pdf`, `table_per_lab_*.csv` |
 | `sitecal_sweep.py` | `results/sitecal_sweep_*.csv`, `results/figures/*_fig4_sitecal.pdf` |
+| `detect_extra.py [--cnn]` | `results/detect_extra.csv` (stage only, EEG, stage + EEG, strict labels), `detect_cnn.csv` |
+| `revision.py [--model cnn] [--labels strict] [--stage]` | `results/rev_<tag>_decisions.parquet`, `rev_<tag>_auroc.csv` |
+| `rev_analysis.py --tag <tag>` | `rev_<tag>_summary.csv` (bootstrap CIs, ratio R), `_paired.csv`, `_perlab.csv`, `_budget.csv` |
+| `make_rev_figures.py` | `paper/figures/rev_fig1_detection.pdf`, `rev_fig2_gates.pdf` (figures used in the paper) |
+
+### Revision experiment (the paper's main analysis)
+
+`revision.py` evaluates 17 gates on the *same* model and the *same* test subjects per seed and
+held-out lab: other-lab calibration (split/Mondrian CP, tuned threshold, conformal selection with
+Benjamini–Hochberg), label-free site adaptation (weighted CP and weighted conformal p-values with
+density ratios from a source-vs-site classifier; EM and BBSE prior correction), and local labels
+(prior-only, prior shift, Platt, threshold, CP, conformal selection, retraining with half the local
+subjects). Gate code is in `src/somnisafe/selection.py`; the CNN in `src/somnisafe/cnn.py`
+(`pip install torch --index-url https://download.pytorch.org/whl/cpu`).
 
 ## Evaluation schemes
 

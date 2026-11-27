@@ -96,3 +96,54 @@ def test_risk_threshold_meets_target_on_calibration():
         t = risk_threshold(p, y, eps)
         assert (y[p >= t] == 0).mean() <= eps + 1e-9
     assert risk_threshold(p, np.zeros_like(y), 0.1) == np.inf
+
+
+# ---- selection / FDR gates -------------------------------------------------------------
+def test_bh_basic():
+    from somnisafe.selection import bh
+    p = np.array([0.001, 0.2, 0.01, 0.9])
+    assert bh(p, 0.05).tolist() == [True, False, True, False]
+    assert not bh(np.array([0.5, 0.6]), 0.05).any()
+
+
+def test_conformal_pvalues_unweighted_matches_formula():
+    from somnisafe.selection import conformal_pvalues
+    s_cal = np.array([0.1, 0.4, 0.7, 0.9, 0.95])
+    y_cal = np.array([0, 0, 0, 1, 1])
+    p = conformal_pvalues(s_cal, y_cal, np.array([0.05, 0.5, 0.99]))
+    # (#{null s_i >= s_j} + 1) / (n + 1)
+    assert np.allclose(p, [4 / 6, 2 / 6, 1 / 6])
+
+
+def test_conformal_selection_controls_fdr_exchangeable():
+    from somnisafe.selection import conformal_selection
+    rng = np.random.default_rng(0)
+    fdps = []
+    for _ in range(300):
+        y = rng.random(400) < 0.6
+        s = np.clip(0.5 + 0.25 * (y - 0.5) + rng.normal(0, 0.2, 400), 0, 1)
+        sel = conformal_selection(s[:200], y[:200].astype(int), s[200:], 0.1)
+        fdps.append((~y[200:][sel]).mean() if sel.any() else 0.0)
+    assert np.mean(fdps) <= 0.11
+
+
+def test_weighted_split_equals_unweighted_with_unit_weights():
+    from somnisafe.conformal import SplitConformal
+    from somnisafe.selection import weighted_split_sets
+    rng = np.random.default_rng(1)
+    p1 = rng.random(50); y = (rng.random(50) < p1).astype(int)
+    P = np.c_[1 - p1, p1]
+    pt = rng.random(20); Pt = np.c_[1 - pt, pt]
+    a = SplitConformal(0.1).fit(P, y).predict_sets(Pt)
+    b = weighted_split_sets(P, y, Pt, 0.1, np.ones(50), np.ones(20))
+    assert (a == b).all()
+
+
+def test_em_prior_recovers_shift():
+    from somnisafe.selection import em_prior, prior_shift
+    rng = np.random.default_rng(2)
+    y = rng.random(5000) < 0.8
+    z = rng.normal(np.where(y, 1.0, -1.0), 1.0)
+    p_bal = 1 / (1 + np.exp(-2 * z))  # Bayes posterior at prior 0.5
+    assert abs(em_prior(p_bal) - 0.8) < 0.03
+    assert np.all(np.diff(prior_shift(np.array([0.2, 0.5, 0.8]), 0.8)) > 0)

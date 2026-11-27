@@ -1,0 +1,7 @@
+seed 0 done
+seed 1 done
+seed 2 done
+         mean                   std               
+scheme   lolo random subject   lolo random subject
+pred                                              
+CNN     0.535  0.704   0.669  0.024  0.025   0.065
