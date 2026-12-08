@@ -3,3 +3,7 @@ data/
 results/*.parquet
 __pycache__/
 *.pyc
+paper/*.log
+paper/*.blg
+paper/*.aux
+paper/*.bbl
