@@ -1,0 +1,320 @@
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+== mm_late_strict_stage, local share 0.3: n test rows 5354 (5 seeds), no-dream rate 0.259
+                          policy  act_rate  wrong  wrong_lo  wrong_hi  recall  ratio  ratio_lo  ratio_hi  n_act
+                  other|SCP@0.05     0.182  0.119     0.085     0.157   0.216  0.556     0.399     0.735    972
+                  other|MCP@0.05     0.154  0.125     0.088     0.166   0.181  0.568     0.401     0.757    823
+            other|Threshold@0.05     0.148  0.147     0.110     0.188   0.171  0.568     0.426     0.721    795
+                   other|CS@0.05     0.210  0.117     0.081     0.159   0.250  0.686     0.474     0.938   1123
+                  free|wSCP@0.05     0.019  0.099     0.021     0.219   0.023  0.363     0.074     0.823    101
+                   free|wCS@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+              free|Prior EM@0.05     0.665  0.197     0.163     0.234   0.721  0.985     0.819     1.171   3562
+            free|Prior BBSE@0.05     0.516  0.167     0.129     0.212   0.580  0.985     0.766     1.238   2762
+           local|Prior-only@0.05     0.122  0.067     0.031     0.112   0.154  1.000     0.473     1.659    655
+          local|Prior shift@0.05     0.153  0.068     0.034     0.111   0.192  0.909     0.448     1.481    818
+                local|Platt@0.05     0.127  0.065     0.030     0.108   0.160  0.824     0.387     1.405    679
+            local|Threshold@0.05     0.230  0.095     0.059     0.138   0.281  0.584     0.376     0.826   1232
+                  local|SCP@0.05     0.282  0.106     0.075     0.144   0.340  0.698     0.497     0.935   1509
+                  local|MCP@0.05     0.052  0.122     0.058     0.200   0.062  0.312     0.149     0.505    278
+                   local|CS@0.05     0.177  0.100     0.053     0.151   0.215  0.633     0.354     0.918    948
+                  other|LTT@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                  local|LTT@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+             local|LTT-subj@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                   free|WCS@0.05     0.000  0.000     0.000     0.000   0.001  0.000     0.000     0.000      2
+                 other|LORD@0.05     0.000  0.000     0.000     0.000   0.000  0.000     0.000     0.000      1
+                 local|LORD@0.05     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+            online|Feedback@0.05     0.062  0.141     0.088     0.202   0.072  0.587     0.370     0.847    333
+        online|Feedback-cap@0.05     0.100  0.114     0.074     0.158   0.120  0.579     0.374     0.808    537
+       online|Feedback-q0.1@0.05     0.130  0.141     0.100     0.183   0.151  0.552     0.396     0.723    697
+        query|Feedback-q0.1@0.05     0.011  0.131     0.055     0.221   0.013  0.497     0.205     0.857     61
+      online|Feedback-q0.25@0.05     0.102  0.130     0.087     0.178   0.119  0.496     0.334     0.681    545
+       query|Feedback-q0.25@0.05     0.022  0.110     0.056     0.174   0.026  0.413     0.207     0.671    118
+       online|Feedback-q0.5@0.05     0.078  0.122     0.080     0.170   0.092  0.507     0.337     0.705    417
+        query|Feedback-q0.5@0.05     0.037  0.131     0.082     0.190   0.043  0.542     0.336     0.796    198
+              online|Retune@0.05     0.080  0.133     0.087     0.188   0.094  0.517     0.335     0.741    428
+                 online|ACI@0.05     0.202  0.125     0.091     0.164   0.239  0.609     0.441     0.791   1084
+      online|Feedback+local@0.05     0.167  0.061     0.034     0.095   0.212  0.487     0.274     0.743    896
+  online|Feedback+local-cap@0.05     0.192  0.059     0.034     0.090   0.244  0.476     0.276     0.710   1028
+ online|Feedback+local-q0.1@0.05     0.225  0.073     0.046     0.107   0.281  0.602     0.377     0.877   1204
+  query|Feedback+local-q0.1@0.05     0.020  0.067     0.024     0.120   0.025  0.508     0.183     0.889    105
+online|Feedback+local-q0.25@0.05     0.181  0.075     0.048     0.109   0.226  0.506     0.328     0.721    970
+ query|Feedback+local-q0.25@0.05     0.040  0.056     0.026     0.094   0.051  0.381     0.176     0.653    214
+ online|Feedback+local-q0.5@0.05     0.179  0.075     0.047     0.109   0.223  0.540     0.343     0.770    956
+  query|Feedback+local-q0.5@0.05     0.087  0.069     0.038     0.107   0.110  0.487     0.262     0.792    467
+        online|Retune+local@0.05     0.189  0.066     0.037     0.102   0.238  0.501     0.286     0.761   1013
+           online|ACI+local@0.05     0.307  0.099     0.072     0.129   0.374  0.643     0.474     0.832   1645
+          eta|Feedback-0.02@0.05     0.094  0.139     0.095     0.191   0.109  0.567     0.391     0.775    503
+           eta|Feedback-0.1@0.05     0.071  0.087     0.051     0.130   0.087  0.448     0.261     0.679    379
+           eta|Feedback-0.2@0.05     0.076  0.084     0.055     0.118   0.094  0.460     0.305     0.661    407
+                   other|SCP@0.1     0.320  0.143     0.109     0.178   0.370  0.654     0.506     0.809   1711
+                   other|MCP@0.1     0.308  0.131     0.098     0.166   0.361  0.615     0.465     0.777   1649
+             other|Threshold@0.1     0.459  0.186     0.150     0.222   0.504  0.752     0.612     0.889   2458
+                    other|CS@0.1     0.617  0.185     0.151     0.220   0.679  0.916     0.758     1.092   3304
+                   free|wSCP@0.1     0.063  0.097     0.051     0.154   0.077  0.423     0.223     0.717    339
+                    free|wCS@0.1     0.007  0.143     0.030     0.333   0.008  0.318     0.067     0.742     35
+               free|Prior EM@0.1     0.716  0.209     0.174     0.245   0.765  1.003     0.842     1.188   3835
+             free|Prior BBSE@0.1     0.545  0.175     0.137     0.218   0.607  0.993     0.787     1.228   2919
+            local|Prior-only@0.1     0.196  0.066     0.030     0.109   0.247  1.000     0.460     1.632   1048
+           local|Prior shift@0.1     0.277  0.086     0.056     0.122   0.342  0.765     0.511     1.081   1484
+                 local|Platt@0.1     0.204  0.069     0.034     0.111   0.257  0.731     0.362     1.213   1093
+             local|Threshold@0.1     0.347  0.124     0.081     0.171   0.410  0.673     0.470     0.900   1857
+                   local|SCP@0.1     0.402  0.119     0.089     0.153   0.478  0.693     0.522     0.879   2154
+                   local|MCP@0.1     0.141  0.197     0.121     0.281   0.153  0.536     0.334     0.749    756
+                    local|CS@0.1     0.330  0.136     0.088     0.189   0.385  0.721     0.498     0.963   1768
+                   other|LTT@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                   local|LTT@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+              local|LTT-subj@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+                    free|WCS@0.1     0.004  0.105     0.000     0.300   0.004  0.431     0.000     1.218     19
+                  other|LORD@0.1     0.044  0.150     0.089     0.220   0.050  0.966     0.569     1.462    233
+                  local|LORD@0.1     0.000  0.000       NaN       NaN   0.000    NaN       NaN       NaN      0
+             online|Feedback@0.1     0.272  0.114     0.085     0.145   0.326  0.639     0.486     0.809   1458
+         online|Feedback-cap@0.1     0.287  0.112     0.085     0.143   0.344  0.638     0.486     0.804   1539
+        online|Feedback-q0.1@0.1     0.265  0.129     0.099     0.166   0.311  0.739     0.560     0.960   1418
+         query|Feedback-q0.1@0.1     0.024  0.159     0.093     0.230   0.027  0.891     0.530     1.261    126
+       online|Feedback-q0.25@0.1     0.221  0.122     0.092     0.156   0.261  0.675     0.506     0.867   1181
+        query|Feedback-q0.25@0.1     0.049  0.158     0.106     0.211   0.055  0.899     0.627     1.176    260
+        online|Feedback-q0.5@0.1     0.244  0.124     0.095     0.157   0.288  0.613     0.471     0.776   1306
+         query|Feedback-q0.5@0.1     0.114  0.137     0.100     0.179   0.133  0.677     0.492     0.875    612
+               online|Retune@0.1     0.362  0.125     0.098     0.155   0.428  0.586     0.460     0.726   1940
+                  online|ACI@0.1     0.362  0.140     0.107     0.175   0.419  0.695     0.540     0.857   1936
+       online|Feedback+local@0.1     0.304  0.076     0.049     0.110   0.379  0.507     0.326     0.726   1628
+   online|Feedback+local-cap@0.1     0.307  0.078     0.051     0.111   0.382  0.513     0.332     0.728   1645
+  online|Feedback+local-q0.1@0.1     0.278  0.106     0.067     0.152   0.335  0.724     0.487     0.986   1488
+   query|Feedback+local-q0.1@0.1     0.024  0.108     0.049     0.178   0.029  0.706     0.344     1.113    130
+ online|Feedback+local-q0.25@0.1     0.272  0.086     0.055     0.122   0.336  0.669     0.438     0.917   1457
+  query|Feedback+local-q0.25@0.1     0.061  0.077     0.044     0.118   0.075  0.600     0.353     0.887    324
+  online|Feedback+local-q0.5@0.1     0.290  0.079     0.052     0.109   0.360  0.516     0.342     0.710   1550
+   query|Feedback+local-q0.5@0.1     0.137  0.084     0.056     0.117   0.170  0.550     0.361     0.775    735
+         online|Retune+local@0.1     0.303  0.089     0.055     0.130   0.373  0.572     0.355     0.818   1623
+            online|ACI+local@0.1     0.427  0.125     0.095     0.158   0.504  0.724     0.555     0.908   2288
+           eta|Feedback-0.02@0.1     0.342  0.128     0.100     0.160   0.402  0.618     0.486     0.764   1831
+            eta|Feedback-0.1@0.1     0.258  0.100     0.074     0.132   0.313  0.599     0.439     0.793   1380
+            eta|Feedback-0.2@0.1     0.193  0.094     0.065     0.126   0.236  0.677     0.481     0.906   1035
+                      ref|Always     1.000  0.259     0.220     0.301   1.000  1.000     0.857     1.150   5354
+                      ref|Argmax     0.725  0.190     0.158     0.224   0.792  0.853     0.714     1.004   3882F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:78: RuntimeWarning: invalid value encountered in divide
+  da = (mults @ sums[a].wrong.to_numpy(float)) / (mults @ sums[a].act.to_numpy(float))
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:83: RuntimeWarning: invalid value encountered in scalar divide
+  "pooled_diff": float(sums[a].wrong.sum() / sums[a].act.sum() - sums[b].wrong.sum() / sums[b].act.sum()),
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\scipy\stats\_wilcoxon.py:172: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:71: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ra = g.apply(lambda x: (x[a] & (x.y == 0)).sum() / x[a].sum() if x[a].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\scripts\rev_analysis.py:72: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  rb = g.apply(lambda x: (x[b] & (x.y == 0)).sum() / x[b].sum() if x[b].sum() else np.nan)
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+
+
+Paired comparisons (a - b):
+ eps                          a                     b  pairs  median_diff  wilcoxon_p  pooled_diff  diff_lo  diff_hi
+0.05             other|SCP@0.05        local|SCP@0.05     28      -0.0008      0.1779       0.0133  -0.0123   0.0379
+0.05              other|CS@0.05         local|CS@0.05      4      -0.0103         NaN       0.0164  -0.0357   0.0692
+0.05             local|SCP@0.05 local|Prior-only@0.05      6       0.0016      0.0625       0.0389   0.0088   0.0697
+0.05              local|CS@0.05 local|Prior-only@0.05      6       0.0000      0.5000       0.0330  -0.0023   0.0735
+0.05              free|wCS@0.05         other|CS@0.05      0          NaN         NaN          NaN      NaN      NaN
+0.05       online|Feedback@0.05        other|SCP@0.05     27       0.0417      0.0068       0.0218  -0.0120   0.0627
+0.05 online|Feedback+local@0.05        local|SCP@0.05     23       0.0000      0.3703      -0.0446  -0.0741  -0.0135
+0.05 online|Feedback+local@0.05 local|Prior-only@0.05      6       0.0001      0.8750      -0.0058  -0.0387   0.0247
+0.10              other|SCP@0.1         local|SCP@0.1     30       0.0000      0.1808       0.0233   0.0102   0.0376
+0.10               other|CS@0.1          local|CS@0.1     17       0.0000      0.4413       0.0495  -0.0027   0.1000
+0.10              local|SCP@0.1  local|Prior-only@0.1      9       0.0000      0.6875       0.0535   0.0177   0.0887
+0.10               local|CS@0.1  local|Prior-only@0.1      9       0.0000      1.0000       0.0699   0.0234   0.1194
+0.10               free|wCS@0.1          other|CS@0.1      1       0.1429         NaN      -0.0424  -0.1573   0.1419
+0.10        online|Feedback@0.1         other|SCP@0.1     30       0.0404      0.0003      -0.0288  -0.0509  -0.0064
+0.10  online|Feedback+local@0.1         local|SCP@0.1     23       0.0000      0.3945      -0.0431  -0.0693  -0.0152
+0.10  online|Feedback+local@0.1  local|Prior-only@0.1      9       0.0000      0.3125       0.0103  -0.0142   0.0354
+
+Per lab (eps 0.1):
+      lab                    policy  n_test_mean  no_dream  auroc  act_rate  wrong  wrong_lo  wrong_hi  ratio
+DeGennaro             other|SCP@0.1        334.0     0.317  0.524     0.214  0.244     0.178     0.326  0.767
+DeGennaro              other|CS@0.1        334.0     0.317  0.524     0.422  0.317     0.251     0.396  0.996
+DeGennaro             free|wSCP@0.1        334.0     0.317  0.524     0.088  0.177     0.078     0.333  0.549
+DeGennaro         free|Prior EM@0.1        334.0     0.317  0.524     0.637  0.314     0.250     0.391  1.008
+DeGennaro      local|Prior-only@0.1        334.0     0.317  0.524     0.000  0.000       NaN       NaN    NaN
+DeGennaro           local|Platt@0.1        334.0     0.317  0.524     0.000  0.000       NaN       NaN    NaN
+DeGennaro       local|Threshold@0.1        334.0     0.317  0.524     0.007  0.273     0.000     0.500  0.815
+DeGennaro             local|SCP@0.1        334.0     0.317  0.524     0.195  0.236     0.156     0.336  0.748
+DeGennaro              local|CS@0.1        334.0     0.317  0.524     0.000  0.000       NaN       NaN    NaN
+DeGennaro             other|LTT@0.1        334.0     0.317  0.524     0.000  0.000       NaN       NaN    NaN
+DeGennaro             local|LTT@0.1        334.0     0.317  0.524     0.000  0.000       NaN       NaN    NaN
+DeGennaro              free|WCS@0.1        334.0     0.317  0.524     0.001  0.000     0.000     0.000  0.000
+DeGennaro       online|Feedback@0.1        334.0     0.317  0.524     0.048  0.375     0.260     0.512  1.181
+DeGennaro online|Feedback+local@0.1        334.0     0.317  0.524     0.004  0.167     0.000     1.000  0.512
+DeGennaro                ref|Always        334.0     0.317  0.524     1.000  0.317     0.252     0.395  1.000
+     LODE             other|SCP@0.1         87.4     0.297  0.677     0.547  0.201     0.091     0.335  0.672
+     LODE              other|CS@0.1         87.4     0.297  0.677     0.986  0.295     0.178     0.429  0.993
+     LODE             free|wSCP@0.1         87.4     0.297  0.677     0.066  0.103     0.000     0.278  0.357
+     LODE         free|Prior EM@0.1         87.4     0.297  0.677     1.000  0.297     0.180     0.431  1.000
+     LODE      local|Prior-only@0.1         87.4     0.297  0.677     0.000  0.000       NaN       NaN    NaN
+     LODE           local|Platt@0.1         87.4     0.297  0.677     0.034  0.267     0.083     0.500  0.718
+     LODE       local|Threshold@0.1         87.4     0.297  0.677     0.149  0.292     0.113     0.478  0.804
+     LODE             local|SCP@0.1         87.4     0.297  0.677     0.478  0.211     0.101     0.333  0.686
+     LODE              local|CS@0.1         87.4     0.297  0.677     0.119  0.327     0.143     0.519  0.872
+     LODE             other|LTT@0.1         87.4     0.297  0.677     0.000  0.000       NaN       NaN    NaN
+     LODE             local|LTT@0.1         87.4     0.297  0.677     0.000  0.000       NaN       NaN    NaN
+     LODE              free|WCS@0.1         87.4     0.297  0.677     0.005  0.500     0.000     1.000  1.840
+     LODE       online|Feedback@0.1         87.4     0.297  0.677     0.281  0.203     0.091     0.339  0.708
+     LODE online|Feedback+local@0.1         87.4     0.297  0.677     0.048  0.286     0.125     0.500  0.802
+     LODE                ref|Always         87.4     0.297  0.677     1.000  0.297     0.180     0.431  1.000
+  Noreika             other|SCP@0.1        182.6     0.427  0.769     0.065  0.000     0.000     0.000  0.000
+  Noreika              other|CS@0.1        182.6     0.427  0.769     0.059  0.019     0.000     0.066  0.043
+  Noreika             free|wSCP@0.1        182.6     0.427  0.769     0.042  0.000     0.000     0.000  0.000
+  Noreika         free|Prior EM@0.1        182.6     0.427  0.769     0.000  0.000       NaN       NaN    NaN
+  Noreika      local|Prior-only@0.1        182.6     0.427  0.769     0.000  0.000       NaN       NaN    NaN
+  Noreika           local|Platt@0.1        182.6     0.427  0.769     0.066  0.017     0.000     0.075  0.037
+  Noreika       local|Threshold@0.1        182.6     0.427  0.769     0.452  0.240     0.078     0.388  0.547
+  Noreika             local|SCP@0.1        182.6     0.427  0.769     0.042  0.000     0.000     0.000  0.000
+  Noreika              local|CS@0.1        182.6     0.427  0.769     0.461  0.276     0.109     0.426  0.626
+  Noreika             other|LTT@0.1        182.6     0.427  0.769     0.000  0.000       NaN       NaN    NaN
+  Noreika             local|LTT@0.1        182.6     0.427  0.769     0.000  0.000       NaN       NaN    NaN
+  Noreika              free|WCS@0.1        182.6     0.427  0.769     0.005  0.200     0.000     1.000  0.467
+  Noreika       online|Feedback@0.1        182.6     0.427  0.769     0.163  0.074     0.008     0.176  0.173
+  Noreika online|Feedback+local@0.1        182.6     0.427  0.769     0.312  0.109     0.039     0.206  0.254
+  Noreika                ref|Always        182.6     0.427  0.769     1.000  0.427     0.288     0.552  1.000
+ Oudiette             other|SCP@0.1        155.6     0.087  0.689     0.647  0.072     0.029     0.124  0.786
+ Oudiette              other|CS@0.1        155.6     0.087  0.689     0.996  0.085     0.036     0.148  0.974
+ Oudiette             free|wSCP@0.1        155.6     0.087  0.689     0.000  0.000       NaN       NaN    NaN
+ Oudiette         free|Prior EM@0.1        155.6     0.087  0.689     1.000  0.087     0.036     0.153  1.000
+ Oudiette      local|Prior-only@0.1        155.6     0.087  0.689     0.796  0.095     0.039     0.164  1.000
+ Oudiette           local|Platt@0.1        155.6     0.087  0.689     0.728  0.102     0.042     0.175  1.060
+ Oudiette       local|Threshold@0.1        155.6     0.087  0.689     0.906  0.082     0.036     0.139  0.912
+ Oudiette             local|SCP@0.1        155.6     0.087  0.689     0.897  0.076     0.033     0.130  0.850
+ Oudiette              local|CS@0.1        155.6     0.087  0.689     0.796  0.095     0.039     0.164  1.000
+ Oudiette             other|LTT@0.1        155.6     0.087  0.689     0.000  0.000       NaN       NaN    NaN
+ Oudiette             local|LTT@0.1        155.6     0.087  0.689     0.000  0.000       NaN       NaN    NaN
+ Oudiette              free|WCS@0.1        155.6     0.087  0.689     0.000  0.000       NaN       NaN    NaN
+ Oudiette       online|Feedback@0.1        155.6     0.087  0.689     0.757  0.065     0.029     0.109  0.766
+ Oudiette online|Feedback+local@0.1        155.6     0.087  0.689     0.925  0.075     0.032     0.130  0.854
+ Oudiette                ref|Always        155.6     0.087  0.689     1.000  0.087     0.036     0.153  1.000
+  TWC_USA             other|SCP@0.1         16.8     0.155  0.535     0.071  0.000     0.000     0.000  0.000
+  TWC_USA              other|CS@0.1         16.8     0.155  0.535     0.250  0.143     0.000     0.375  1.029
+  TWC_USA             free|wSCP@0.1         16.8     0.155  0.535     0.024  0.000     0.000     0.000  0.000
+  TWC_USA         free|Prior EM@0.1         16.8     0.155  0.535     1.000  0.155     0.000     0.289  1.000
+  TWC_USA      local|Prior-only@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA           local|Platt@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA       local|Threshold@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA             local|SCP@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA              local|CS@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA             other|LTT@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA             local|LTT@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA              free|WCS@0.1         16.8     0.155  0.535     0.119  0.000     0.000     0.000  0.000
+  TWC_USA       online|Feedback@0.1         16.8     0.155  0.535     0.286  0.125     0.000     0.389  0.766
+  TWC_USA online|Feedback+local@0.1         16.8     0.155  0.535     0.000  0.000       NaN       NaN    NaN
+  TWC_USA                ref|Always         16.8     0.155  0.535     1.000  0.155     0.000     0.289  1.000
+    Turku             other|SCP@0.1         85.8     0.023  0.548     0.140  0.000     0.000     0.000  0.000
+    Turku              other|CS@0.1         85.8     0.023  0.548     0.977  0.024     0.000     0.071  1.009
+    Turku             free|wSCP@0.1         85.8     0.023  0.548     0.261  0.027     0.000     0.088  1.118
+    Turku         free|Prior EM@0.1         85.8     0.023  0.548     1.000  0.023     0.000     0.069  1.000
+    Turku      local|Prior-only@0.1         85.8     0.023  0.548     1.000  0.023     0.000     0.069  1.000
+    Turku           local|Platt@0.1         85.8     0.023  0.548     1.000  0.023     0.000     0.069  1.000
+    Turku       local|Threshold@0.1         85.8     0.023  0.548     0.956  0.024     0.000     0.073  1.051
+    Turku             local|SCP@0.1         85.8     0.023  0.548     0.914  0.026     0.000     0.077  1.112
+    Turku              local|CS@0.1         85.8     0.023  0.548     1.000  0.023     0.000     0.069  1.000
+    Turku             other|LTT@0.1         85.8     0.023  0.548     0.000  0.000       NaN       NaN    NaN
+    Turku             local|LTT@0.1         85.8     0.023  0.548     0.000  0.000       NaN       NaN    NaN
+    Turku              free|WCS@0.1         85.8     0.023  0.548     0.002  0.000     0.000     0.000  0.000
+    Turku       online|Feedback@0.1         85.8     0.023  0.548     0.385  0.030     0.000     0.095  1.098
+    Turku online|Feedback+local@0.1         85.8     0.023  0.548     0.998  0.023     0.000     0.069  1.002
+    Turku                ref|Always         85.8     0.023  0.548     1.000  0.023     0.000     0.069  1.000
+  Wamsley             other|SCP@0.1        208.6     0.236  0.655     0.467  0.150     0.086     0.226  0.637
+  Wamsley              other|CS@0.1        208.6     0.236  0.655     0.863  0.202     0.133     0.284  0.857
+  Wamsley             free|wSCP@0.1        208.6     0.236  0.655     0.011  0.091     0.000     1.000  0.377
+  Wamsley         free|Prior EM@0.1        208.6     0.236  0.655     1.000  0.236     0.159     0.326  1.000
+  Wamsley      local|Prior-only@0.1        208.6     0.236  0.655     0.000  0.000       NaN       NaN    NaN
+  Wamsley           local|Platt@0.1        208.6     0.236  0.655     0.022  0.087     0.000     0.500  0.366
+  Wamsley       local|Threshold@0.1        208.6     0.236  0.655     0.243  0.162     0.086     0.260  0.679
+  Wamsley             local|SCP@0.1        208.6     0.236  0.655     0.471  0.149     0.079     0.229  0.629
+  Wamsley              local|CS@0.1        208.6     0.236  0.655     0.237  0.154     0.075     0.255  0.644
+  Wamsley             other|LTT@0.1        208.6     0.236  0.655     0.000  0.000       NaN       NaN    NaN
+  Wamsley             local|LTT@0.1        208.6     0.236  0.655     0.000  0.000       NaN       NaN    NaN
+  Wamsley              free|WCS@0.1        208.6     0.236  0.655     0.000  0.000       NaN       NaN    NaN
+  Wamsley       online|Feedback@0.1        208.6     0.236  0.655     0.314  0.165     0.094     0.249  0.699
+  Wamsley online|Feedback+local@0.1        208.6     0.236  0.655     0.161  0.131     0.045     0.244  0.550
+  Wamsley                ref|Always        208.6     0.236  0.655     1.000  0.236     0.159     0.326  1.000
+
+Budget:
+ frac  loc_subj  loc_n  loc_c0                policy  act_rate  wrong  wrong_lo  wrong_hi
+  0.3       9.0   68.0    13.0 local|Prior-only@0.05     0.122  0.067     0.031     0.112
+  0.3       9.0   68.0    13.0  local|Threshold@0.05     0.230  0.095     0.059     0.138
+  0.3       9.0   68.0    13.0        local|SCP@0.05     0.282  0.106     0.075     0.144
+  0.3       9.0   68.0    13.0        local|MCP@0.05     0.052  0.122     0.058     0.200
+  0.3       9.0   68.0    13.0         local|CS@0.05     0.177  0.100     0.053     0.151
+  0.3       9.0   68.0    13.0  local|Prior-only@0.1     0.196  0.066     0.030     0.109
+  0.3       9.0   68.0    13.0   local|Threshold@0.1     0.347  0.124     0.081     0.171
+  0.3       9.0   68.0    13.0         local|SCP@0.1     0.402  0.119     0.089     0.153
+  0.3       9.0   68.0    13.0         local|MCP@0.1     0.141  0.197     0.121     0.281
+  0.3       9.0   68.0    13.0          local|CS@0.1     0.330  0.136     0.088     0.189

@@ -29,7 +29,7 @@ def guarantees(d, pols, eps):
     pl = ra.per_lab(d, pols).reset_index(drop=True)
     rows = []
     for p, g in pl.groupby("policy"):
-        acting = g[g.n_act >= 5]
+        acting = g[(g.n_act >= 5) & (g.n_test_mean >= 30)]  # TWC (24 awakenings) excluded
         meet = acting[acting.wrong <= eps]
         meet_ci = acting[acting.wrong_hi <= eps]
         worst = acting.loc[acting.wrong.idxmax()] if len(acting) else None

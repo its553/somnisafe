@@ -1,10 +1,10 @@
 policy,labs_acting,labs_meet,labs_meet_ci,worst_lab,worst_wrong,labs
-eta|Feedback-0.02@0.1,7,3,2,DeGennaro,0.28448275862068967,DeGennaro:0.28/0.14;LODE:0.18/0.47;Noreika:0.06/0.19;Oudiette:0.06/0.86;TWC_USA:0.12/0.28;Turku:0.03/0.56;Wamsley:0.17/0.49
-eta|Feedback-0.1@0.1,7,3,1,DeGennaro,0.3617021276595745,DeGennaro:0.36/0.03;LODE:0.32/0.11;Noreika:0.08/0.12;Oudiette:0.07/0.88;TWC_USA:0.13/0.26;Turku:0.02/0.65;Wamsley:0.16/0.20
-eta|Feedback-0.2@0.1,7,2,1,LODE,0.45,DeGennaro:0.32/0.02;LODE:0.45/0.04;Noreika:0.11/0.11;Oudiette:0.06/0.79;TWC_USA:0.12/0.27;Turku:0.02/0.72;Wamsley:0.16/0.12
-free|Prior BBSE@0.1,6,2,1,DeGennaro,0.3049119555143652,DeGennaro:0.30/0.65;LODE:0.27/1.00;Oudiette:0.08/1.00;TWC_USA:0.14/0.80;Turku:0.02/1.00;Wamsley:0.24/1.00
-free|Prior EM@0.1,6,2,1,DeGennaro,0.30837004405286345,DeGennaro:0.31/0.82;LODE:0.27/1.00;Oudiette:0.08/1.00;TWC_USA:0.15/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
-free|WCS@0.1,1,1,1,TWC_USA,0.0,TWC_USA:0.00/0.06
+eta|Feedback-0.02@0.1,6,3,2,DeGennaro,0.28448275862068967,DeGennaro:0.28/0.14;LODE:0.18/0.47;Noreika:0.06/0.19;Oudiette:0.06/0.86;Turku:0.03/0.56;Wamsley:0.17/0.49
+eta|Feedback-0.1@0.1,6,3,1,DeGennaro,0.3617021276595745,DeGennaro:0.36/0.03;LODE:0.32/0.11;Noreika:0.08/0.12;Oudiette:0.07/0.88;Turku:0.02/0.65;Wamsley:0.16/0.20
+eta|Feedback-0.2@0.1,6,2,1,LODE,0.45,DeGennaro:0.32/0.02;LODE:0.45/0.04;Noreika:0.11/0.11;Oudiette:0.06/0.79;Turku:0.02/0.72;Wamsley:0.16/0.12
+free|Prior BBSE@0.1,5,2,1,DeGennaro,0.3049119555143652,DeGennaro:0.30/0.65;LODE:0.27/1.00;Oudiette:0.08/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
+free|Prior EM@0.1,5,2,1,DeGennaro,0.30837004405286345,DeGennaro:0.31/0.82;LODE:0.27/1.00;Oudiette:0.08/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
+free|WCS@0.1,0,0,0,,,
 free|wCS@0.1,1,0,0,Noreika,0.15151515151515152,Noreika:0.15/0.03
 free|wSCP@0.1,5,3,1,Wamsley,0.25,DeGennaro:0.18/0.06;LODE:0.07/0.06;Noreika:0.00/0.03;Turku:0.03/0.26;Wamsley:0.25/0.02
 local|CS@0.1,5,2,1,LODE,0.2982456140350877,LODE:0.30/0.12;Noreika:0.23/0.44;Oudiette:0.09/0.80;Turku:0.02/1.00;Wamsley:0.16/0.23
@@ -19,29 +19,31 @@ local|Retrain+CS@0.1,4,2,1,Noreika,0.30971993410214166,Noreika:0.31/0.52;Oudiett
 local|Retrain+SCP@0.1,6,3,1,LODE,0.22627737226277372,DeGennaro:0.18/0.11;LODE:0.23/0.29;Noreika:0.05/0.13;Oudiette:0.08/0.75;Turku:0.02/0.88;Wamsley:0.16/0.33
 local|SCP@0.1,6,3,2,DeGennaro,0.23964497041420119,DeGennaro:0.24/0.20;LODE:0.19/0.52;Noreika:0.00/0.03;Oudiette:0.07/0.87;Turku:0.02/0.90;Wamsley:0.16/0.48
 local|Threshold@0.1,6,2,1,LODE,0.2602739726027397,DeGennaro:0.19/0.02;LODE:0.26/0.15;Noreika:0.20/0.43;Oudiette:0.08/0.91;Turku:0.02/0.96;Wamsley:0.16/0.25
+online|ACI+local@0.1,6,3,2,DeGennaro,0.25116279069767444,DeGennaro:0.25/0.26;LODE:0.18/0.48;Noreika:0.00/0.03;Oudiette:0.07/0.94;Turku:0.02/0.91;Wamsley:0.17/0.53
+online|ACI@0.1,6,3,2,DeGennaro,0.2430379746835443,DeGennaro:0.24/0.24;LODE:0.18/0.52;Noreika:0.00/0.03;Oudiette:0.06/0.72;Turku:0.01/0.31;Wamsley:0.16/0.50
 online|Feedback+local-cap@0.1,6,2,1,DeGennaro,0.2727272727272727,DeGennaro:0.27/0.01;LODE:0.17/0.08;Noreika:0.10/0.28;Oudiette:0.07/0.94;Turku:0.02/1.00;Wamsley:0.13/0.15
 online|Feedback+local-q0.1@0.1,6,2,1,LODE,0.2608695652173913,DeGennaro:0.23/0.03;LODE:0.26/0.10;Noreika:0.15/0.12;Oudiette:0.09/0.72;Turku:0.02/1.00;Wamsley:0.19/0.07
 online|Feedback+local-q0.25@0.1,6,2,1,DeGennaro,0.22641509433962265,DeGennaro:0.23/0.03;LODE:0.19/0.09;Noreika:0.15/0.20;Oudiette:0.07/0.75;Turku:0.02/1.00;Wamsley:0.17/0.11
 online|Feedback+local-q0.5@0.1,6,2,1,LODE,0.23684210526315788,DeGennaro:0.17/0.04;LODE:0.24/0.08;Noreika:0.12/0.32;Oudiette:0.08/0.95;Turku:0.02/1.00;Wamsley:0.14/0.12
 online|Feedback+local@0.1,6,2,1,LODE,0.24,DeGennaro:0.22/0.01;LODE:0.24/0.05;Noreika:0.10/0.28;Oudiette:0.07/0.94;Turku:0.02/1.00;Wamsley:0.13/0.15
-online|Feedback-cap@0.1,7,3,1,DeGennaro,0.2803030303030303,DeGennaro:0.28/0.08;LODE:0.19/0.31;Noreika:0.08/0.15;Oudiette:0.06/0.88;TWC_USA:0.12/0.28;Turku:0.03/0.60;Wamsley:0.16/0.32
-online|Feedback-q0.1@0.1,7,2,1,DeGennaro,0.2925170068027211,DeGennaro:0.29/0.09;LODE:0.27/0.43;Noreika:0.12/0.13;Oudiette:0.07/0.94;TWC_USA:0.14/0.24;Turku:0.03/0.44;Wamsley:0.22/0.14
-online|Feedback-q0.25@0.1,7,3,1,DeGennaro,0.32954545454545453,DeGennaro:0.33/0.05;LODE:0.22/0.20;Noreika:0.05/0.12;Oudiette:0.08/0.80;TWC_USA:0.19/0.24;Turku:0.02/0.62;Wamsley:0.19/0.20
-online|Feedback-q0.5@0.1,7,3,1,DeGennaro,0.3783783783783784,DeGennaro:0.38/0.04;LODE:0.18/0.38;Noreika:0.07/0.18;Oudiette:0.07/0.62;TWC_USA:0.18/0.25;Turku:0.02/0.63;Wamsley:0.17/0.38
-online|Feedback@0.1,7,3,1,DeGennaro,0.2845528455284553,DeGennaro:0.28/0.07;LODE:0.19/0.29;Noreika:0.08/0.15;Oudiette:0.06/0.88;TWC_USA:0.12/0.28;Turku:0.03/0.60;Wamsley:0.16/0.32
+online|Feedback-cap@0.1,6,3,1,DeGennaro,0.2803030303030303,DeGennaro:0.28/0.08;LODE:0.19/0.31;Noreika:0.08/0.15;Oudiette:0.06/0.88;Turku:0.03/0.60;Wamsley:0.16/0.32
+online|Feedback-q0.1@0.1,6,2,1,DeGennaro,0.2925170068027211,DeGennaro:0.29/0.09;LODE:0.27/0.43;Noreika:0.12/0.13;Oudiette:0.07/0.94;Turku:0.03/0.44;Wamsley:0.22/0.14
+online|Feedback-q0.25@0.1,6,3,1,DeGennaro,0.32954545454545453,DeGennaro:0.33/0.05;LODE:0.22/0.20;Noreika:0.05/0.12;Oudiette:0.08/0.80;Turku:0.02/0.62;Wamsley:0.19/0.20
+online|Feedback-q0.5@0.1,6,3,1,DeGennaro,0.3783783783783784,DeGennaro:0.38/0.04;LODE:0.18/0.38;Noreika:0.07/0.18;Oudiette:0.07/0.62;Turku:0.02/0.63;Wamsley:0.17/0.38
+online|Feedback@0.1,6,3,1,DeGennaro,0.2845528455284553,DeGennaro:0.28/0.07;LODE:0.19/0.29;Noreika:0.08/0.15;Oudiette:0.06/0.88;Turku:0.03/0.60;Wamsley:0.16/0.32
 online|Retune+local@0.1,6,2,1,LODE,0.35714285714285715,DeGennaro:0.21/0.01;LODE:0.36/0.03;Noreika:0.13/0.34;Oudiette:0.08/0.97;Turku:0.02/0.96;Wamsley:0.17/0.11
-online|Retune@0.1,7,3,2,DeGennaro,0.2693726937269373,DeGennaro:0.27/0.16;LODE:0.20/0.45;Noreika:0.08/0.21;Oudiette:0.06/0.81;TWC_USA:0.15/0.30;Turku:0.03/0.44;Wamsley:0.17/0.48
-other|CS@0.1,7,3,1,DeGennaro,0.31660692951015534,DeGennaro:0.32/0.50;LODE:0.27/0.98;Noreika:0.03/0.03;Oudiette:0.08/0.99;TWC_USA:0.17/0.68;Turku:0.02/0.99;Wamsley:0.21/0.91
+online|Retune@0.1,6,3,2,DeGennaro,0.2693726937269373,DeGennaro:0.27/0.16;LODE:0.20/0.45;Noreika:0.08/0.21;Oudiette:0.06/0.81;Turku:0.03/0.44;Wamsley:0.17/0.48
+other|CS@0.1,6,3,1,DeGennaro,0.31660692951015534,DeGennaro:0.32/0.50;LODE:0.27/0.98;Noreika:0.03/0.03;Oudiette:0.08/0.99;Turku:0.02/0.99;Wamsley:0.21/0.91
 other|LORD@0.1,2,1,0,LODE,0.2608695652173913,LODE:0.26/0.19;Oudiette:0.08/0.19
 other|LTT@0.1,0,0,0,,,
 other|MCP@0.1,6,3,1,DeGennaro,0.26239067055393583,DeGennaro:0.26/0.21;LODE:0.19/0.51;Noreika:0.03/0.08;Oudiette:0.06/0.68;Turku:0.02/0.19;Wamsley:0.16/0.40
-other|SCP@0.1,7,4,3,DeGennaro,0.242914979757085,DeGennaro:0.24/0.15;LODE:0.19/0.57;Noreika:0.02/0.05;Oudiette:0.07/0.61;TWC_USA:0.00/0.06;Turku:0.00/0.13;Wamsley:0.15/0.47
-other|Threshold@0.1,7,3,2,DeGennaro,0.31216216216216214,DeGennaro:0.31/0.44;LODE:0.23/0.70;Noreika:0.09/0.21;Oudiette:0.05/0.68;TWC_USA:0.15/0.30;Turku:0.03/0.40;Wamsley:0.19/0.74
+other|SCP@0.1,6,3,2,DeGennaro,0.242914979757085,DeGennaro:0.24/0.15;LODE:0.19/0.57;Noreika:0.02/0.05;Oudiette:0.07/0.61;Turku:0.00/0.13;Wamsley:0.15/0.47
+other|Threshold@0.1,6,3,2,DeGennaro,0.31216216216216214,DeGennaro:0.31/0.44;LODE:0.23/0.70;Noreika:0.09/0.21;Oudiette:0.05/0.68;Turku:0.03/0.40;Wamsley:0.19/0.74
 query|Feedback+local-q0.1@0.1,6,2,1,Wamsley,0.4444444444444444,DeGennaro:0.25/0.00;LODE:0.17/0.01;Noreika:0.33/0.01;Oudiette:0.07/0.07;Turku:0.00/0.08;Wamsley:0.44/0.01
 query|Feedback+local-q0.25@0.1,6,2,1,Wamsley,0.25,DeGennaro:0.14/0.01;LODE:0.11/0.02;Noreika:0.18/0.04;Oudiette:0.06/0.17;Turku:0.02/0.23;Wamsley:0.25/0.02
 query|Feedback+local-q0.5@0.1,6,2,1,LODE,0.2,DeGennaro:0.11/0.02;LODE:0.20/0.04;Noreika:0.10/0.15;Oudiette:0.06/0.46;Turku:0.02/0.47;Wamsley:0.18/0.05
 query|Feedback-q0.1@0.1,6,2,1,Wamsley,0.38461538461538464,DeGennaro:0.33/0.01;LODE:0.15/0.04;Noreika:0.23/0.01;Oudiette:0.03/0.08;Turku:0.07/0.03;Wamsley:0.38/0.01
 query|Feedback-q0.25@0.1,6,2,1,DeGennaro,0.42105263157894735,DeGennaro:0.42/0.01;LODE:0.35/0.04;Noreika:0.15/0.02;Oudiette:0.05/0.18;Turku:0.02/0.14;Wamsley:0.27/0.04
-query|Feedback-q0.5@0.1,7,3,1,DeGennaro,0.48484848484848486,DeGennaro:0.48/0.02;LODE:0.18/0.17;Noreika:0.08/0.08;Oudiette:0.07/0.29;TWC_USA:0.18/0.12;Turku:0.02/0.29;Wamsley:0.15/0.18
-ref|Always,7,2,1,Noreika,0.33476394849785407,DeGennaro:0.32/1.00;LODE:0.27/1.00;Noreika:0.33/1.00;Oudiette:0.08/1.00;TWC_USA:0.15/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
-ref|Argmax,7,3,1,DeGennaro,0.3241317898486198,DeGennaro:0.32/0.67;LODE:0.27/0.95;Noreika:0.05/0.23;Oudiette:0.08/0.99;TWC_USA:0.18/0.81;Turku:0.02/0.99;Wamsley:0.20/0.86
+query|Feedback-q0.5@0.1,6,3,1,DeGennaro,0.48484848484848486,DeGennaro:0.48/0.02;LODE:0.18/0.17;Noreika:0.08/0.08;Oudiette:0.07/0.29;Turku:0.02/0.29;Wamsley:0.15/0.18
+ref|Always,6,2,1,Noreika,0.33476394849785407,DeGennaro:0.32/1.00;LODE:0.27/1.00;Noreika:0.33/1.00;Oudiette:0.08/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
+ref|Argmax,6,3,1,DeGennaro,0.3241317898486198,DeGennaro:0.32/0.67;LODE:0.27/0.95;Noreika:0.05/0.23;Oudiette:0.08/0.99;Turku:0.02/0.99;Wamsley:0.20/0.86

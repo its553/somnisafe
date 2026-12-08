@@ -71,6 +71,9 @@ z-score each feature within `dataset`, save as `data/cache/features_w30_sitez.pa
 | `certify_budget.py` | `results/certify_budget.csv` (labelled awakenings needed for an LTT certificate) |
 | `stream_analysis.py` | `results/streams_*_{bylab,overall}.csv` (feedback gate: bound value, lock-out, reports requested) |
 | `all_gates_table.py` | `results/all_gates_table.md` (every gate, pooled and per site; supplementary table) |
+| `harmonise.py` | `results/harmonise.csv` (per-lab / per-subject z-scoring, DANN: held-out-lab AUROC, within-stage AUROC, lab ID) |
+| `lockout_check.py` | `results/lockout_check.csv` (feedback-gate error before lock-out vs always-act error after) |
+| `cost_analysis.py` | `results/cost_*_{rates,best}.csv` (wrong cues, missed cues, report awakenings; best gate by cost) |
 | `make_mm_figures.py` | `paper/figures/mm_fig1_modalities.pdf`, `mm_fig2_gates.pdf` (figures used in the paper) |
 
 ### Multimodal experiment (the paper's main analysis)
@@ -85,7 +88,7 @@ fixed-sequence), `ltt_subject_threshold` (one awakening per subject),
 (online FDR) and `feedback_gate` (closed-loop threshold update after each action; deterministic
 bound wrong - eps*acts <= (1 + eta - theta0)/eta); `feedback_trace` adds partial feedback
 (query a report with probability q, importance-weighted update), a lock-out cap and lock-out
-detection; `retune_gate` is the same-feedback baseline.
+detection; `retune_gate` is the same-feedback baseline and `aci_scp_gate` the full-feedback ACI baseline.
 
 ### Revision experiment (EEG only)
 

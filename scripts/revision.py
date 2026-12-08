@@ -36,7 +36,7 @@ from somnisafe.models import fit_predict  # noqa: E402
 from somnisafe.records import annotate  # noqa: E402
 from somnisafe.selection import (bbse_prior, conformal_pvalues, conformal_selection,  # noqa: E402
                                  density_ratio, em_prior, feedback_gate, feedback_trace, lockout_start,
-                                 lord_pp, ltt_subject_threshold, retune_gate,
+                                 lord_pp, ltt_subject_threshold, retune_gate, aci_scp_gate,
                                  ltt_threshold, platt, prior_shift, weighted_conformal_selection,
                                  weighted_split_sets)
 
@@ -169,6 +169,7 @@ def gates(p_srccal, y_srccal, p_loc, y_loc, p_te, w_srccal, w_te, eps,
                                 "locked": lk is not None, "lost_share": (len(ps) - lk) / len(ps) if lk is not None else 0.0,
                                 "bound": eps + (1 + ETA / q - th0 + clip) / (ETA * a.sum()) if a.sum() else np.nan})
         out[f"online|Retune{'' if name == 'Feedback' else '+local'}"] = retune_gate(ps, ys, eps, sc, yc)[inv]
+        out[f"online|ACI{'' if name == 'Feedback' else '+local'}"] = aci_scp_gate(ps, ys, eps, sc, yc)[inv]
     for eta in (0.02, 0.1, 0.2):  # step-size sensitivity (main analysis uses ETA)
         out[f"eta|Feedback-{eta}"] = feedback_gate(ps, ys, eps, th_src, eta)[inv]
     return out

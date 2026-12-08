@@ -1,4 +1,6 @@
-% Checked 2026-11-24 against Crossref / publisher pages. Book and NeurIPS entries are standard references.
+% Checked 2026-12-08: DOIs against Crossref; arXiv:2607.09662 against its abstract page.
+% Titles in sentence case with proper nouns braced; venue names in title case.
+% JMLR, TMLR, NeurIPS, ICML (PMLR) and ICLR papers have no DOIs.
 
 @article{wong2025dream,
   author  = {Wong, William and Herzog, Rub{\'e}n and Andrade, K{\'a}tia Cristine and Andrillon, Thomas and de Araujo, Draulio Barros and Arnulf, Isabelle and others},
@@ -12,7 +14,7 @@
 
 @article{wong2020catcher,
   author  = {Wong, William and Noreika, Valdas and M{\'o}r{\'o}, Levente and Revonsuo, Antti and Windt, Jennifer and Valli, Katja and Tsuchiya, Naotsugu},
-  title   = {The Dream Catcher experiment: blinded analyses failed to detect markers of dreaming consciousness in {EEG} spectral power},
+  title   = {The {Dream Catcher} experiment: Blinded analyses failed to detect markers of dreaming consciousness in {EEG} spectral power},
   journal = {Neuroscience of Consciousness},
   volume  = {2020},
   number  = {1},
@@ -32,11 +34,11 @@
 }
 
 @misc{phinn2026,
-  author  = {Takahashi, Ren and Yusuf, Emre and Bhaduri, Jayabrata},
-  title   = {{PHINN-EEG}: Topological time-series analysis of dream-state {EEG} -- dynamic {Betti} curves for dream content classification and topology-conditioned neural signal synthesis},
+  author       = {Takahashi, Ren and Yusuf, Emre and Bhaduri, Jayabrata},
+  title        = {{PHINN-EEG}: Topological time-series analysis of dream-state {EEG}, dynamic {Betti} curves for dream content classification and topology-conditioned neural signal synthesis},
   howpublished = {arXiv:2607.09662},
-  year    = {2026},
-  doi     = {10.48550/arXiv.2607.09662}
+  year         = {2026},
+  doi          = {10.48550/arXiv.2607.09662}
 }
 
 @book{vovk2005algorithmic,
@@ -48,7 +50,7 @@
 
 @misc{angelopoulos2021gentle,
   author       = {Angelopoulos, Anastasios N. and Bates, Stephen},
-  title        = {A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification},
+  title        = {A gentle introduction to conformal prediction and distribution-free uncertainty quantification},
   howpublished = {arXiv:2107.07511},
   year         = {2021}
 }
@@ -57,6 +59,7 @@
   author    = {Tibshirani, Ryan J. and Barber, Rina Foygel and Cand{\`e}s, Emmanuel and Ramdas, Aaditya},
   title     = {Conformal prediction under covariate shift},
   booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
   year      = {2019}
 }
 
@@ -67,13 +70,15 @@
   volume  = {51},
   number  = {2},
   pages   = {816--845},
-  year    = {2023}
+  year    = {2023},
+  doi     = {10.1214/23-AOS2276}
 }
 
 @inproceedings{geifman2017selective,
   author    = {Geifman, Yonatan and El-Yaniv, Ran},
   title     = {Selective classification for deep neural networks},
   booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {30},
   year      = {2017}
 }
 
@@ -83,13 +88,15 @@
   journal = {Nature Neuroscience},
   volume  = {23},
   pages   = {1655--1665},
-  year    = {2020}
+  year    = {2020},
+  doi     = {10.1038/s41593-020-00744-x}
 }
 
 @inproceedings{ke2017lightgbm,
   author    = {Ke, Guolin and Meng, Qi and Finley, Thomas and Wang, Taifeng and Chen, Wei and Ma, Weidong and Ye, Qiwei and Liu, Tie-Yan},
   title     = {{LightGBM}: A highly efficient gradient boosting decision tree},
   booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {30},
   year      = {2017}
 }
 
@@ -146,11 +153,15 @@
   year    = {2023}
 }
 
-@misc{jin2025weighted,
-  author       = {Jin, Ying and Cand{\`e}s, Emmanuel J.},
-  title        = {Model-Free Selective Inference Under Covariate Shift via Weighted Conformal p-Values},
-  howpublished = {arXiv:2307.09291},
-  year         = {2023}
+@article{jin2026weighted,
+  author  = {Jin, Ying and Cand{\`e}s, Emmanuel J.},
+  title   = {Model-free selective inference under covariate shift via weighted conformal p-values},
+  journal = {Biometrika},
+  volume  = {113},
+  number  = {1},
+  pages   = {asaf066},
+  year    = {2026},
+  doi     = {10.1093/biomet/asaf066}
 }
 
 @inproceedings{angelopoulos2024crc,
@@ -214,17 +225,18 @@
 
 @article{javanmard2018online,
   author  = {Javanmard, Adel and Montanari, Andrea},
-  title   = {Online Rules for Control of False Discovery Rate and False Discovery Exceedance},
+  title   = {Online rules for control of false discovery rate and false discovery exceedance},
   journal = {The Annals of Statistics},
   volume  = {46},
   number  = {2},
   pages   = {526--554},
-  year    = {2018}
+  year    = {2018},
+  doi     = {10.1214/17-AOS1559}
 }
 
 @inproceedings{ramdas2017lord,
   author    = {Ramdas, Aaditya and Yang, Fanny and Wainwright, Martin J. and Jordan, Michael I.},
-  title     = {Online Control of the False Discovery Rate with Decaying Memory},
+  title     = {Online control of the false discovery rate with decaying memory},
   booktitle = {Advances in Neural Information Processing Systems},
   volume    = {30},
   year      = {2017}
@@ -232,7 +244,7 @@
 
 @inproceedings{gibbs2021aci,
   author    = {Gibbs, Isaac and Cand{\`e}s, Emmanuel},
-  title     = {Adaptive Conformal Inference Under Distribution Shift},
+  title     = {Adaptive conformal inference under distribution shift},
   booktitle = {Advances in Neural Information Processing Systems},
   volume    = {34},
   pages     = {1660--1672},
@@ -241,7 +253,7 @@
 
 @inproceedings{angelopoulos2023pid,
   author    = {Angelopoulos, Anastasios N. and Cand{\`e}s, Emmanuel J. and Tibshirani, Ryan J.},
-  title     = {Conformal {PID} Control for Time Series Prediction},
+  title     = {Conformal {PID} control for time series prediction},
   booktitle = {Advances in Neural Information Processing Systems},
   volume    = {36},
   year      = {2023}
@@ -249,27 +261,61 @@
 
 @article{baltrusaitis2019multimodal,
   author  = {Baltru{\v{s}}aitis, Tadas and Ahuja, Chaitanya and Morency, Louis-Philippe},
-  title   = {Multimodal Machine Learning: A Survey and Taxonomy},
+  title   = {Multimodal machine learning: A survey and taxonomy},
   journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
   volume  = {41},
   number  = {2},
   pages   = {423--443},
-  year    = {2019}
+  year    = {2019},
+  doi     = {10.1109/TPAMI.2018.2798607}
 }
 
 @article{konkoly2021dialogue,
   author  = {Konkoly, Karen R. and Appel, Kristoffer and Chabani, Emma and Mangiaruga, Anastasia and Gott, Jarrod and others},
-  title   = {Real-Time Dialogue Between Experimenters and Dreamers During {REM} Sleep},
+  title   = {Real-time dialogue between experimenters and dreamers during {REM} sleep},
   journal = {Current Biology},
   volume  = {31},
   number  = {7},
   pages   = {1417--1427},
-  year    = {2021}
+  year    = {2021},
+  doi     = {10.1016/j.cub.2021.01.026}
 }
 
 @article{feldman2023rrc,
   author  = {Feldman, Shai and Ringel, Liran and Bates, Stephen and Romano, Yaniv},
-  title   = {Achieving Risk Control in Online Learning Settings},
+  title   = {Achieving risk control in online learning settings},
   journal = {Transactions on Machine Learning Research},
   year    = {2023}
+}
+
+@article{schirrmeister2017deep,
+  author  = {Schirrmeister, Robin Tibor and Springenberg, Jost Tobias and Fiederer, Lukas Dominique Josef and Glasstetter, Martin and Eggensperger, Katharina and Tangermann, Michael and Hutter, Frank and Burgard, Wolfram and Ball, Tonio},
+  title   = {Deep learning with convolutional neural networks for {EEG} decoding and visualization},
+  journal = {Human Brain Mapping},
+  volume  = {38},
+  number  = {11},
+  pages   = {5391--5420},
+  year    = {2017},
+  doi     = {10.1002/hbm.23730}
+}
+
+@article{ganin2016dann,
+  author  = {Ganin, Yaroslav and Ustinova, Evgeniya and Ajakan, Hana and Germain, Pascal and Larochelle, Hugo and Laviolette, Fran{\c{c}}ois and Marchand, Mario and Lempitsky, Victor},
+  title   = {Domain-adversarial training of neural networks},
+  journal = {Journal of Machine Learning Research},
+  volume  = {17},
+  number  = {59},
+  pages   = {1--35},
+  year    = {2016}
+}
+
+@article{he2020ea,
+  author  = {He, He and Wu, Dongrui},
+  title   = {Transfer learning for brain-computer interfaces: A {Euclidean} space data alignment approach},
+  journal = {IEEE Transactions on Biomedical Engineering},
+  volume  = {67},
+  number  = {2},
+  pages   = {399--410},
+  year    = {2020},
+  doi     = {10.1109/TBME.2019.2913914}
 }

@@ -219,3 +219,12 @@ def test_retune_gate_uses_only_feedback_from_actions():
     y = (s > 0.5).astype(int)
     a = retune_gate(s, y, 0.1, s_cal=np.array([0.9, 0.95]), y_cal=np.array([1, 1]))
     assert a[s >= 0.9].all() and not a[s < 0.5].any()
+
+
+def test_aci_gate_runs_and_acts_on_confident_dreams():
+    from somnisafe.selection import aci_scp_gate
+    rng = np.random.default_rng(5)
+    y = (rng.uniform(size=300) < 0.7).astype(int)
+    s = np.clip(0.5 + 0.35 * (2 * y - 1) + rng.normal(0, 0.15, 300), 0, 1)
+    a = aci_scp_gate(s, y, 0.1, s[:100], y[:100])
+    assert a.any() and (y[a] == 0).mean() < 0.2

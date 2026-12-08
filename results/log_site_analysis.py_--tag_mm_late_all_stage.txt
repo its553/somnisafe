@@ -1,0 +1,117 @@
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+F:\PROJECTS 2027\Somnisafe\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1409: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+                         policy  labs_acting  labs_meet  labs_meet_ci worst_lab  worst_wrong                                                                                                      labs
+          eta|Feedback-0.02@0.1            6          3             2 DeGennaro        0.284 DeGennaro:0.28/0.14;LODE:0.18/0.47;Noreika:0.06/0.19;Oudiette:0.06/0.86;Turku:0.03/0.56;Wamsley:0.17/0.49
+           eta|Feedback-0.1@0.1            6          3             1 DeGennaro        0.362 DeGennaro:0.36/0.03;LODE:0.32/0.11;Noreika:0.08/0.12;Oudiette:0.07/0.88;Turku:0.02/0.65;Wamsley:0.16/0.20
+           eta|Feedback-0.2@0.1            6          2             1      LODE        0.450 DeGennaro:0.32/0.02;LODE:0.45/0.04;Noreika:0.11/0.11;Oudiette:0.06/0.79;Turku:0.02/0.72;Wamsley:0.16/0.12
+            free|Prior BBSE@0.1            5          2             1 DeGennaro        0.305                   DeGennaro:0.30/0.65;LODE:0.27/1.00;Oudiette:0.08/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
+              free|Prior EM@0.1            5          2             1 DeGennaro        0.308                   DeGennaro:0.31/0.82;LODE:0.27/1.00;Oudiette:0.08/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
+                   free|WCS@0.1            0          0             0                    NaN                                                                                                          
+                   free|wCS@0.1            1          0             0   Noreika        0.152                                                                                         Noreika:0.15/0.03
+                  free|wSCP@0.1            5          3             1   Wamsley        0.250                    DeGennaro:0.18/0.06;LODE:0.07/0.06;Noreika:0.00/0.03;Turku:0.03/0.26;Wamsley:0.25/0.02
+                   local|CS@0.1            5          2             1      LODE        0.298                     LODE:0.30/0.12;Noreika:0.23/0.44;Oudiette:0.09/0.80;Turku:0.02/1.00;Wamsley:0.16/0.23
+                 local|LORD@0.1            0          0             0                    NaN                                                                                                          
+             local|LTT-subj@0.1            0          0             0                    NaN                                                                                                          
+                  local|LTT@0.1            0          0             0                    NaN                                                                                                          
+                  local|MCP@0.1            4          0             0 DeGennaro        0.233                                    DeGennaro:0.23/0.11;LODE:0.16/0.07;Noreika:0.17/0.41;Wamsley:0.15/0.12
+                local|Platt@0.1            5          4             2      LODE        0.182                     LODE:0.18/0.02;Noreika:0.04/0.09;Oudiette:0.09/0.75;Turku:0.02/1.00;Wamsley:0.07/0.01
+          local|Prior shift@0.1            5          2             1      LODE        0.212                   DeGennaro:0.13/0.01;LODE:0.21/0.14;Oudiette:0.08/0.90;Turku:0.02/1.00;Wamsley:0.15/0.23
+           local|Prior-only@0.1            2          2             1  Oudiette        0.089                                                                        Oudiette:0.09/0.80;Turku:0.02/1.00
+           local|Retrain+CS@0.1            4          2             1   Noreika        0.310                                    Noreika:0.31/0.52;Oudiette:0.10/0.57;Turku:0.02/0.94;Wamsley:0.17/0.28
+          local|Retrain+SCP@0.1            6          3             1      LODE        0.226 DeGennaro:0.18/0.11;LODE:0.23/0.29;Noreika:0.05/0.13;Oudiette:0.08/0.75;Turku:0.02/0.88;Wamsley:0.16/0.33
+                  local|SCP@0.1            6          3             2 DeGennaro        0.240 DeGennaro:0.24/0.20;LODE:0.19/0.52;Noreika:0.00/0.03;Oudiette:0.07/0.87;Turku:0.02/0.90;Wamsley:0.16/0.48
+            local|Threshold@0.1            6          2             1      LODE        0.260 DeGennaro:0.19/0.02;LODE:0.26/0.15;Noreika:0.20/0.43;Oudiette:0.08/0.91;Turku:0.02/0.96;Wamsley:0.16/0.25
+           online|ACI+local@0.1            6          3             2 DeGennaro        0.251 DeGennaro:0.25/0.26;LODE:0.18/0.48;Noreika:0.00/0.03;Oudiette:0.07/0.94;Turku:0.02/0.91;Wamsley:0.17/0.53
+                 online|ACI@0.1            6          3             2 DeGennaro        0.243 DeGennaro:0.24/0.24;LODE:0.18/0.52;Noreika:0.00/0.03;Oudiette:0.06/0.72;Turku:0.01/0.31;Wamsley:0.16/0.50
+  online|Feedback+local-cap@0.1            6          2             1 DeGennaro        0.273 DeGennaro:0.27/0.01;LODE:0.17/0.08;Noreika:0.10/0.28;Oudiette:0.07/0.94;Turku:0.02/1.00;Wamsley:0.13/0.15
+ online|Feedback+local-q0.1@0.1            6          2             1      LODE        0.261 DeGennaro:0.23/0.03;LODE:0.26/0.10;Noreika:0.15/0.12;Oudiette:0.09/0.72;Turku:0.02/1.00;Wamsley:0.19/0.07
+online|Feedback+local-q0.25@0.1            6          2             1 DeGennaro        0.226 DeGennaro:0.23/0.03;LODE:0.19/0.09;Noreika:0.15/0.20;Oudiette:0.07/0.75;Turku:0.02/1.00;Wamsley:0.17/0.11
+ online|Feedback+local-q0.5@0.1            6          2             1      LODE        0.237 DeGennaro:0.17/0.04;LODE:0.24/0.08;Noreika:0.12/0.32;Oudiette:0.08/0.95;Turku:0.02/1.00;Wamsley:0.14/0.12
+      online|Feedback+local@0.1            6          2             1      LODE        0.240 DeGennaro:0.22/0.01;LODE:0.24/0.05;Noreika:0.10/0.28;Oudiette:0.07/0.94;Turku:0.02/1.00;Wamsley:0.13/0.15
+        online|Feedback-cap@0.1            6          3             1 DeGennaro        0.280 DeGennaro:0.28/0.08;LODE:0.19/0.31;Noreika:0.08/0.15;Oudiette:0.06/0.88;Turku:0.03/0.60;Wamsley:0.16/0.32
+       online|Feedback-q0.1@0.1            6          2             1 DeGennaro        0.293 DeGennaro:0.29/0.09;LODE:0.27/0.43;Noreika:0.12/0.13;Oudiette:0.07/0.94;Turku:0.03/0.44;Wamsley:0.22/0.14
+      online|Feedback-q0.25@0.1            6          3             1 DeGennaro        0.330 DeGennaro:0.33/0.05;LODE:0.22/0.20;Noreika:0.05/0.12;Oudiette:0.08/0.80;Turku:0.02/0.62;Wamsley:0.19/0.20
+       online|Feedback-q0.5@0.1            6          3             1 DeGennaro        0.378 DeGennaro:0.38/0.04;LODE:0.18/0.38;Noreika:0.07/0.18;Oudiette:0.07/0.62;Turku:0.02/0.63;Wamsley:0.17/0.38
+            online|Feedback@0.1            6          3             1 DeGennaro        0.285 DeGennaro:0.28/0.07;LODE:0.19/0.29;Noreika:0.08/0.15;Oudiette:0.06/0.88;Turku:0.03/0.60;Wamsley:0.16/0.32
+        online|Retune+local@0.1            6          2             1      LODE        0.357 DeGennaro:0.21/0.01;LODE:0.36/0.03;Noreika:0.13/0.34;Oudiette:0.08/0.97;Turku:0.02/0.96;Wamsley:0.17/0.11
+              online|Retune@0.1            6          3             2 DeGennaro        0.269 DeGennaro:0.27/0.16;LODE:0.20/0.45;Noreika:0.08/0.21;Oudiette:0.06/0.81;Turku:0.03/0.44;Wamsley:0.17/0.48
+                   other|CS@0.1            6          3             1 DeGennaro        0.317 DeGennaro:0.32/0.50;LODE:0.27/0.98;Noreika:0.03/0.03;Oudiette:0.08/0.99;Turku:0.02/0.99;Wamsley:0.21/0.91
+                 other|LORD@0.1            2          1             0      LODE        0.261                                                                         LODE:0.26/0.19;Oudiette:0.08/0.19
+                  other|LTT@0.1            0          0             0                    NaN                                                                                                          
+                  other|MCP@0.1            6          3             1 DeGennaro        0.262 DeGennaro:0.26/0.21;LODE:0.19/0.51;Noreika:0.03/0.08;Oudiette:0.06/0.68;Turku:0.02/0.19;Wamsley:0.16/0.40
+                  other|SCP@0.1            6          3             2 DeGennaro        0.243 DeGennaro:0.24/0.15;LODE:0.19/0.57;Noreika:0.02/0.05;Oudiette:0.07/0.61;Turku:0.00/0.13;Wamsley:0.15/0.47
+            other|Threshold@0.1            6          3             2 DeGennaro        0.312 DeGennaro:0.31/0.44;LODE:0.23/0.70;Noreika:0.09/0.21;Oudiette:0.05/0.68;Turku:0.03/0.40;Wamsley:0.19/0.74
+  query|Feedback+local-q0.1@0.1            6          2             1   Wamsley        0.444 DeGennaro:0.25/0.00;LODE:0.17/0.01;Noreika:0.33/0.01;Oudiette:0.07/0.07;Turku:0.00/0.08;Wamsley:0.44/0.01
+ query|Feedback+local-q0.25@0.1            6          2             1   Wamsley        0.250 DeGennaro:0.14/0.01;LODE:0.11/0.02;Noreika:0.18/0.04;Oudiette:0.06/0.17;Turku:0.02/0.23;Wamsley:0.25/0.02
+  query|Feedback+local-q0.5@0.1            6          2             1      LODE        0.200 DeGennaro:0.11/0.02;LODE:0.20/0.04;Noreika:0.10/0.15;Oudiette:0.06/0.46;Turku:0.02/0.47;Wamsley:0.18/0.05
+        query|Feedback-q0.1@0.1            6          2             1   Wamsley        0.385 DeGennaro:0.33/0.01;LODE:0.15/0.04;Noreika:0.23/0.01;Oudiette:0.03/0.08;Turku:0.07/0.03;Wamsley:0.38/0.01
+       query|Feedback-q0.25@0.1            6          2             1 DeGennaro        0.421 DeGennaro:0.42/0.01;LODE:0.35/0.04;Noreika:0.15/0.02;Oudiette:0.05/0.18;Turku:0.02/0.14;Wamsley:0.27/0.04
+        query|Feedback-q0.5@0.1            6          3             1 DeGennaro        0.485 DeGennaro:0.48/0.02;LODE:0.18/0.17;Noreika:0.08/0.08;Oudiette:0.07/0.29;Turku:0.02/0.29;Wamsley:0.15/0.18
+                     ref|Always            6          2             1   Noreika        0.335 DeGennaro:0.32/1.00;LODE:0.27/1.00;Noreika:0.33/1.00;Oudiette:0.08/1.00;Turku:0.02/1.00;Wamsley:0.24/1.00
+                     ref|Argmax            6          3             1 DeGennaro        0.324 DeGennaro:0.32/0.67;LODE:0.27/0.95;Noreika:0.05/0.23;Oudiette:0.08/0.99;Turku:0.02/0.99;Wamsley:0.20/0.86
+      lab  rate  wrong    lo    hi  base
+  Noreika   0.1  0.026 0.000 0.122 0.335
+  Noreika   0.2  0.051 0.005 0.144 0.335
+  Noreika   0.3  0.091 0.019 0.193 0.335
+  Noreika   0.4  0.139 0.032 0.243 0.335
+  Noreika   0.5  0.179 0.063 0.299 0.335
+  Noreika   0.6  0.216 0.116 0.342 0.335
+  Noreika   0.7  0.268 0.160 0.378 0.335
+  Noreika   0.8  0.288 0.191 0.409 0.335
+  Noreika   0.9  0.314 0.214 0.425 0.335
+  Noreika   1.0  0.335 0.230 0.450 0.335
+  Wamsley   0.1  0.144 0.048 0.270 0.236
+  Wamsley   0.2  0.144 0.068 0.235 0.236
+  Wamsley   0.3  0.150 0.077 0.226 0.236
+  Wamsley   0.4  0.151 0.081 0.234 0.236
+  Wamsley   0.5  0.150 0.082 0.230 0.236
+  Wamsley   0.6  0.163 0.096 0.229 0.236
+  Wamsley   0.7  0.178 0.112 0.258 0.236
+  Wamsley   0.8  0.199 0.127 0.266 0.236
+  Wamsley   0.9  0.208 0.135 0.287 0.236
+  Wamsley   1.0  0.236 0.161 0.326 0.236
+DeGennaro   0.1  0.331 0.211 0.451 0.317
+DeGennaro   0.2  0.284 0.197 0.385 0.317
+DeGennaro   0.3  0.287 0.209 0.375 0.317
+DeGennaro   0.4  0.295 0.235 0.381 0.317
+DeGennaro   0.5  0.318 0.255 0.389 0.317
+DeGennaro   0.6  0.333 0.266 0.400 0.317
+DeGennaro   0.7  0.339 0.270 0.412 0.317
+DeGennaro   0.8  0.330 0.265 0.407 0.317
+DeGennaro   0.9  0.321 0.256 0.404 0.317
+DeGennaro   1.0  0.317 0.254 0.398 0.317
+score  Detector + local Platt  Detector + prior shift  Detector, uncalibrated  Local prior only
+rate                                                                                           
+0.05                    0.070                   0.045                   0.157             0.056
+0.10                    0.061                   0.044                   0.166             0.065
+0.15                    0.073                   0.065                   0.158             0.072
+0.20                    0.066                   0.066                   0.156             0.063
+0.25                    0.065                   0.071                   0.158             0.075
+0.30                    0.077                   0.088                   0.159             0.106
+0.35                    0.086                   0.105                   0.166             0.123
+0.40                    0.103                   0.118                   0.168             0.141
+0.45                    0.115                   0.130                   0.169             0.153
+0.50                    0.134                   0.143                   0.173             0.166
+0.55                    0.150                   0.156                   0.176             0.179
+0.60                    0.162                   0.173                   0.181             0.193
+policy     local|CS@0.1  local|LTT@0.1  local|Platt@0.1  local|Prior-only@0.1  local|SCP@0.1  local|Threshold@0.1  online|Feedback+local@0.1
+lab                                                                                                                                         
+DeGennaro           NaN            NaN              NaN                   NaN            NaN                  NaN                        NaN
+LODE                NaN            NaN              NaN                   NaN            NaN                  NaN                        NaN
+Noreika             8.0            NaN              2.0                   NaN            2.0                  8.0                        4.0
+Oudiette            7.0            NaN              7.0                   7.0            7.0                  7.0                        7.0
+TWC_USA             NaN            NaN              NaN                   NaN            NaN                  NaN                        NaN
+Turku               2.0            NaN              2.0                   2.0            2.0                  2.0                        2.0
+Wamsley             NaN            NaN              9.0                   NaN            NaN                  NaN                        NaN

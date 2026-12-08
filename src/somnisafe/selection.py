@@ -302,3 +302,29 @@ def retune_gate(s_stream, y_stream, eps, s_cal, y_cal):
             sc.append(s[t]); yc.append(y[t])
             th = _risk_threshold(np.array(sc), np.array(yc), eps)
     return act
+
+
+def aci_scp_gate(s_stream, y_stream, eps, s_cal, y_cal, gamma=0.005):
+    """Adaptive conformal inference (Gibbs & Candes, 2021) around split conformal prediction:
+    a FULL-feedback baseline. The label of every awakening is observed after the decision
+    (each one costs a report), alpha_t += gamma * (eps - miscovered_t), and past test scores
+    join the calibration pool. Acts when the set is {dream}. Score: 1 - p_hat(true class)."""
+    s, y = np.asarray(s_stream, float), np.asarray(y_stream)
+    pool = list(1.0 - np.where(np.asarray(y_cal) == 1, s_cal, 1 - np.asarray(s_cal)))
+    a = eps
+    act = np.zeros(len(s), bool)
+    for t in range(len(s)):
+        n = len(pool)
+        if a <= 0:
+            q = np.inf
+        elif a >= 1:
+            q = -np.inf
+        else:
+            k = int(np.ceil((n + 1) * (1 - a)))
+            q = np.inf if k > n else np.sort(pool)[k - 1]
+        in1, in0 = (1 - s[t]) <= q, s[t] <= q
+        act[t] = in1 and not in0
+        covered = in1 if y[t] == 1 else in0
+        a += gamma * (eps - (not covered))
+        pool.append(1 - s[t] if y[t] == 1 else s[t])
+    return act

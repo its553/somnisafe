@@ -1,0 +1,107 @@
+none done
+lab-z done
+subject-z done
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+MLP seed 0
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+MLP seed 1
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+MLP seed 2
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+DANN seed 0
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+DANN seed 1
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+F:\PROJECTS 2027\Somnisafe\scripts\harmonise.py:76: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pos_w = torch.tensor((ys == 0).sum() / max((ys == 1).sum(), 1))
+DANN seed 2
+           auroc  within  lab_id
+variant                         
+DANN       0.557   0.477   0.848
+MLP        0.600   0.518   0.819
+lab-z      0.643   0.528   0.184
+none       0.638   0.537   0.900
+subject-z  0.607   0.488   0.259
+lab        DeGennaro  LODE  Noreika  Oudiette  TWC_USA  Turku  Wamsley
+variant                                                               
+DANN            0.56  0.60     0.66      0.47      NaN    NaN     0.50
+MLP             0.51  0.63     0.71      0.58      NaN    NaN     0.57
+lab-z           0.55  0.62     0.71      0.67      NaN    NaN     0.66
+none            0.54  0.65     0.72      0.64      NaN    NaN     0.65
+subject-z       0.53  0.63     0.70      0.52      NaN    NaN     0.66

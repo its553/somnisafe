@@ -52,6 +52,11 @@ run synth_ana     $PY scripts/synth_analysis.py
 run synthv_ana    $PY scripts/synth_analysis.py --vary
 run streams       $PY scripts/stream_analysis.py
 run gates_table   $PY scripts/all_gates_table.py
+run harmonise     $PY scripts/harmonise.py
+run cost          $PY scripts/cost_analysis.py
+run lockout       $PY scripts/lockout_check.py
+run rev_mm_strict $PY scripts/revision.py --features $FEAT --model late --stage --labels strict --fracs 0.3 --no-retrain
+run ana_mm_strict $PY scripts/rev_analysis.py --tag mm_late_strict_stage
 run certify       $PY scripts/certify_budget.py
 run mm_figs       $PY scripts/make_mm_figures.py
 stage "ALL_DONE"

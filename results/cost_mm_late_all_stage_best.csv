@@ -1,0 +1,16 @@
+w,c,best,cost,runner_up
+0.0,1,Always act,24.20593368237347,ACI+local
+0.0,2,Always act,48.41186736474694,ACI+local
+0.0,5,FB+local,58.795811518324605,FB+local q=.5
+0.0,10,Local Platt,68.97033158813262,Prior-only
+0.0,20,Never act,75.79406631762653,Prior-only
+0.5,1,Always act,24.20593368237347,Local SCP
+0.5,2,Always act,48.41186736474694,Local SCP
+0.5,5,Local Platt,62.42582897033159,Prior-only
+0.5,10,Local Platt,68.97033158813262,Prior-only
+0.5,20,Never act,75.79406631762653,Prior-only
+1.0,1,Always act,24.20593368237347,Local SCP
+1.0,2,Always act,48.41186736474694,Local SCP
+1.0,5,Local Platt,62.42582897033159,Prior-only
+1.0,10,Local Platt,68.97033158813262,Prior-only
+1.0,20,Never act,75.79406631762653,Prior-only

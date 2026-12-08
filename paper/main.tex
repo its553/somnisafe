@@ -1,9 +1,6 @@
-% Based on the IEEE conference template linked from icmiconf.com/author.html
-% (Overleaf: "IEEE Conference Template"). Submit as PDF via CMT; camera-ready must pass
+% IEEE ICMI 2027 (IEEEtran conference template). Submit as PDF via CMT; camera-ready must pass
 % IEEE PDF eXpress (conference ID 73128X).
 \documentclass[conference]{IEEEtran}
-\IEEEoverridecommandlockouts
-% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -11,32 +8,30 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
-\usepackage{newtxtext,newtxmath} % Times, as in the IEEE template, for any TeX engine
+\usepackage{newtxtext,newtxmath}
 
 \begin{document}
 
 \title{Knowing When Not to Act: Multimodal Dream Detection and Closed-Loop Abstention Under Site Shift}
 
-% TODO(authors): fill in names, affiliations and e-mails (ICMI asks for accurate author data;
-% the call does not state double-blind review -- if it does, remove names and keep the
-% anonymised code link).
-\author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization} \\
-\textit{name of organization}\\
+% TODO(authors): replace with the real author names, affiliations and e-mails.
+\author{\IEEEauthorblockN{Author One}
+\IEEEauthorblockA{\textit{Department} \\
+\textit{Institution}\\
 City, Country \\
-email address or ORCID}
+email@institution.edu}
 \and
-\IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization} \\
-\textit{name of organization}\\
+\IEEEauthorblockN{Author Two}
+\IEEEauthorblockA{\textit{Department} \\
+\textit{Institution}\\
 City, Country \\
-email address or ORCID}
+email@institution.edu}
 }
 
 \maketitle
 
 \begin{abstract}
-Closed-loop sleep interfaces should cue a sleeper only while they are dreaming, so they need a detector and an abstention rule whose error rate holds at a new site. We test both on polysomnography from seven laboratories in the open DREAM database (1{,}603 awakenings, 284 subjects), fusing central, frontal and posterior EEG, eye movements (EOG), chin EMG and sleep stage, with modalities missing at some sites. Each added modality raised accuracy within the training labs but also identified the laboratory; early fusion of all signals recognised the lab with balanced accuracy 0.90, and EOG and EMG did not transfer (held-out-lab AUROC 0.50 and 0.44). Late fusion with the stage transferred best (0.64), but within a stage cross-lab AUROC was 0.54. On identical held-out subjects, abstention gates calibrated on other labs erred on 13--19\% of their actions against a 10\% target, high-probability and online-FDR gates almost never acted, and a gate knowing only the site's dream rate erred on 6\%. A closed-loop feedback gate, which updates its threshold from reports after actions and has a long-run bound that holds under any site shift, erred on 10.3\% from a cold start and 7.5\% from local labels, 1.2--2.3 points below a threshold re-tuned on the same feedback; querying only a quarter of its actions kept the error at 8.6\% while waking the sleeper after 6\% of awakenings. No gate met the target in the three labs with the most no-dream awakenings. A semi-synthetic experiment shows that detector-based gates beat the base rate only from a within-stage cross-lab AUROC of about 0.8.
+Across laboratories, the sleep stage carries most of the transferable dream signal, and no abstention gate calibrated on other laboratories held a 10\% wrong-trigger target at a new site. Closed-loop sleep interfaces should cue a sleeper only while they are dreaming. We test detectors and abstention gates on polysomnography from seven laboratories in the open DREAM database (1{,}603 awakenings). Posterior EEG, eye movements and chin EMG raised accuracy within the training labs but mainly encoded the laboratory: fusing all signals identified the lab with balanced accuracy 0.90, and within a sleep stage cross-lab AUROC was 0.54. Per-lab normalisation removed the fingerprint without raising accuracy. Gates calibrated on other labs erred on 13--19\% of their actions. A closed-loop feedback gate that updates its threshold from dream reports after its own actions erred on 10.3\% from a cold start and 7.5\% from local labels, but its value depends on how costly wrong cues and report awakenings are. A semi-synthetic experiment shows that detector-based gates beat a gate that knows only the site's dream rate once within-stage cross-lab AUROC reaches about 0.8.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -44,97 +39,101 @@ multimodal learning, trustworthy machine learning, conformal prediction, online 
 \end{IEEEkeywords}
 
 \section{Introduction}
-Closed-loop sleep interfaces sense the sleeping brain and act on it: sounds or odours cue memories~\cite{rasch2007odor,ngo2013auditory}, experimenters have exchanged signals with lucid dreamers in REM sleep~\cite{konkoly2021dialogue}, and a sound paired with a rehearsed dream scenario has reduced nightmares~\cite{schwartz2022enhancing}. Many protocols should act only while the sleeper is having an experience: a cue to a sleeper who is not dreaming disturbs sleep for nothing, while waiting only delays. The system needs a detector and a gate that abstains unless confident; its safety metric is the \emph{wrong-trigger rate}, the share of actions taken when the sleeper was not dreaming. Such systems are built in one laboratory and used in another, with other amplifiers, montages, protocols and sleepers, and not every site records every modality. Conformal and selective guarantees~\cite{vovk2005algorithmic,geifman2017selective} assume calibration and deployment data are exchangeable, which a new site breaks.
+Closed-loop sleep interfaces sense the sleeping brain and act on it: sounds or odours cue memories~\cite{rasch2007odor,ngo2013auditory}, experimenters have exchanged signals with lucid dreamers in REM sleep~\cite{konkoly2021dialogue}, and a sound paired with a rehearsed dream scenario has reduced nightmares~\cite{schwartz2022enhancing}. Many protocols should act only while the sleeper is dreaming, since a cue to a sleeper who is not disturbs sleep for nothing. The system needs a detector and a gate that abstains unless confident; its safety metric is the \emph{wrong-trigger rate}, the share of actions taken when the sleeper was not dreaming. They are built in one laboratory and used in others, with different amplifiers, montages, protocols, sleepers and modalities. Conformal and selective guarantees~\cite{vovk2005algorithmic,geifman2017selective} assume exchangeable calibration and deployment data, which a new site breaks.
 
-The DREAM database~\cite{wong2025dream} pools serial-awakening studies with experience reports from many laboratories. Its baseline decoders used splits that mix subjects and laboratories, blinded analyses found spectral markers of dreaming hard to replicate~\cite{wong2020catcher}, and a recent preprint reports projected rather than measured accuracies~\cite{phinn2026}. We ask: \textbf{RQ1} which modalities transfer across laboratories, and how strongly each encodes the laboratory; \textbf{RQ2} whether gates keep their target at a new site, pooled and per site, and whether the detector beats the site's base rate; \textbf{RQ3} what high-probability, online and closed-loop gates add; and \textbf{RQ4} how strong a detector must be before detector-based gates beat the base rate. Our contributions: (1) a leakage-checked multimodal cross-lab benchmark on all openly downloadable DREAM subsets, with missing modalities and a lab-identification control; (2) a comparison of 35 gates and variants on identical test subjects, including Learn-then-Test~\cite{angelopoulos2025ltt}, weighted conformal selection~\cite{jin2025weighted}, LORD++~\cite{ramdas2017lord} and a closed-loop feedback gate for the selective risk with partial feedback, reported per site; (3) a semi-synthetic test of the detector strength needed; and (4) a deployment checklist.
+This is a benchmark and negative-result paper, and the negative result is the point: across laboratories, physiology adds little to dream detection beyond the sleep stage, and gates that promise an error rate do not keep it at a new site. The DREAM database~\cite{wong2025dream} pools serial-awakening studies with experience reports; its baseline decoders used splits that mix subjects and laboratories, blinded analyses found spectral markers of dreaming hard to replicate~\cite{wong2020catcher}, and a recent preprint reports analytically projected, not measured, performance on DREAM~\cite{phinn2026}. We ask: \textbf{RQ1} which modalities transfer across laboratories, and whether removing the lab fingerprint helps; \textbf{RQ2} whether gates keep their target at a new site, pooled and per site; \textbf{RQ3} what closed-loop gates add, and at what cost to the sleeper; \textbf{RQ4} how strong a detector must be before detector-based gates beat the site's base rate. Contributions: (1) a leakage-checked multimodal cross-lab benchmark on all openly downloadable DREAM subsets, with missing modalities, lab-identification controls and three harmonisation methods; (2) the detector strength needed for site calibration to pay off (about 0.8 within-stage cross-lab AUROC), robust to lab-varying effects; (3) a per-site comparison of batch, high-probability and online gates on identical test subjects, including a feedback gate for the selective risk with partial queries, a cost analysis of wrong cues, missed cues and report awakenings, and a deployment checklist.
 
 \section{Related Work}
-\textbf{Dreams and multimodal sleep data.} Posterior low-frequency and high-frequency activity (a ``posterior hot zone'') has been linked to dream reports~\cite{siclari2017neural}, but blinded analyses found weak spectral markers~\cite{wong2020catcher}. Splitting EEG by sample rather than subject or site inflates accuracy~\cite{brookshire2024leakage}. Late fusion of per-modality predictions handles missing modalities naturally~\cite{baltrusaitis2019multimodal}.
+\textbf{Dreams and multimodal sleep data.} Posterior low- and high-frequency activity has been linked to dream reports~\cite{siclari2017neural}, but blinded analyses found weak spectral markers~\cite{wong2020catcher}. Splitting EEG by sample rather than subject or site inflates accuracy~\cite{brookshire2024leakage}. Late fusion handles missing modalities naturally~\cite{baltrusaitis2019multimodal}; cross-site EEG shift is reduced by covariance alignment~\cite{he2020ea} or domain-adversarial training~\cite{ganin2016dann}.
 
-\textbf{Distribution-free guarantees.} Split conformal prediction gives marginal coverage~\cite{vovk2005algorithmic,angelopoulos2021gentle}, which does not bound the error among acted-on cases; conformal selection controls that false discovery rate (FDR) with Benjamini--Hochberg (BH)~\cite{jin2023selection,benjamini1995fdr}, and Learn-then-Test (LTT) and conformal risk control calibrate thresholds for general risks~\cite{angelopoulos2025ltt,angelopoulos2024crc}. Weighted conformal methods handle covariate shift~\cite{tibshirani2019covariate,barber2023beyond,jin2025weighted}, and EM~\cite{saerens2002adjusting} or BBSE~\cite{lipton2018bbse} label shift. Online FDR rules decide one hypothesis at a time~\cite{javanmard2018online,ramdas2017lord}. Adaptive conformal inference, conformal PID control and rolling risk control update a threshold from observed losses with guarantees for arbitrary sequences~\cite{gibbs2021aci,angelopoulos2023pid,feldman2023rrc}. Our feedback gate applies this idea to a \emph{selective} risk, where labels arrive only for acted-on cases and each label costs an awakening, and adds importance-weighted partial feedback.
+\textbf{Distribution-free guarantees.} Split conformal prediction gives marginal coverage~\cite{vovk2005algorithmic,angelopoulos2021gentle}, which does not bound the error among acted-on cases; conformal selection controls that false discovery rate (FDR) with Benjamini--Hochberg (BH)~\cite{jin2023selection,benjamini1995fdr}, and Learn-then-Test (LTT) and conformal risk control calibrate thresholds for general risks~\cite{angelopoulos2025ltt,angelopoulos2024crc}. Weighted conformal methods address covariate shift~\cite{tibshirani2019covariate,barber2023beyond,jin2026weighted}, EM~\cite{saerens2002adjusting} and BBSE~\cite{lipton2018bbse} label shift, and online FDR rules decide one test at a time~\cite{javanmard2018online,ramdas2017lord}. Adaptive conformal inference (ACI), conformal PID control and rolling risk control update a threshold from observed losses with guarantees for arbitrary sequences~\cite{gibbs2021aci,angelopoulos2023pid,feldman2023rrc}; our feedback gate uses this update.
 
 \section{Data and Modalities}
 We used the latest DREAM records~\cite{wong2025dream} and every dataset downloadable under its open licence: 10 datasets, 7 laboratories, 1{,}603 awakenings from 284 subjects after exclusions (Table~\ref{tab:data}); datasets of one laboratory form one held-out fold. \emph{Experience} and \emph{experience without recall} were labelled dreaming (1), \emph{no experience} not dreaming (0); ambiguous reports were excluded. Recordings were collected under the contributing labs' ethics approvals and are de-identified.
 
 \begin{table}[t]
-\caption{Open DREAM subsets. $n$: awakenings; dream: share dreaming; Post.: posterior EEG electrodes; EOG: L--R = left minus right; EMG: chin EMG.}
+\caption{Open DREAM subsets. $n$: awakenings; dream: share dreaming (no-dream rate $=1-$dream); Post.: posterior EEG electrodes; EOG: L--R = left minus right; EMG: chin EMG. $^\dagger$: $n<50$, excluded from per-site claims.}
 \label{tab:data}
 \centering\footnotesize
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{lrrlcll}
 \toprule
 Lab (datasets) & $n$ & dream & Stage & Post. & EOG & EMG\\
 \midrule
-De Gennaro (3) & 431 & 0.68 & N2, REM & 5--8 & L--R, single & yes\\
-LODE (1) & 140 & 0.73 & N2 & -- & F8--F7 proxy & --\\
-Noreika (2) & 334 & 0.65 & N3 & 5--8 & L--R & 86\%\\
-Oudiette (1) & 238 & 0.92 & wake & 1 & L--R & yes\\
-TWC (1) & 24 & 0.83 & REM & 6 & horizontal & yes\\
-Turku (1) & 132 & 0.98 & REM & 8 & L--R & yes\\
-Wamsley (1) & 304 & 0.77 & N2, wake & 14 & LOC--ROC & yes\\
+De Gennaro (3) & 431 & 0.680 & N2, REM & 5--8 & L--R, single & yes\\
+LODE (1) & 140 & 0.729 & N2 & none & F8--F7 proxy & none\\
+Noreika (2) & 334 & 0.653 & N3 & 5--8 & L--R & 86\%\\
+Oudiette (1) & 238 & 0.924 & wake & 1 & L--R & yes\\
+TWC$^\dagger$ (1) & 24 & 0.833 & REM & 6 & horizontal & yes\\
+Turku (1) & 132 & 0.977 & REM & 8 & L--R & yes\\
+Wamsley (1) & 304 & 0.773 & N2, wake & 14 & LOC--ROC & yes\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-We used the last 30\,s before each awakening. \emph{EEG} (0.5--40\,Hz, 100\,Hz) was averaged into central, frontal and posterior (O, P, PO electrodes) regions; LODE, a headband, has only frontal bipolar pairs. Per region: relative band powers, aperiodic offset and exponent~\cite{donoghue2020fooof}, sample entropy, Hjorth parameters, plus posterior-minus-frontal delta and beta contrasts. \emph{EOG} (0.3--15\,Hz; left minus right where both exist; F8--F7 as a proxy for LODE): log power, slow and fast power shares, eye-movement rate, velocity kurtosis, Hjorth parameters. \emph{Chin EMG} (10--45\,Hz): log RMS, last-5\,s to preceding-25\,s ratio, phasic share and envelope variability. Most EOG and EMG features are scale-free because amplifier gains differ. Windows with central or frontal amplitude above 500\,\textmu V were rejected (154; 83 more had ambiguous labels or were unusable). In total: 57 features in four modalities plus the one-hot stage.
+We used the last 30\,s before each awakening. \emph{EEG} (0.5--40\,Hz, 100\,Hz) was averaged into central, frontal and posterior regions; LODE, a headband, has only frontal bipolar pairs. Per region: relative band powers, aperiodic offset and exponent~\cite{donoghue2020fooof}, sample entropy, Hjorth parameters, plus posterior-minus-frontal contrasts. \emph{EOG} (0.3--15\,Hz; left minus right where both exist; F8--F7 as a LODE proxy): log power, slow and fast power shares, eye-movement rate, velocity kurtosis, Hjorth parameters. \emph{Chin EMG} (10--45\,Hz): log RMS, last-5\,s ratio, phasic share, envelope variability. Most EOG and EMG features are scale-free because amplifier gains differ. Windows with central or frontal amplitude above 500\,\textmu V were rejected. In total: 57 features in four modalities plus the one-hot stage.
 
 \section{Method}
-\textbf{Detectors and splits.} Class-balanced logistic regressions with imputation and scaling fit on training data. \emph{Early fusion} concatenates all features; \emph{late fusion} trains one model per modality (and one on the stage) on awakenings where it exists and averages the log-odds of the modalities present, skipping missing ones. The gates use late fusion of all modalities and stage; $s(x)=\hat p(\text{dream}\mid x)$. Splits: \emph{random} awakenings (leaky reference), \emph{held-out subjects}, and \emph{held-out lab}. For the gates, other labs are split by subject into training (75\%) and \emph{other-lab calibration} (25\%), the held-out lab into \emph{local} (30\%; 10--50\% for budgets) and \emph{test} subjects; all gates share model and test subjects for each of 5 seeds and 7 labs, and disjointness is asserted in code. Lab identification is the balanced accuracy of a 7-way classifier under subject-grouped 5-fold cross-validation (chance 0.14).
+\textbf{Detectors and splits.} The detectors are logistic regressions ($C=1$, class-balanced weights) after median imputation and standard scaling, all fit on training data only. \emph{Early fusion} concatenates all features; \emph{late fusion} trains one model per modality (and one on the stage) where it exists and averages the log-odds of the modalities present. The gates use late fusion; $s(x)=\hat p(\text{dream}\mid x)$. Comparison models: LightGBM~\cite{ke2017lightgbm} (200 trees, 8 leaves, learning rate 0.05, subsampling 0.8, balanced classes) and a 1D CNN on the raw central and frontal signals~\cite{schirrmeister2017deep} (three blocks of convolution with kernel 7, batch norm, ReLU and max-pooling with 16, 32 and 64 channels, a fourth convolution, global average pooling, dropout 0.5; AdamW, 25 epochs, balanced loss). Splits: \emph{random} awakenings (leaky reference), \emph{held-out subjects}, \emph{held-out lab}. For the gates, other labs are split by subject into training (75\%) and \emph{other-lab calibration} (25\%), the held-out lab into \emph{local} (30\%) and \emph{test} subjects; all gates share model and test subjects for each of 5 seeds and 7 labs, with disjointness asserted in code. \emph{Within-stage AUROC} is computed separately for each sleep stage with at least 10 awakenings of each class in the held-out lab, averaged with equal weight over those stages and then over labs and seeds. Lab identification is the balanced accuracy of a 7-way classifier with subject-grouped cross-validation (chance 0.14). To remove the fingerprint we z-scored features within each lab or subject using unlabelled windows (the held-out lab's own, as test-time adaptation), and trained a domain-adversarial network (DANN)~\cite{ganin2016dann} on the held-out lab's unlabelled windows. Covariance alignment~\cite{he2020ea} needs a shared multichannel montage, which our data lack.
 
-\textbf{Batch gates} (target $\varepsilon=0.1$, also $0.05$). Split and Mondrian conformal prediction (SCP, MCP) act if the set is $\{\text{dream}\}$; a tuned threshold acts if $s\ge t$ with $t$ the lowest threshold whose calibration wrong-trigger rate is $\le\varepsilon$; conformal selection (CS) applies BH at level $\varepsilon$ to conformal p-values $p_j=(1+|\{i:y_i=0,s_i\ge s_j\}|)/(n+1)$~\cite{jin2023selection}. \emph{LTT}~\cite{angelopoulos2025ltt} tests thresholds from strict to lenient with binomial-tail p-values for $H_t: P(y=0\mid s\ge t)>\varepsilon$ and fixed-sequence stopping; the chosen threshold has selective risk $\le\varepsilon$ with probability $\ge1-\delta$ ($\delta=0.1$). A \emph{subject-level} LTT keeps one random awakening per calibration subject, so the points are independent despite repeated awakenings. \emph{Label-free} gates use unlabelled local windows: density ratios from an other-lab-vs-local classifier give weighted SCP (wSCP) and weighted conformal selection with pruning (WCS)~\cite{jin2025weighted}; EM~\cite{saerens2002adjusting} and BBSE~\cite{lipton2018bbse} re-estimate the prior. \emph{Local-label} gates: SCP, MCP, threshold, CS and LTT on local awakenings; a \emph{prior-only} gate that acts on every awakening if the local dream rate is $\ge1-\varepsilon$, otherwise never; local Platt scaling~\cite{platt1999probabilistic}; and retraining with half of the local subjects.
+\textbf{Batch gates} (target $\varepsilon=0.1$, also $0.05$). Split conformal prediction (SCP) acts if the set is $\{\text{dream}\}$; a tuned threshold acts if $s\ge t$, the lowest threshold with calibration wrong-trigger rate $\le\varepsilon$; conformal selection (CS) applies BH to conformal p-values~\cite{jin2023selection}. LTT~\cite{angelopoulos2025ltt} certifies a threshold with selective risk $\le\varepsilon$ with probability $\ge1-\delta$ (binomial p-values, fixed-sequence testing), also in a subject-level variant with one awakening per subject. Each is calibrated on other labs or on local labels. Local-label gates add a \emph{prior-only} gate (act on every awakening if the local dream rate is $\ge1-\varepsilon$, otherwise never) and local Platt scaling~\cite{platt1999probabilistic}. Label-free gates (weighted SCP and weighted conformal selection~\cite{jin2026weighted} with density ratios, EM~\cite{saerens2002adjusting} and BBSE~\cite{lipton2018bbse} prior correction), LORD++~\cite{ramdas2017lord}, Mondrian CP and retraining are reported in the repository table.
 
-\textbf{Online gates.} Test awakenings form a stream (subjects in random order, each in recording order). LORD++~\cite{ramdas2017lord,javanmard2018online} decides each from its conformal p-value. The \emph{feedback gate} (FB) acts if $s(x_t)\ge\theta_t$. After an action it requests the dream report with probability $q$ ($Q_t=1$), and updates
+\textbf{Feedback gate.} Test awakenings form a stream (subjects in random order, each in recording order). The gate acts if $s(x_t)\ge\theta_t$; after an action it requests the report with probability $q$ ($Q_t=1$) and updates $\theta_{t+1}=\theta_t+\tfrac{\eta}{q}Q_t(\mathbb{1}\{y_t=0\}-\varepsilon)$; abstentions use no label. Since the gate cannot act once $\theta>1$, $\theta_T\le1+\eta/q$, and telescoping gives, for any sequence of awakenings,
 \begin{equation}
-\theta_{t+1}=\theta_t+\tfrac{\eta}{q}\,Q_t\,(\mathbb{1}\{y_t=0\}-\varepsilon);
+\frac{\text{wrong}}{\text{acts}}\le\varepsilon+\frac{1+\eta-\theta_0}{\eta\cdot\text{acts}}\quad(q=1),
 \end{equation}
-abstentions use no label. Telescoping gives $\text{wrong}-\varepsilon\,\text{acts}=(\theta_T-\theta_0)/\eta$ for $q=1$, and in expectation for $q<1$; as the gate cannot act once $\theta>1$, $\theta_T\le1+\eta/q$, so
 \begin{equation}
-\frac{\text{wrong}}{\text{acts}}\le\varepsilon+\frac{1+\eta/q-\theta_0}{\eta\cdot\text{acts}}
+\mathbb{E}\left[\text{wrong}-\varepsilon\cdot\text{acts}\right]\le\frac{1+\eta/q-\theta_0}{\eta}\quad(q<1),
 \end{equation}
-for \emph{any} sequence of awakenings (in expectation over the queries if $q<1$). This is a long-run guarantee: the start-up term shrinks only as actions accumulate. FB-cold starts from the other-lab threshold, FB+local from the local one; $\eta=0.05$ was fixed a priori. Each report costs an awakening (or, in lucid-dream protocols, an eye signal without awakening~\cite{konkoly2021dialogue}). As a baseline with the \emph{same} feedback, \emph{Retune} re-fits the tuned threshold after every action on the calibration labels plus all reports so far. FB stops acting for good once $\theta$ exceeds every later score (\emph{lock-out}); a capped variant clips $\theta$ at the 95th percentile of calibration scores, which adds the clipped mass over $\eta$ to the bound.
+the expectation taken over the queries; for $q<1$ only the difference, not the ratio, is bounded. The telescoping argument follows adaptive conformal inference and rolling risk control~\cite{gibbs2021aci,feldman2023rrc}; our additions are the selective risk, where labels exist only for acted-on cases, and query sampling with probability $q$. FB-cold starts from the other-lab threshold, FB+local from the local threshold. Baselines with feedback: \emph{Retune} re-fits the tuned threshold after every action on calibration labels plus all reports; \emph{ACI}~\cite{gibbs2021aci} wraps SCP and observes the label of every awakening. The step $\eta=0.05$ and the LTT level $\delta=0.1$ were fixed before looking at test data.\footnote{With $\eta=0.02$, $0.1$ and $0.2$, FB-cold erred on 11.9, 9.1 and 8.0\% at recall 0.44, 0.31 and 0.28.}
 
-\textbf{Metrics.} Pooled over labs and seeds: act rate, wrong-trigger rate (total wrong over total actions), recall, and the base-rate-adjusted ratio $R=\sum_\ell\text{wrong}_\ell/\sum_\ell\text{acts}_\ell b_\ell$ with $b_\ell$ the lab's no-dream rate ($R<1$: better than acting at random within labs). 95\% CIs: cluster bootstrap over test subjects stratified by lab (2{,}000 replicates); paired differences use the same replicates. Per site: labs where an acting gate meets $\varepsilon$, and the worst lab.
+\textbf{Metrics.} Pooled over labs and seeds: act rate, wrong-trigger rate (total wrong over total actions), recall, and the base-rate-adjusted ratio $R=\sum_\ell\text{wrong}_\ell/\sum_\ell\text{acts}_\ell b_\ell$ with $b_\ell$ the lab's no-dream rate ($R<1$: better than acting at random within labs). 95\% CIs: cluster bootstrap over test subjects stratified by lab; paired differences use the same replicates. Per site: labs ($n\ge50$) where an acting gate meets $\varepsilon$.
 
 \section{Results}
 \subsection{RQ1: Which modalities transfer?}
-EEG transferred partly (Fig.~\ref{fig:mod}): central/frontal EEG fell from AUROC 0.71 on random splits to 0.62 on held-out labs, and posterior EEG, the best single modality on random splits (0.73), to 0.58. EOG (0.64 to 0.50) and chin EMG (0.59 to 0.44) carried dream information within labs but none across labs. Every physiological modality identified the laboratory (balanced accuracy 0.64--0.79), and early fusion of all signals identified it with 0.90 and transferred worse (0.57) than central/frontal EEG alone. Late fusion with the stage transferred best (0.64; per lab 0.54--0.72), but within a stage its held-out-lab AUROC was 0.54. The stage alone reached 0.62 with a weaker fingerprint (0.45, against 0.64--0.79 for physiology), since protocols awaken from different stages. On central/frontal EEG, LightGBM (0.56) and a 1D CNN on the raw signal (0.54) did no better. Across labs, physiology adds little beyond the stage.
+EEG transferred partly (Fig.~\ref{fig:mod}): central/frontal EEG fell from AUROC 0.71 on random splits to 0.62 on held-out labs, and posterior EEG, the best single modality on random splits (0.73), to 0.58. EOG (0.64 to 0.50) and chin EMG (0.59 to 0.44) carried dream information within labs but none across labs. Chin EMG's held-out AUROC below 0.5 means its feature-label direction flips between labs, which points to lab-specific gain and protocol rather than a dream signal. Every physiological modality identified the laboratory (0.64--0.79), and early fusion identified it with 0.90 and transferred worse (0.57) than central/frontal EEG. Late fusion with the stage transferred best (0.64; per lab 0.54--0.72), but within a stage its held-out-lab AUROC was 0.54. The stage alone reached 0.62 with a weaker fingerprint (0.45), since protocols awaken from different stages. On central/frontal EEG, LightGBM (0.56) and the CNN (0.54) did no better.
+
+Removing the fingerprint did not uncover dream information. Per-lab z-scoring brought lab identification from 0.90 to 0.18, near chance, yet held-out-lab AUROC stayed at 0.64 and within-stage AUROC at 0.53; per-subject z-scoring gave 0.26, 0.61 and 0.49. DANN left its representation identifiable (0.85) and lowered AUROC to 0.56, below the same MLP without the adversary (0.60). The lab fingerprint is therefore not what hides a within-stage dream signal; with these features there is little such signal to find. Dropping the awakenings labelled \emph{experience without recall} moved the wrong-trigger rates of the main gates (other-lab and local SCP, prior-only, FB) by at most 1.1 points.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/mm_fig1_modalities.pdf}
-\caption{AUROC per modality set on random awakenings (open) and held-out labs (filled; $\times$: within a stage). Right: lab-identification balanced accuracy (chance 0.14). PSG: EEG, EOG and EMG.}
+\includegraphics[width=0.9\columnwidth]{figures/mm_fig1_modalities.pdf}
+\caption{AUROC per modality set on random awakenings (open circles) and held-out labs (squares; $\times$: within a stage). Right: lab-identification balanced accuracy (chance 0.14). PSG: EEG, EOG and EMG.}
 \label{fig:mod}
 \end{figure}
 
 \begin{table}[t]
-\caption{Selected gates at $\varepsilon=0.1$ (late fusion, 30\% local subjects, 5 seeds; all gates in the repository). Wrong: wrong-trigger rate [95\% CI]; Sites: labs meeting $\varepsilon$ / labs acted in; .05: wrong at $\varepsilon=0.05$.}
+\caption{Selected gates at $\varepsilon=0.1$ (late fusion, 30\% local subjects, 5 seeds; all gates in the repository). Wrong: wrong-trigger rate [95\% CI]; Sites: labs meeting $\varepsilon$ / labs acted in (TWC excluded); Rep.: reports requested per 100 awakenings; --: never acted.}
 \label{tab:gates}
 \centering\footnotesize
-\setlength{\tabcolsep}{2.0pt}
+\setlength{\tabcolsep}{1.9pt}
 \begin{tabular}{llrcrrcr}
 \toprule
- & Gate & Acted & Wrong [CI] & Rec. & $R$ & Sites & .05\\
+ & Gate & Acted & Wrong [CI] & Rec. & $R$ & Sites & Rep.\\
 \midrule
-None & Always act & 1.00 & .24 [.21,.28] & 1.00 & 1.00 & 2/7 & --\\
+None & Always act & 1.00 & .24 [.21,.28] & 1.00 & 1.00 & 2/6 & 0\\
 \midrule
-Other & SCP & .29 & .13 [.10,.17] & .33 & .65 & 4/7 & .12\\
-labs & CS (BH) & .63 & .19 [.16,.22] & .68 & .95 & 3/7 & .14\\
- & LTT; LORD++ & .00; .04 & --; .15 & --; .05 & & & \\
+Other & SCP & .29 & .13 [.10,.17] & .33 & .65 & 3/6 & 0\\
+labs & CS (BH) & .63 & .19 [.16,.22] & .68 & .95 & 3/6 & 0\\
+ & LTT & .00 & -- & -- & -- & 0/0 & 0\\
 \midrule
-No lab. & wSCP & .05 & .10 [.05,.15] & .07 & .49 & 3/5 & .06\\
- & WCS; EM & .00; .74 & --; .21 & --; .78 & & & \\
+Label- & wSCP & .05 & .10 [.05,.15] & .07 & .49 & 3/5 & 0\\
+free & EM prior & .74 & .21 [.17,.24] & .78 & .99 & 2/5 & 0\\
 \midrule
-Local & Prior-only & .20 & .06 [.03,.10] & .24 & 1.00 & 2/2 & .06\\
-labels & Platt & .21 & .06 [.03,.10] & .26 & .67 & 4/5 & .06\\
- & SCP & .39 & .12 [.09,.15] & .46 & .70 & 3/6 & .11\\
- & CS (BH) & .34 & .13 [.08,.18] & .39 & .75 & 2/5 & .08\\
- & LTT, subj.\ LTT & .00 & -- & -- & -- & 0/0 & --\\
+Local & Prior-only & .20 & .06 [.03,.10] & .24 & 1.00 & 2/2 & 0\\
+labels & Platt & .21 & .06 [.03,.10] & .26 & .67 & 4/5 & 0\\
+ & SCP & .39 & .12 [.09,.15] & .46 & .70 & 3/6 & 0\\
+ & CS (BH) & .34 & .13 [.08,.18] & .39 & .75 & 2/5 & 0\\
+ & LTT, subj.\ LTT & .00 & -- & -- & -- & 0/0 & 0\\
 \midrule
-Online & Retune, cold & .37 & .13 [.10,.16] & .43 & .65 & 3/7 & .13\\
-same & FB, cold start & .31 & .10 [.08,.13] & .37 & .66 & 3/7 & .13\\
-feed- & Retune+local & .31 & .09 [.05,.13] & .38 & .62 & 2/6 & .07\\
-back & FB+local & .31 & .08 [.05,.11] & .38 & .56 & 2/6 & .06\\
- & FB+local, $q$=.25 & .27 & .09 [.06,.12] & .32 & .67 & 2/6 & .08\\
+Online & ACI (all labels) & .34 & .13 [.10,.17] & .39 & .68 & 3/6 & 100\\
+cold & Retune & .37 & .13 [.10,.16] & .43 & .65 & 3/6 & 37\\
+ & FB & .31 & .10 [.08,.13] & .37 & .66 & 3/6 & 31\\
+\midrule
+Online & ACI (all labels) & .43 & .13 [.09,.16] & .49 & .65 & 3/6 & 100\\
+local & Retune & .31 & .09 [.05,.13] & .38 & .62 & 2/6 & 31\\
+ & FB & .31 & .08 [.05,.11] & .38 & .56 & 2/6 & 31\\
+ & FB, $q$=.25 & .27 & .09 [.06,.12] & .32 & .67 & 2/6 & 6\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -142,42 +141,36 @@ back & FB+local & .31 & .08 [.05,.11] & .38 & .56 & 2/6 & .06\\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/mm_fig2_gates.pdf}
-\caption{(a) Gates at $\varepsilon=0.1$ (dashed) on identical test subjects, with 95\% subject-bootstrap CIs. Thr: threshold; CS: conformal selection; w: weighted; EM: prior correction; Re+: retrained; FB: feedback gate. (b) Per site, acting on the top share of a lab's awakenings by the locally calibrated detector; dotted: the lab's no-dream rate, the error of the prior at any share. (c, d) Semi-synthetic marker of increasing strength against the detector's within-stage held-out-lab AUROC (dotted vertical: real detector); (c) wrong-trigger rate, (d) recall.}
+\caption{(a) Gates at $\varepsilon=0.1$ (dashed) on identical test subjects, with 95\% subject-bootstrap CIs. Thr: tuned threshold; CS: conformal selection; wSCP: weighted SCP; FB: feedback gate. (b) Per site, acting on the top share of a lab's test awakenings by the locally calibrated detector; dotted: the lab's no-dream rate (Table~\ref{tab:data}), the error of the prior at any share. (c, d) Semi-synthetic marker of increasing strength against the detector's within-stage held-out-lab AUROC (dotted vertical: real detector); (c) wrong-trigger rate, (d) recall.}
 \label{fig:gates}
 \end{figure*}
 
 \subsection{RQ2: Do gates keep their target at a new site?}
-Calibrated on other labs, gates erred on 13--19\% of their actions at $\varepsilon=0.1$ and 12--14\% at $0.05$ (Table~\ref{tab:gates}, Fig.~\ref{fig:gates}a), including conformal selection, whose FDR guarantee needs exchangeable calibration data. Late fusion helped: with early fusion, other-lab SCP erred on 18\%. Label-free adaptation acted rarely (wSCP, WCS) or at the base-rate error (EM, BBSE): the shift is not a pure label shift. With labels from about nine local subjects (median 72 awakenings), local SCP erred on 11.7\% and CS on 12.6\%, while the prior-only gate, which ignores physiology, acted only in the two labs with dream rates above 90\% and erred on 6.2\%; local Platt behaved similarly. Per site, no gate met $\varepsilon$ in De Gennaro, LODE or Wamsley (24--32\% no-dream awakenings) unless it acted on at most 6\% of their awakenings, and the worst-lab error of the detector-based gates was 18--32\%.
+Calibrated on other labs, gates erred on 13--19\% of their actions at $\varepsilon=0.1$ and 12--14\% at $0.05$ (Table~\ref{tab:gates}, Fig.~\ref{fig:gates}a), including conformal selection, whose FDR guarantee needs exchangeable calibration data; label-free adaptation acted rarely or at the base-rate error. With labels from about nine local subjects (median 72 awakenings), local SCP erred on 11.7\% and CS on 12.6\%, while the prior-only gate, which ignores physiology, acted only in the two labs with dream rates above 90\% and erred on 6.2\%. No gate met $\varepsilon$ in De Gennaro, LODE or Wamsley (23--32\% no-dream awakenings) unless it acted on at most 6\% of their awakenings; the worst-lab error of the detector-based gates was 18--32\%.
 
-Within one site the prior ranks all awakenings alike, so it errs at the site's no-dream rate whatever share it acts on; the question is whether the detector ranks better (Fig.~\ref{fig:gates}b). In Noreika it did clearly: acting on the top 20\% erred on 5\% (CI 0.5--14) against a 34\% base rate. In Wamsley it erred on 14--15\% at 10--50\% acted against 24\%, and in De Gennaro it did not beat the base rate (28--33\% against 32\%). Pooled across labs, ranking by the calibrated detector rather than the prior lowered the error from 10.6\% to 7.7\% at 30\% acted, because beyond the high-prior labs it picks the right awakenings in Noreika. As the local share grew from 3 to 14 subjects, CS and the threshold fell from 14--16\% to 8--9\% wrong while SCP stayed at 12\%; per lab, CS met $\varepsilon$ only in Turku (from 2 local subjects), Oudiette (7) and Noreika (8).
+Within one site the prior ranks all awakenings alike, so it errs at the site's no-dream rate whatever share it acts on (Fig.~\ref{fig:gates}b). The detector ranked clearly better only in Noreika (5\% wrong on its top 20\%, CI 0.5--14, against a 35\% no-dream rate); in Wamsley it erred on 14--15\% against 23\%, and in De Gennaro it did not beat its 32\%. With 3 to 14 local subjects, CS and the threshold fell from 14--16\% to 8--9\% wrong pooled, but per lab CS met $\varepsilon$ only in Turku, Oudiette and Noreika, from 2, 7 and 8 local subjects. LTT certified no threshold, on other-lab or local data. Taking the number of wrong actions to be the median of Binomial($n$, risk), certifying $\varepsilon=0.1$ at $\delta=0.1$ needs $n=38$, 91 or 357 acted-on labelled local awakenings if the true selective risk is 4, 6 or 8\%.
 
-\subsection{RQ3: Stronger guarantees and the closed loop}
-LTT certified no threshold, neither on 300--400 other-lab calibration awakenings nor on local data; WCS selected 0.2\% of awakenings and local LORD++ none, since a conformal p-value cannot fall below $1/(n_0+1)$ with $n_0$ local no-dream awakenings. By the binomial tail, certifying $\varepsilon=0.1$ at $\delta=0.1$ with even odds needs 38, 91 or 382 acted-on labelled local awakenings if the true selective risk is 4, 6 or 8\%; a 30\% subject share supplies 72 awakenings in total.
+\subsection{RQ3: The closed loop and its cost}
+FB-cold erred on 10.3\% (7.8--13.2) at recall 0.37, 0.3 points above the target pooled, meeting it in 3 of 6 labs. FB+local erred on 7.5\% (4.9--10.6), the lowest $R$ point estimate (0.56), with 1.6 times the recall of prior-only at 1.3 points more error (CI $-0.9$ to $3.7$, not distinguishable). With the same feedback Retune erred 2.3 points more from a cold start (CI 1.0--3.7) and 1.2 points more from local labels (CI $-0.2$ to $2.6$). ACI, which needs a report after every awakening, erred 3.1 (1.0--5.3) and 5.0 (2.2--7.8) points more than FB: coverage control does not target the selective risk. The bound is loose here: its median value per site stream was 0.37 (FB-cold) and 0.24 (FB+local), and the start-up term falls below 5 points only after about 190 actions, roughly 40 nights at five actions per night. FB locked out (threshold above every later score) in 13 of 35 cold and 18 of 35 local streams, mostly in the labs where its errors were highest. In those streams FB had been wrong on 23.5\% (cold) and 16.9\% (local) of its actions before locking out, and always acting on the remaining awakenings would have been wrong on 26.8\% and 28.1\%: lock-out stopped a gate that could not meet $\varepsilon$ there. Capping $\theta$ at the 95th calibration percentile changed little.
 
-FB-cold erred on 10.3\% (7.8--13.2) at recall 0.37, 0.3 points above the target pooled; it met $\varepsilon$ in 3 of 7 labs. FB+local erred on 7.5\% (4.9--10.6) with the lowest $R$ of all gates (0.56) and 1.6 times the recall of prior-only (0.38 vs 0.24) at 1.3 points more error (CI $-0.9$ to $3.7$). The update rule, not just the extra labels, mattered: with the same feedback, Retune erred 2.3 points more than FB-cold (CI 1.0--3.7) and Retune+local 1.2 points more than FB+local (CI $-0.2$ to $2.6$). The bound itself is loose at these sample sizes: its median value per site stream was 0.37 for FB-cold and 0.24 for FB+local (per-lab medians 0.16--1.28), far above the observed errors. With the median $\theta_0=0.59$, the start-up term falls below 5 points after about 190 actions, roughly 40 nights at five cue opportunities acted on per night. Lock-out occurred in 37\% of FB-cold and 51\% of FB+local streams, mostly in De Gennaro, LODE, Wamsley and TWC, where the gate's errors were highest; it cost 15\% and 38\% of those streams' awakenings. Capping $\theta$ at the 95th percentile of calibration scores reduced lock-out only to 31\% and 43\% of streams at nearly unchanged error (10.4\% and 7.6\%): in these labs, lock-out is mostly the gate correctly giving up.
-
-Each report wakes the sleeper. With full feedback FB+local woke them after 31\% of awakenings. Querying with $q=0.5$, $0.25$ and $0.1$ woke them after 15, 6 and 2\% of awakenings at 8.3, 8.6 and 8.9\% wrong (recall 0.39, 0.32, 0.28); from a cold start the error was 11.0, 10.9 and 13.0\%. A quarter of the reports thus kept the warm-started gate below $\varepsilon$.
+\emph{Interaction cost.} Each report wakes the sleeper. Querying a share $q=0.5$, $0.25$ or $0.1$ of FB+local's actions woke them after 15, 6 and 2\% of awakenings at 8.3, 8.6 and 8.9\% wrong (recall 0.39, 0.32, 0.28). We scored each gate by $c\cdot$wrong cues $+$ missed cues $+\,w\cdot$report awakenings per 100 awakenings. If a wrong cue costs as much as one or two missed cues, acting always is best; at $c=5$ with free reports ($w=0$, e.g.\ eye signals from lucid dreamers~\cite{konkoly2021dialogue}) FB+local is best; once a report costs half a missed cue or more, or $c\ge10$, local Platt, a batch gate, is best; from $c=20$, never acting is. In real time an awakening also changes the sleep that follows, so report costs are likely higher than modelled here.
 
 \subsection{RQ4: How strong must a detector be?}
-We added a semi-synthetic marker $z=a_\ell+b_\ell(\delta y+\epsilon)$, $\epsilon\sim\mathcal{N}(0,1)$ independent of stage, with lab offset $a_\ell\sim\mathcal{N}(0,0.5)$ and gain $b_\ell\sim\mathcal{U}(0.7,1.3)$, to the central/frontal EEG and stage features. As $\delta$ grew from 0 to 2, the detector's within-stage held-out-lab AUROC rose from 0.55 to 0.88 (Fig.~\ref{fig:gates}c,d). Other-lab SCP met $\varepsilon$ from about 0.8; local Platt matched the prior-only error at 0.80 with twice its recall (0.48) and beat it at 0.88 (4.5\%, recall 0.64); FB+local stayed at 8.6--9.0\% for every $\delta$ while its recall rose from 0.36 to 0.80. With a lab-varying effect $\delta_\ell\sim\mathcal{U}(0.5\delta,1.5\delta)$ the crossover was unchanged (Platt 6.0\% against 6.2\% at 0.79). Detectors should be judged by within-stage held-out-site AUROC; batch site calibration beats the base rate from about 0.8.
+We added a semi-synthetic marker $z=a_\ell+b_\ell(\delta y+\epsilon)$, $\epsilon\sim\mathcal{N}(0,1)$ independent of stage, with lab offset $a_\ell\sim\mathcal{N}(0,0.5)$ and gain $b_\ell\sim\mathcal{U}(0.7,1.3)$, to the central/frontal EEG and stage features. As $\delta$ grew from 0 to 2, within-stage held-out-lab AUROC rose from 0.55 to 0.88 (Fig.~\ref{fig:gates}c,d). Other-lab SCP met $\varepsilon$ from about 0.8; local Platt matched the prior-only error at 0.80 with twice its recall (0.48) and beat it at 0.88 (4.5\%, recall 0.64); FB+local stayed at 8.6--9.0\% for every $\delta$ while its recall rose from 0.36 to 0.80. With lab-varying effects $\delta_\ell\sim\mathcal{U}(0.5\delta,1.5\delta)$ the crossover was unchanged (Platt 6.0\% against 6.2\% at 0.79).
 
 \section{Discussion}
-\textbf{More modalities, more site.} Every modality identified the laboratory far better than it predicted dreaming in an unseen one; EOG and EMG features carry amplifier gains, montages and protocols, which early fusion learns. Late fusion over the modalities a site records, anchored by the stage, transferred best, and lab identification is a cheap check to report beside cross-site AUROC.
+\textbf{Deployment checklist.} (i) Report within-stage held-out-site AUROC and lab identification. (ii) Fuse late, skip missing modalities. (iii) Compare with a prior-only gate per site. (iv) Choose the gate from the costs of wrong cues and report awakenings; if reports are cheap, use the feedback gate from local labels with partial queries and report its bound's value. (v) Otherwise target the wrong-trigger rate (CS or a tuned threshold) with 8 to 14 local subjects, and expect it to meet $\varepsilon$ only where the base rate is low or the detector strong. (vi) Claim high-probability guarantees only with enough acted-on local awakenings. (vii) Report per-site rates with base rates and the worst site.
 
-\textbf{Deployment checklist.} (i) Report within-stage held-out-site AUROC and lab identification. (ii) Fuse late and skip missing modalities. (iii) Compare with a prior-only gate per site. (iv) If reports can be collected after actions, use the feedback gate started from local labels, querying a fraction of actions to limit awakenings, and report the bound's value next to the observed error. (v) Otherwise use a gate that targets the wrong-trigger rate (CS or a tuned threshold); in labs like ours, eleven local subjects sufficed only where the base rate was low or the detector strong. (vi) Claim a high-probability guarantee only with enough acted-on local awakenings. (vii) Report per-site wrong-trigger rates with base rates, $R$ and the worst site.
-
-\textbf{Limitations.} Only the openly downloadable DREAM subsets were used; lab, protocol and population are confounded. The streams are serial awakenings, not continuous sleep, and only 50--200 per site, so the bound is not yet informative. Features are hand-crafted, and dream valence is not labelled.
+\textbf{Limitations.} Only open DREAM subsets were used; lab, protocol and population are confounded. TWC has only 24 awakenings, so its per-site results are anecdotal. Streams are serial awakenings, not continuous sleep, 50--200 per site. We compared 35 gates and variants without multiplicity correction, so per-gate CIs are descriptive. Features are hand-crafted; dream valence is not labelled.
 
 \section{Conclusion}
-Adding EOG, EMG and posterior EEG raised dream decoding within laboratories but taught the model the laboratory; across laboratories the sleep stage remained the main transferable signal. Gates calibrated elsewhere missed their target, certified gates abstained for lack of data, and site calibration mostly taught the gate the site's dream rate. A closed-loop feedback gate came within 0.3 points of the target pooled from a cold start and, from local labels, had the lowest base-rate-adjusted error of all gates, also when it woke the sleeper after only 6\% of awakenings. Closed-loop sleep interfaces should be evaluated per site, against the base rate, and by within-stage cross-site accuracy.
+Across laboratories, the sleep stage carries most of the transferable dream signal, and no gate calibrated on other laboratories held a 10\% wrong-trigger target at a new site. Added modalities mainly encoded the laboratory, and removing that fingerprint left accuracy unchanged. Certified gates abstained for lack of data. A closed-loop feedback gate came within 0.3 points of the target pooled from a cold start and was the most selective from local labels, but whether it is worth its report awakenings depends on their cost. The concrete target for future detectors is about 0.8 within-stage AUROC on held-out sites, where today's features reach 0.54.
 
 \section*{Data and Code Availability}
-All data are the openly licensed DREAM subsets~\cite{wong2025dream}. Code, every split (with leakage assertions), all gates (with a table of all of them) and every number and figure are at \url{https://anonymous.4open.science/r/somnisafe-icmi27} (anonymised for review). % TODO(authors): create this anonymised link from the GitHub repository before submission
+All data are the openly licensed DREAM subsets~\cite{wong2025dream}. Code for feature extraction, every split (with leakage assertions), all gates (with a table of all of them) and every number and figure is at \url{https://github.com/its553/somnisafe}. % TODO(authors): make this repository public before submission.
 
 \section*{Use of AI Tools}
-% TODO(authors): ICMI requires disclosure of AI-generated text, figures, images or code under IEEE
-% guidelines. Edit this statement so that it accurately describes how AI was used, then keep it.
-An AI assistant (Claude, Anthropic) was used to write analysis code, generate figures and draft parts of the manuscript text. The authors reviewed, verified and edited all generated content and take full responsibility for it.
+An AI assistant (Claude, Anthropic) wrote the analysis and experiment code, ran the experiments, produced the figures and tables, drafted the manuscript text, and checked references against Crossref and arXiv, under the authors' direction. The authors reviewed and verified the code, results and text and take full responsibility for them. This work has not been published or submitted elsewhere.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
