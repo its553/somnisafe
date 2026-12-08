@@ -65,18 +65,23 @@ def load(args):
     if args.stage:
         X = np.c_[X, pd.get_dummies(df["stage"]).to_numpy(float)]
     if args.synth_delta is not None:
-        X = np.c_[X, synthetic_marker(df, args.synth_delta, vary=args.synth_vary)]
+        X = np.c_[X, synthetic_marker(df, args.synth_delta, seed=args.synth_seed, vary=args.synth_vary,
+                                      shift=args.synth_shift)]
     return df, X, win
 
 
-def synthetic_marker(df, delta, seed=12345, vary=False):
+SHIFTS = {"mild": (0.25, 0.85, 1.15), "base": (0.5, 0.7, 1.3), "strong": (1.0, 0.5, 1.5)}
+
+
+def synthetic_marker(df, delta, seed=12345, vary=False, shift="base"):
     """Semi-synthetic within-stage signal: z = a_lab + b_lab * (delta * y + N(0, 1)).
     Independent of stage given the label, so its AUROC within every stage is
     Phi(delta / sqrt(2)); a_lab ~ N(0, 0.5) and b_lab ~ U(0.7, 1.3) add a site shift."""
     rng = np.random.default_rng(seed)
     labs = df["lab"].astype(str).to_numpy()
-    a = {l: rng.normal(0, 0.5) for l in sorted(set(labs))}
-    b = {l: rng.uniform(0.7, 1.3) for l in sorted(set(labs))}
+    sd, g_lo, g_hi = SHIFTS[shift]
+    a = {l: rng.normal(0, sd) for l in sorted(set(labs))}
+    b = {l: rng.uniform(g_lo, g_hi) for l in sorted(set(labs))}
     noise = rng.normal(0, 1, len(df))
     y = df["label"].to_numpy(float)
     dl = {l: delta * (rng.uniform(0.5, 1.5) if vary else 1.0) for l in sorted(set(labs))}
@@ -186,6 +191,9 @@ def main():
     ap.add_argument("--no-retrain", action="store_true")
     ap.add_argument("--synth-delta", type=float, default=None, help="add a semi-synthetic marker")
     ap.add_argument("--synth-vary", action="store_true", help="lab-varying marker effect U(0.5, 1.5) x delta")
+    ap.add_argument("--synth-shift", default="base", choices=["mild", "base", "strong"])
+    ap.add_argument("--synth-seed", type=int, default=12345)
+    ap.add_argument("--tag-suffix", default="")
     ap.add_argument("--modalities", default="all", help="mm features: all | cf (central/frontal only)")
     args = ap.parse_args()
     fracs = [float(f) for f in args.fracs.split(",")]
@@ -194,6 +202,9 @@ def main():
         tag = "mm_" + tag + (f"_{args.modalities}" if args.modalities != "all" else "")
     if args.synth_delta is not None:
         tag += f"_synth{args.synth_delta:g}" + ("v" if args.synth_vary else "")
+        if args.synth_shift != "base" or args.synth_seed != 12345:
+            tag += f"_{args.synth_shift}_s{args.synth_seed}"
+    tag += args.tag_suffix
     df, X, win = load(args)
     y = df["label"].to_numpy(int)
     subj = (df.dataset + "/" + df.subject).to_numpy()

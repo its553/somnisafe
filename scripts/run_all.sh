@@ -59,4 +59,13 @@ run rev_mm_strict $PY scripts/revision.py --features $FEAT --model late --stage 
 run ana_mm_strict $PY scripts/rev_analysis.py --tag mm_late_strict_stage
 run certify       $PY scripts/certify_budget.py
 run mm_figs       $PY scripts/make_mm_figures.py
+# third revision: statistics, replay, ablations, sweep, supplement
+run leakage       $PY scripts/leakage_check.py
+run stats         $PY scripts/stats_primary.py
+run ablation      $PY scripts/feature_ablation.py
+run replay        $PY scripts/feedback_replay.py
+run sweep         bash scripts/synth_sweep.sh
+run sweep_ana     $PY scripts/synth_sweep_analysis.py
+run mm_figs2      $PY scripts/make_mm_figures.py
+run supplement    $PY scripts/make_supplement.py
 stage "ALL_DONE"

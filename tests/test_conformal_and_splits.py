@@ -228,3 +228,20 @@ def test_aci_gate_runs_and_acts_on_confident_dreams():
     s = np.clip(0.5 + 0.35 * (2 * y - 1) + rng.normal(0, 0.15, 300), 0, 1)
     a = aci_scp_gate(s, y, 0.1, s[:100], y[:100])
     assert a.any() and (y[a] == 0).mean() < 0.2
+
+
+def test_feedback_replay_matches_trace_and_respects_bound():
+    from somnisafe.selection import feedback_replay, feedback_trace
+    rng = np.random.default_rng(6)
+    s = rng.uniform(size=500)
+    y = (rng.uniform(size=500) < 0.3 + 0.6 * s).astype(int)
+    a1, _, _ = feedback_replay(s, y, 0.1, 0.6, 0.05, q=1.0)
+    a2, _, _, _ = feedback_trace(s, y, 0.1, 0.6, 0.05, q=1.0)
+    assert (a1 == a2).all()
+    a0, q0, _ = feedback_replay(s, y, 0.1, 0.6, policy="none")
+    assert (a0 == (s >= 0.6)).all() and not q0.any()
+    for d in (0, 5, 20):
+        a, _, _ = feedback_replay(s, y, 0.1, 0.6, 0.05, delay=d)
+        assert (a & (y == 0)).sum() - 0.1 * a.sum() <= (1 + (d + 1) * 0.05 - 0.6) / 0.05 + 1e-9
+    af, qf, _ = feedback_replay(s, y, 0.1, 0.6, 0.05, policy="first", budget=7)
+    assert qf.sum() <= 7

@@ -328,3 +328,47 @@ def aci_scp_gate(s_stream, y_stream, eps, s_cal, y_cal, gamma=0.005):
         a += gamma * (eps - (not covered))
         pool.append(1 - s[t] if y[t] == 1 else s[t])
     return act
+
+
+def feedback_replay(s_stream, y_stream, eps, theta0, eta=0.05, q=1.0, policy="uniform",
+                    delay=0, flip=0.0, budget=None, seed=0):
+    """Offline replay of the feedback gate with the stream conditions used in the robustness
+    study. Returns (act, queried, theta_before_each_step).
+
+    policy  "uniform": after an action, query with probability q; update weight 1/q.
+            "uncertainty": query with probability q_t = clip(2q(1 - (s - theta)/(1 - theta)), q/5, 1),
+                           i.e. more often near the threshold; update weight 1/q_t.
+            "first": query every action until `budget` reports are used, then freeze theta.
+            "none": never query or update (fixed threshold theta0).
+    delay   a report reaches the gate `delay` awakenings after the action.
+    flip    probability that a report is wrong (label noise in the dream report)."""
+    s, y = np.asarray(s_stream, float), np.asarray(y_stream)
+    rng = np.random.default_rng(seed)
+    th = float(theta0)
+    act, qry, ths = np.zeros(len(s), bool), np.zeros(len(s), bool), np.zeros(len(s))
+    pending, used = [], 0
+    for t in range(len(s)):
+        while pending and pending[0][0] <= t:
+            th += pending.pop(0)[1]
+        ths[t] = th
+        if s[t] < th:
+            continue
+        act[t] = True
+        if policy == "none":
+            continue
+        if policy == "uniform":
+            qt = q
+        elif policy == "uncertainty":
+            qt = float(np.clip(2 * q * (1 - (s[t] - th) / max(1 - th, 1e-9)), q / 5, 1.0))
+        elif policy == "first":
+            qt = 1.0 if (budget is None or used < budget) else 0.0
+        else:
+            raise ValueError(policy)
+        if qt <= 0 or rng.uniform() >= qt:
+            continue
+        qry[t] = True
+        used += 1
+        yt = y[t] if rng.uniform() >= flip else 1 - y[t]
+        w = 1.0 if policy == "first" else 1.0 / qt
+        pending.append((t + 1 + delay, eta * w * ((yt == 0) - eps)))
+    return act, qry, ths

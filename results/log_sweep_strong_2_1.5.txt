@@ -1,0 +1,23 @@
+mm_logreg_all_stage_cf_synth1.5_strong_s2: n=1603 prev=0.759
+seed 0 DeGennaro done
+seed 0 LODE done
+seed 0 Noreika done
+seed 0 Oudiette done
+seed 0 TWC_USA done
+seed 0 Turku done
+seed 0 Wamsley done
+seed 1 DeGennaro done
+seed 1 LODE done
+seed 1 Noreika done
+seed 1 Oudiette done
+seed 1 TWC_USA done
+seed 1 Turku done
+seed 1 Wamsley done
+seed 2 DeGennaro done
+seed 2 LODE done
+seed 2 Noreika done
+seed 2 Oudiette done
+seed 2 TWC_USA done
+seed 2 Turku done
+seed 2 Wamsley done
+saved (10077, 102)

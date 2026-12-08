@@ -1,0 +1,177 @@
+no_feedback {'start': 'cold', 'policy': 'none'} {'wrong': np.float64(0.18), 'recall': np.float64(0.54), 'reports_per100': np.float64(0.0)}
+no_feedback {'start': 'local', 'policy': 'none'} {'wrong': np.float64(0.114), 'recall': np.float64(0.421), 'reports_per100': np.float64(0.0)}
+grid {'q': 1.0, 'eta': 0.02, 'start': 'cold'} {'wrong': np.float64(0.121), 'recall': np.float64(0.453), 'reports_per100': np.float64(39.073)}
+grid {'q': 1.0, 'eta': 0.02, 'start': 'local'} {'wrong': np.float64(0.085), 'recall': np.float64(0.397), 'reports_per100': np.float64(32.876)}
+grid {'q': 1.0, 'eta': 0.02, 'start': 0.5} {'wrong': np.float64(0.13), 'recall': np.float64(0.586), 'reports_per100': np.float64(51.063)}
+grid {'q': 1.0, 'eta': 0.02, 'start': 0.7} {'wrong': np.float64(0.137), 'recall': np.float64(0.144), 'reports_per100': np.float64(12.644)}
+grid {'q': 1.0, 'eta': 0.05, 'start': 'cold'} {'wrong': np.float64(0.105), 'recall': np.float64(0.393), 'reports_per100': np.float64(33.291)}
+grid {'q': 1.0, 'eta': 0.05, 'start': 'local'} {'wrong': np.float64(0.08), 'recall': np.float64(0.375), 'reports_per100': np.float64(30.857)}
+grid {'q': 1.0, 'eta': 0.05, 'start': 0.5} {'wrong': np.float64(0.111), 'recall': np.float64(0.495), 'reports_per100': np.float64(42.241)}
+grid {'q': 1.0, 'eta': 0.05, 'start': 0.7} {'wrong': np.float64(0.122), 'recall': np.float64(0.133), 'reports_per100': np.float64(11.508)}
+grid {'q': 1.0, 'eta': 0.1, 'start': 'cold'} {'wrong': np.float64(0.095), 'recall': np.float64(0.346), 'reports_per100': np.float64(29.014)}
+grid {'q': 1.0, 'eta': 0.1, 'start': 'local'} {'wrong': np.float64(0.076), 'recall': np.float64(0.349), 'reports_per100': np.float64(28.595)}
+grid {'q': 1.0, 'eta': 0.1, 'start': 0.5} {'wrong': np.float64(0.1), 'recall': np.float64(0.415), 'reports_per100': np.float64(34.97)}
+grid {'q': 1.0, 'eta': 0.1, 'start': 0.7} {'wrong': np.float64(0.111), 'recall': np.float64(0.126), 'reports_per100': np.float64(10.71)}
+grid {'q': 1.0, 'eta': 0.2, 'start': 'cold'} {'wrong': np.float64(0.089), 'recall': np.float64(0.269), 'reports_per100': np.float64(22.368)}
+grid {'q': 1.0, 'eta': 0.2, 'start': 'local'} {'wrong': np.float64(0.074), 'recall': np.float64(0.282), 'reports_per100': np.float64(23.084)}
+grid {'q': 1.0, 'eta': 0.2, 'start': 0.5} {'wrong': np.float64(0.092), 'recall': np.float64(0.339), 'reports_per100': np.float64(28.286)}
+grid {'q': 1.0, 'eta': 0.2, 'start': 0.7} {'wrong': np.float64(0.103), 'recall': np.float64(0.117), 'reports_per100': np.float64(9.909)}
+grid {'q': 0.5, 'eta': 0.02, 'start': 'cold'} {'wrong': np.float64(0.126), 'recall': np.float64(0.447), 'reports_per100': np.float64(19.365)}
+grid {'q': 0.5, 'eta': 0.02, 'start': 'local'} {'wrong': np.float64(0.086), 'recall': np.float64(0.395), 'reports_per100': np.float64(16.326)}
+grid {'q': 0.5, 'eta': 0.02, 'start': 0.5} {'wrong': np.float64(0.133), 'recall': np.float64(0.583), 'reports_per100': np.float64(25.628)}
+grid {'q': 0.5, 'eta': 0.02, 'start': 0.7} {'wrong': np.float64(0.139), 'recall': np.float64(0.147), 'reports_per100': np.float64(6.421)}
+grid {'q': 0.5, 'eta': 0.05, 'start': 'cold'} {'wrong': np.float64(0.111), 'recall': np.float64(0.367), 'reports_per100': np.float64(15.578)}
+grid {'q': 0.5, 'eta': 0.05, 'start': 'local'} {'wrong': np.float64(0.082), 'recall': np.float64(0.357), 'reports_per100': np.float64(14.735)}
+grid {'q': 0.5, 'eta': 0.05, 'start': 0.5} {'wrong': np.float64(0.113), 'recall': np.float64(0.483), 'reports_per100': np.float64(20.614)}
+grid {'q': 0.5, 'eta': 0.05, 'start': 0.7} {'wrong': np.float64(0.134), 'recall': np.float64(0.134), 'reports_per100': np.float64(5.885)}
+grid {'q': 0.5, 'eta': 0.1, 'start': 'cold'} {'wrong': np.float64(0.108), 'recall': np.float64(0.294), 'reports_per100': np.float64(12.469)}
+grid {'q': 0.5, 'eta': 0.1, 'start': 'local'} {'wrong': np.float64(0.082), 'recall': np.float64(0.301), 'reports_per100': np.float64(12.485)}
+grid {'q': 0.5, 'eta': 0.1, 'start': 0.5} {'wrong': np.float64(0.107), 'recall': np.float64(0.392), 'reports_per100': np.float64(16.719)}
+grid {'q': 0.5, 'eta': 0.1, 'start': 0.7} {'wrong': np.float64(0.123), 'recall': np.float64(0.128), 'reports_per100': np.float64(5.539)}
+grid {'q': 0.5, 'eta': 0.2, 'start': 'cold'} {'wrong': np.float64(0.109), 'recall': np.float64(0.215), 'reports_per100': np.float64(9.145)}
+grid {'q': 0.5, 'eta': 0.2, 'start': 'local'} {'wrong': np.float64(0.082), 'recall': np.float64(0.234), 'reports_per100': np.float64(9.696)}
+grid {'q': 0.5, 'eta': 0.2, 'start': 0.5} {'wrong': np.float64(0.101), 'recall': np.float64(0.278), 'reports_per100': np.float64(11.74)}
+grid {'q': 0.5, 'eta': 0.2, 'start': 0.7} {'wrong': np.float64(0.119), 'recall': np.float64(0.122), 'reports_per100': np.float64(5.323)}
+grid {'q': 0.25, 'eta': 0.02, 'start': 'cold'} {'wrong': np.float64(0.131), 'recall': np.float64(0.42), 'reports_per100': np.float64(9.11)}
+grid {'q': 0.25, 'eta': 0.02, 'start': 'local'} {'wrong': np.float64(0.092), 'recall': np.float64(0.389), 'reports_per100': np.float64(8.091)}
+grid {'q': 0.25, 'eta': 0.02, 'start': 0.5} {'wrong': np.float64(0.136), 'recall': np.float64(0.567), 'reports_per100': np.float64(12.394)}
+grid {'q': 0.25, 'eta': 0.02, 'start': 0.7} {'wrong': np.float64(0.142), 'recall': np.float64(0.151), 'reports_per100': np.float64(3.297)}
+grid {'q': 0.25, 'eta': 0.05, 'start': 'cold'} {'wrong': np.float64(0.127), 'recall': np.float64(0.324), 'reports_per100': np.float64(6.97)}
+grid {'q': 0.25, 'eta': 0.05, 'start': 'local'} {'wrong': np.float64(0.097), 'recall': np.float64(0.322), 'reports_per100': np.float64(6.656)}
+grid {'q': 0.25, 'eta': 0.05, 'start': 0.5} {'wrong': np.float64(0.125), 'recall': np.float64(0.438), 'reports_per100': np.float64(9.452)}
+grid {'q': 0.25, 'eta': 0.05, 'start': 0.7} {'wrong': np.float64(0.135), 'recall': np.float64(0.149), 'reports_per100': np.float64(3.344)}
+grid {'q': 0.25, 'eta': 0.1, 'start': 'cold'} {'wrong': np.float64(0.124), 'recall': np.float64(0.254), 'reports_per100': np.float64(5.368)}
+grid {'q': 0.25, 'eta': 0.1, 'start': 'local'} {'wrong': np.float64(0.097), 'recall': np.float64(0.27), 'reports_per100': np.float64(5.66)}
+grid {'q': 0.25, 'eta': 0.1, 'start': 0.5} {'wrong': np.float64(0.118), 'recall': np.float64(0.317), 'reports_per100': np.float64(6.818)}
+grid {'q': 0.25, 'eta': 0.1, 'start': 0.7} {'wrong': np.float64(0.137), 'recall': np.float64(0.132), 'reports_per100': np.float64(2.916)}
+grid {'q': 0.25, 'eta': 0.2, 'start': 'cold'} {'wrong': np.float64(0.126), 'recall': np.float64(0.225), 'reports_per100': np.float64(4.859)}
+grid {'q': 0.25, 'eta': 0.2, 'start': 'local'} {'wrong': np.float64(0.097), 'recall': np.float64(0.229), 'reports_per100': np.float64(4.738)}
+grid {'q': 0.25, 'eta': 0.2, 'start': 0.5} {'wrong': np.float64(0.117), 'recall': np.float64(0.266), 'reports_per100': np.float64(5.716)}
+grid {'q': 0.25, 'eta': 0.2, 'start': 0.7} {'wrong': np.float64(0.152), 'recall': np.float64(0.135), 'reports_per100': np.float64(3.007)}
+grid {'q': 0.1, 'eta': 0.02, 'start': 'cold'} {'wrong': np.float64(0.149), 'recall': np.float64(0.395), 'reports_per100': np.float64(3.424)}
+grid {'q': 0.1, 'eta': 0.02, 'start': 'local'} {'wrong': np.float64(0.102), 'recall': np.float64(0.387), 'reports_per100': np.float64(3.227)}
+grid {'q': 0.1, 'eta': 0.02, 'start': 0.5} {'wrong': np.float64(0.14), 'recall': np.float64(0.517), 'reports_per100': np.float64(4.517)}
+grid {'q': 0.1, 'eta': 0.02, 'start': 0.7} {'wrong': np.float64(0.154), 'recall': np.float64(0.173), 'reports_per100': np.float64(1.532)}
+grid {'q': 0.1, 'eta': 0.05, 'start': 'cold'} {'wrong': np.float64(0.154), 'recall': np.float64(0.336), 'reports_per100': np.float64(2.934)}
+grid {'q': 0.1, 'eta': 0.05, 'start': 'local'} {'wrong': np.float64(0.117), 'recall': np.float64(0.303), 'reports_per100': np.float64(2.543)}
+grid {'q': 0.1, 'eta': 0.05, 'start': 0.5} {'wrong': np.float64(0.145), 'recall': np.float64(0.398), 'reports_per100': np.float64(3.476)}
+grid {'q': 0.1, 'eta': 0.05, 'start': 0.7} {'wrong': np.float64(0.164), 'recall': np.float64(0.175), 'reports_per100': np.float64(1.524)}
+grid {'q': 0.1, 'eta': 0.1, 'start': 'cold'} {'wrong': np.float64(0.156), 'recall': np.float64(0.308), 'reports_per100': np.float64(2.716)}
+grid {'q': 0.1, 'eta': 0.1, 'start': 'local'} {'wrong': np.float64(0.124), 'recall': np.float64(0.304), 'reports_per100': np.float64(2.583)}
+grid {'q': 0.1, 'eta': 0.1, 'start': 0.5} {'wrong': np.float64(0.15), 'recall': np.float64(0.362), 'reports_per100': np.float64(3.168)}
+grid {'q': 0.1, 'eta': 0.1, 'start': 0.7} {'wrong': np.float64(0.178), 'recall': np.float64(0.191), 'reports_per100': np.float64(1.742)}
+grid {'q': 0.1, 'eta': 0.2, 'start': 'cold'} {'wrong': np.float64(0.163), 'recall': np.float64(0.31), 'reports_per100': np.float64(2.7)}
+grid {'q': 0.1, 'eta': 0.2, 'start': 'local'} {'wrong': np.float64(0.125), 'recall': np.float64(0.292), 'reports_per100': np.float64(2.443)}
+grid {'q': 0.1, 'eta': 0.2, 'start': 0.5} {'wrong': np.float64(0.146), 'recall': np.float64(0.34), 'reports_per100': np.float64(2.979)}
+grid {'q': 0.1, 'eta': 0.2, 'start': 0.7} {'wrong': np.float64(0.184), 'recall': np.float64(0.189), 'reports_per100': np.float64(1.74)}
+order_shuffled_awakenings {'start': 'cold'} {'wrong': np.float64(0.111), 'recall': np.float64(0.354), 'reports_per100': np.float64(30.175)}
+delay {'start': 'cold', 'delay': 5} {'wrong': np.float64(0.115), 'recall': np.float64(0.354), 'reports_per100': np.float64(30.337)}
+delay {'start': 'cold', 'delay': 20} {'wrong': np.float64(0.126), 'recall': np.float64(0.365), 'reports_per100': np.float64(31.696)}
+noise {'start': 'cold', 'flip': 0.1} {'wrong': np.float64(0.115), 'recall': np.float64(0.201), 'reports_per100': np.float64(17.239)}
+noise {'start': 'cold', 'flip': 0.2} {'wrong': np.float64(0.127), 'recall': np.float64(0.122), 'reports_per100': np.float64(10.567)}
+policy {'start': 'cold', 'q': 0.5, 'policy': 'uncertainty'} {'wrong': np.float64(0.105), 'recall': np.float64(0.386), 'reports_per100': np.float64(24.431)}
+policy {'start': 'cold', 'q': 0.5, 'policy': 'first'} {'wrong': np.float64(0.141), 'recall': np.float64(0.479), 'reports_per100': np.float64(15.394)}
+policy {'start': 'cold', 'q': 0.25, 'policy': 'uncertainty'} {'wrong': np.float64(0.119), 'recall': np.float64(0.339), 'reports_per100': np.float64(10.64)}
+policy {'start': 'cold', 'q': 0.25, 'policy': 'first'} {'wrong': np.float64(0.16), 'recall': np.float64(0.53), 'reports_per100': np.float64(6.904)}
+policy {'start': 'cold', 'q': 0.1, 'policy': 'uncertainty'} {'wrong': np.float64(0.133), 'recall': np.float64(0.299), 'reports_per100': np.float64(3.576)}
+policy {'start': 'cold', 'q': 0.1, 'policy': 'first'} {'wrong': np.float64(0.169), 'recall': np.float64(0.541), 'reports_per100': np.float64(2.928)}
+order_shuffled_awakenings {'start': 'local'} {'wrong': np.float64(0.08), 'recall': np.float64(0.388), 'reports_per100': np.float64(31.99)}
+delay {'start': 'local', 'delay': 5} {'wrong': np.float64(0.083), 'recall': np.float64(0.353), 'reports_per100': np.float64(29.182)}
+delay {'start': 'local', 'delay': 20} {'wrong': np.float64(0.091), 'recall': np.float64(0.354), 'reports_per100': np.float64(29.494)}
+noise {'start': 'local', 'flip': 0.1} {'wrong': np.float64(0.067), 'recall': np.float64(0.21), 'reports_per100': np.float64(17.079)}
+noise {'start': 'local', 'flip': 0.2} {'wrong': np.float64(0.068), 'recall': np.float64(0.117), 'reports_per100': np.float64(9.532)}
+policy {'start': 'local', 'q': 0.5, 'policy': 'uncertainty'} {'wrong': np.float64(0.078), 'recall': np.float64(0.378), 'reports_per100': np.float64(21.527)}
+policy {'start': 'local', 'q': 0.5, 'policy': 'first'} {'wrong': np.float64(0.099), 'recall': np.float64(0.403), 'reports_per100': np.float64(14.578)}
+policy {'start': 'local', 'q': 0.25, 'policy': 'uncertainty'} {'wrong': np.float64(0.084), 'recall': np.float64(0.339), 'reports_per100': np.float64(9.667)}
+policy {'start': 'local', 'q': 0.25, 'policy': 'first'} {'wrong': np.float64(0.111), 'recall': np.float64(0.42), 'reports_per100': np.float64(6.604)}
+policy {'start': 'local', 'q': 0.1, 'policy': 'uncertainty'} {'wrong': np.float64(0.094), 'recall': np.float64(0.294), 'reports_per100': np.float64(3.244)}
+policy {'start': 'local', 'q': 0.1, 'policy': 'first'} {'wrong': np.float64(0.109), 'recall': np.float64(0.418), 'reports_per100': np.float64(2.541)}
+                    study start      policy  wrong  wrong_lo  wrong_hi  recall  recall_lo  recall_hi  act_rate  abstain_rate  reports_per100  locked_streams  awakenings    q  eta  delay  flip
+              no_feedback  cold        none  0.180     0.149     0.214   0.540      0.494      0.588     0.499         0.501           0.000           0.171       57300  NaN  NaN    NaN   NaN
+              no_feedback local        none  0.114     0.078     0.156   0.421      0.362      0.478     0.360         0.640           0.000           0.417       57300  NaN  NaN    NaN   NaN
+                     grid  cold         NaN  0.121     0.095     0.150   0.453      0.405      0.511     0.391         0.609          39.073           0.271       57300 1.00 0.02    NaN   NaN
+                     grid local         NaN  0.085     0.056     0.118   0.397      0.341      0.449     0.329         0.671          32.876           0.477       57300 1.00 0.02    NaN   NaN
+                     grid   0.5         NaN  0.130     0.104     0.157   0.586      0.532      0.647     0.511         0.489          51.063           0.109       57300 1.00 0.02    NaN   NaN
+                     grid   0.7         NaN  0.137     0.103     0.178   0.144      0.120      0.171     0.126         0.874          12.644           0.611       57300 1.00 0.02    NaN   NaN
+                     grid  cold         NaN  0.105     0.080     0.133   0.393      0.346      0.444     0.333         0.667          33.291           0.383       57300 1.00 0.05    NaN   NaN
+                     grid local         NaN  0.080     0.054     0.115   0.375      0.325      0.430     0.309         0.691          30.857           0.537       57300 1.00 0.05    NaN   NaN
+                     grid   0.5         NaN  0.111     0.088     0.138   0.495      0.441      0.551     0.422         0.578          42.241           0.257       57300 1.00 0.05    NaN   NaN
+                     grid   0.7         NaN  0.122     0.088     0.156   0.133      0.113      0.155     0.115         0.885          11.508           0.691       57300 1.00 0.05    NaN   NaN
+                     grid  cold         NaN  0.095     0.071     0.126   0.346      0.304      0.397     0.290         0.710          29.014           0.477       57300 1.00 0.10    NaN   NaN
+                     grid local         NaN  0.076     0.051     0.104   0.349      0.304      0.399     0.286         0.714          28.595           0.574       57300 1.00 0.10    NaN   NaN
+                     grid   0.5         NaN  0.100     0.077     0.125   0.415      0.368      0.467     0.350         0.650          34.970           0.386       57300 1.00 0.10    NaN   NaN
+                     grid   0.7         NaN  0.111     0.080     0.147   0.126      0.109      0.145     0.107         0.893          10.710           0.774       57300 1.00 0.10    NaN   NaN
+                     grid  cold         NaN  0.089     0.066     0.115   0.269      0.235      0.311     0.224         0.776          22.368           0.600       57300 1.00 0.20    NaN   NaN
+                     grid local         NaN  0.074     0.048     0.107   0.282      0.245      0.321     0.231         0.769          23.084           0.654       57300 1.00 0.20    NaN   NaN
+                     grid   0.5         NaN  0.092     0.068     0.121   0.339      0.298      0.378     0.283         0.717          28.286           0.514       57300 1.00 0.20    NaN   NaN
+                     grid   0.7         NaN  0.103     0.076     0.139   0.117      0.103      0.134     0.099         0.901           9.909           0.803       57300 1.00 0.20    NaN   NaN
+                     grid  cold         NaN  0.126     0.100     0.153   0.447      0.401      0.500     0.388         0.612          19.365           0.303       57300 0.50 0.02    NaN   NaN
+                     grid local         NaN  0.086     0.059     0.117   0.395      0.341      0.452     0.327         0.673          16.326           0.480       57300 0.50 0.02    NaN   NaN
+                     grid   0.5         NaN  0.133     0.107     0.161   0.583      0.532      0.645     0.510         0.490          25.628           0.120       57300 0.50 0.02    NaN   NaN
+                     grid   0.7         NaN  0.139     0.106     0.176   0.147      0.124      0.173     0.129         0.871           6.421           0.623       57300 0.50 0.02    NaN   NaN
+                     grid  cold         NaN  0.111     0.087     0.138   0.367      0.325      0.416     0.313         0.687          15.578           0.440       57300 0.50 0.05    NaN   NaN
+                     grid local         NaN  0.082     0.053     0.112   0.357      0.312      0.408     0.294         0.706          14.735           0.546       57300 0.50 0.05    NaN   NaN
+                     grid   0.5         NaN  0.113     0.088     0.138   0.483      0.435      0.540     0.412         0.588          20.614           0.283       57300 0.50 0.05    NaN   NaN
+                     grid   0.7         NaN  0.134     0.102     0.169   0.134      0.114      0.155     0.117         0.883           5.885           0.726       57300 0.50 0.05    NaN   NaN
+                     grid  cold         NaN  0.108     0.084     0.135   0.294      0.261      0.332     0.250         0.750          12.469           0.600       57300 0.50 0.10    NaN   NaN
+                     grid local         NaN  0.082     0.056     0.112   0.301      0.261      0.345     0.248         0.752          12.485           0.640       57300 0.50 0.10    NaN   NaN
+                     grid   0.5         NaN  0.107     0.085     0.131   0.392      0.349      0.440     0.333         0.667          16.719           0.483       57300 0.50 0.10    NaN   NaN
+                     grid   0.7         NaN  0.123     0.093     0.154   0.128      0.112      0.147     0.111         0.889           5.539           0.794       57300 0.50 0.10    NaN   NaN
+                     grid  cold         NaN  0.109     0.081     0.137   0.215      0.188      0.245     0.183         0.817           9.145           0.734       57300 0.50 0.20    NaN   NaN
+                     grid local         NaN  0.082     0.057     0.112   0.234      0.201      0.269     0.193         0.807           9.696           0.760       57300 0.50 0.20    NaN   NaN
+                     grid   0.5         NaN  0.101     0.078     0.130   0.278      0.244      0.316     0.235         0.765          11.740           0.666       57300 0.50 0.20    NaN   NaN
+                     grid   0.7         NaN  0.119     0.088     0.154   0.122      0.107      0.139     0.105         0.895           5.323           0.837       57300 0.50 0.20    NaN   NaN
+                     grid  cold         NaN  0.131     0.106     0.161   0.420      0.378      0.466     0.367         0.633           9.110           0.346       57300 0.25 0.02    NaN   NaN
+                     grid local         NaN  0.092     0.062     0.124   0.389      0.339      0.444     0.324         0.676           8.091           0.506       57300 0.25 0.02    NaN   NaN
+                     grid   0.5         NaN  0.136     0.110     0.164   0.567      0.514      0.622     0.497         0.503          12.394           0.183       57300 0.25 0.02    NaN   NaN
+                     grid   0.7         NaN  0.142     0.107     0.180   0.151      0.129      0.175     0.133         0.867           3.297           0.626       57300 0.25 0.02    NaN   NaN
+                     grid  cold         NaN  0.127     0.101     0.155   0.324      0.289      0.364     0.282         0.718           6.970           0.534       57300 0.25 0.05    NaN   NaN
+                     grid local         NaN  0.097     0.068     0.132   0.322      0.284      0.367     0.271         0.729           6.656           0.600       57300 0.25 0.05    NaN   NaN
+                     grid   0.5         NaN  0.125     0.099     0.154   0.438      0.398      0.488     0.380         0.620           9.452           0.400       57300 0.25 0.05    NaN   NaN
+                     grid   0.7         NaN  0.135     0.106     0.169   0.149      0.130      0.168     0.131         0.869           3.344           0.740       57300 0.25 0.05    NaN   NaN
+                     grid  cold         NaN  0.124     0.097     0.151   0.254      0.226      0.285     0.219         0.781           5.368           0.706       57300 0.25 0.10    NaN   NaN
+                     grid local         NaN  0.097     0.072     0.131   0.270      0.236      0.311     0.227         0.773           5.660           0.700       57300 0.25 0.10    NaN   NaN
+                     grid   0.5         NaN  0.118     0.092     0.147   0.317      0.282      0.354     0.272         0.728           6.818           0.603       57300 0.25 0.10    NaN   NaN
+                     grid   0.7         NaN  0.137     0.107     0.174   0.132      0.116      0.152     0.116         0.884           2.916           0.829       57300 0.25 0.10    NaN   NaN
+                     grid  cold         NaN  0.126     0.098     0.155   0.225      0.200      0.254     0.195         0.805           4.859           0.769       57300 0.25 0.20    NaN   NaN
+                     grid local         NaN  0.097     0.070     0.130   0.229      0.199      0.261     0.192         0.808           4.738           0.809       57300 0.25 0.20    NaN   NaN
+                     grid   0.5         NaN  0.117     0.089     0.149   0.266      0.233      0.302     0.228         0.772           5.716           0.703       57300 0.25 0.20    NaN   NaN
+                     grid   0.7         NaN  0.152     0.122     0.187   0.135      0.121      0.152     0.121         0.879           3.007           0.886       57300 0.25 0.20    NaN   NaN
+                     grid  cold         NaN  0.149     0.123     0.177   0.395      0.362      0.433     0.352         0.648           3.424           0.460       57300 0.10 0.02    NaN   NaN
+                     grid local         NaN  0.102     0.073     0.133   0.387      0.339      0.433     0.326         0.674           3.227           0.520       57300 0.10 0.02    NaN   NaN
+                     grid   0.5         NaN  0.140     0.115     0.167   0.517      0.470      0.564     0.456         0.544           4.517           0.289       57300 0.10 0.02    NaN   NaN
+                     grid   0.7         NaN  0.154     0.123     0.190   0.173      0.152      0.197     0.155         0.845           1.532           0.689       57300 0.10 0.02    NaN   NaN
+                     grid  cold         NaN  0.154     0.126     0.182   0.336      0.307      0.368     0.301         0.699           2.934           0.654       57300 0.10 0.05    NaN   NaN
+                     grid local         NaN  0.117     0.087     0.151   0.303      0.268      0.339     0.260         0.740           2.543           0.714       57300 0.10 0.05    NaN   NaN
+                     grid   0.5         NaN  0.145     0.117     0.173   0.398      0.360      0.436     0.353         0.647           3.476           0.557       57300 0.10 0.05    NaN   NaN
+                     grid   0.7         NaN  0.164     0.132     0.198   0.175      0.156      0.198     0.159         0.841           1.524           0.780       57300 0.10 0.05    NaN   NaN
+                     grid  cold         NaN  0.156     0.130     0.185   0.308      0.280      0.338     0.277         0.723           2.716           0.734       57300 0.10 0.10    NaN   NaN
+                     grid local         NaN  0.124     0.093     0.159   0.304      0.270      0.342     0.263         0.737           2.583           0.740       57300 0.10 0.10    NaN   NaN
+                     grid   0.5         NaN  0.150     0.122     0.177   0.362      0.331      0.399     0.323         0.677           3.168           0.646       57300 0.10 0.10    NaN   NaN
+                     grid   0.7         NaN  0.178     0.145     0.217   0.191      0.170      0.213     0.176         0.824           1.742           0.780       57300 0.10 0.10    NaN   NaN
+                     grid  cold         NaN  0.163     0.133     0.197   0.310      0.284      0.341     0.281         0.719           2.700           0.737       57300 0.10 0.20    NaN   NaN
+                     grid local         NaN  0.125     0.097     0.157   0.292      0.258      0.327     0.253         0.747           2.443           0.757       57300 0.10 0.20    NaN   NaN
+                     grid   0.5         NaN  0.146     0.120     0.176   0.340      0.307      0.375     0.302         0.698           2.979           0.677       57300 0.10 0.20    NaN   NaN
+                     grid   0.7         NaN  0.184     0.150     0.217   0.189      0.172      0.209     0.175         0.825           1.740           0.814       57300 0.10 0.20    NaN   NaN
+order_shuffled_awakenings  cold         NaN  0.111     0.083     0.141   0.354      0.314      0.405     0.302         0.698          30.175           0.257        5730  NaN  NaN    NaN   NaN
+                    delay  cold         NaN  0.115     0.088     0.148   0.354      0.314      0.400     0.303         0.697          30.337           0.451       57300  NaN  NaN    5.0   NaN
+                    delay  cold         NaN  0.126     0.096     0.162   0.365      0.326      0.413     0.317         0.683          31.696           0.489       57300  NaN  NaN   20.0   NaN
+                    noise  cold         NaN  0.115     0.089     0.144   0.201      0.175      0.231     0.172         0.828          17.239           0.611       57300  NaN  NaN    NaN   0.1
+                    noise  cold         NaN  0.127     0.096     0.161   0.122      0.105      0.141     0.106         0.894          10.567           0.734       57300  NaN  NaN    NaN   0.2
+                   policy  cold uncertainty  0.105     0.081     0.129   0.386      0.341      0.442     0.327         0.673          24.431           0.386       57300 0.50  NaN    NaN   NaN
+                   policy  cold       first  0.141     0.115     0.173   0.479      0.437      0.528     0.423         0.577          15.394           0.223       57300 0.50  NaN    NaN   NaN
+                   policy  cold uncertainty  0.119     0.091     0.149   0.339      0.301      0.382     0.291         0.709          10.640           0.497       57300 0.25  NaN    NaN   NaN
+                   policy  cold       first  0.160     0.131     0.190   0.530      0.487      0.577     0.478         0.522           6.904           0.183       57300 0.25  NaN    NaN   NaN
+                   policy  cold uncertainty  0.133     0.105     0.159   0.299      0.268      0.332     0.261         0.739           3.576           0.631       57300 0.10  NaN    NaN   NaN
+                   policy  cold       first  0.169     0.138     0.203   0.541      0.498      0.587     0.494         0.506           2.928           0.194       57300 0.10  NaN    NaN   NaN
+order_shuffled_awakenings local         NaN  0.080     0.052     0.110   0.388      0.338      0.448     0.320         0.680          31.990           0.400        5730  NaN  NaN    NaN   NaN
+                    delay local         NaN  0.083     0.053     0.116   0.353      0.306      0.406     0.292         0.708          29.182           0.551       57300  NaN  NaN    5.0   NaN
+                    delay local         NaN  0.091     0.060     0.127   0.354      0.309      0.408     0.295         0.705          29.494           0.583       57300  NaN  NaN   20.0   NaN
+                    noise local         NaN  0.067     0.044     0.096   0.210      0.176      0.245     0.171         0.829          17.079           0.694       57300  NaN  NaN    NaN   0.1
+                    noise local         NaN  0.068     0.045     0.095   0.117      0.100      0.139     0.095         0.905           9.532           0.831       57300  NaN  NaN    NaN   0.2
+                   policy local uncertainty  0.078     0.049     0.108   0.378      0.327      0.434     0.311         0.689          21.527           0.520       57300 0.50  NaN    NaN   NaN
+                   policy local       first  0.099     0.070     0.138   0.403      0.353      0.453     0.339         0.661          14.578           0.457       57300 0.50  NaN    NaN   NaN
+                   policy local uncertainty  0.084     0.058     0.116   0.339      0.294      0.389     0.281         0.719           9.667           0.571       57300 0.25  NaN    NaN   NaN
+                   policy local       first  0.111     0.073     0.151   0.420      0.370      0.481     0.358         0.642           6.604           0.440       57300 0.25  NaN    NaN   NaN
+                   policy local uncertainty  0.094     0.066     0.124   0.294      0.258      0.335     0.246         0.754           3.244           0.634       57300 0.10  NaN    NaN   NaN
+                   policy local       first  0.109     0.073     0.149   0.418      0.362      0.472     0.355         0.645           2.541           0.426       57300 0.10  NaN    NaN   NaN

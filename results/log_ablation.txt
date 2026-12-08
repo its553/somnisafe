@@ -1,0 +1,28 @@
+{'group': 'EEG band powers', 'n_features': 15, 'random': np.float64(0.7064556572753294), 'held_out_lab': np.float64(0.6039947991194692), 'within_stage': np.float64(0.5723574642583451), 'lab_id': 0.6302130333288679}
+{'group': 'EEG aperiodic', 'n_features': 6, 'random': np.float64(0.6431469259338112), 'held_out_lab': np.float64(0.5715042720106851), 'within_stage': np.float64(0.4896041057306741), 'lab_id': 0.6209384878774765}
+{'group': 'EEG complexity', 'n_features': 12, 'random': np.float64(0.6814101199347102), 'held_out_lab': np.float64(0.6317050662717814), 'within_stage': np.float64(0.5707069635076991), 'lab_id': 0.718728157242409}
+{'group': 'Post.-front. contrasts', 'n_features': 2, 'random': np.float64(0.5950459095938982), 'held_out_lab': np.float64(0.5447225534858557), 'within_stage': np.float64(0.5219017789129554), 'lab_id': 0.2930514906711718}
+{'group': 'EOG', 'n_features': 7, 'random': np.float64(0.6386018894534092), 'held_out_lab': np.float64(0.5028296162282266), 'within_stage': np.float64(0.4628255681394909), 'lab_id': 0.6687411921821256}
+{'group': 'EMG', 'n_features': 4, 'random': np.float64(0.5925740146827084), 'held_out_lab': np.float64(0.4417005362181402), 'within_stage': np.float64(0.43812544594379077), 'lab_id': 0.6429441769837423}
+{'group': 'Stage', 'n_features': 5, 'random': np.float64(0.7049150758167151), 'held_out_lab': np.float64(0.6181888178816985), 'within_stage': np.float64(0.5), 'lab_id': 0.44966047537588727}
+                                          0      1        2         3        4      5        6
+lab                               DeGennaro   LODE  Noreika  Oudiette  TWC_USA  Turku  Wamsley
+test_awakenings_per_seed              334.0   95.0    233.0     166.4     17.6   91.4    208.6
+test_subjects                           115     27       20        63       12     18       27
+no_dream                              0.317  0.274    0.335     0.082    0.148  0.022    0.236
+auroc                                 0.527  0.659    0.724     0.668      NaN    NaN     0.65
+other|SCP@0.1|act                     0.148  0.573    0.055     0.608    0.057  0.133    0.471
+other|SCP@0.1|wrong                   0.243  0.191    0.016     0.067      0.0    0.0    0.149
+other|SCP@0.1|recall                  0.164  0.638    0.081     0.618    0.067  0.136    0.524
+local|SCP@0.1|act                     0.202  0.516    0.031     0.873    0.011  0.897    0.481
+local|SCP@0.1|wrong                    0.24  0.188      0.0     0.069      0.0  0.022    0.155
+local|SCP@0.1|recall                  0.225  0.577    0.046     0.885    0.013  0.897    0.532
+local|Prior-only@0.1|act                0.0    0.0      0.0     0.796      0.0    1.0      0.0
+local|Prior-only@0.1|wrong              NaN    NaN      NaN     0.089      NaN  0.022      NaN
+local|Prior-only@0.1|recall             0.0    0.0      0.0     0.789      0.0    1.0      0.0
+online|Feedback@0.1|act               0.074  0.293    0.153     0.875    0.284  0.602    0.319
+online|Feedback@0.1|wrong             0.285  0.194    0.079     0.063     0.12  0.025    0.162
+online|Feedback@0.1|recall            0.077  0.325    0.212     0.893    0.293    0.6     0.35
+online|Feedback+local@0.1|act         0.011  0.053    0.282     0.936      0.0  0.996    0.153
+online|Feedback+local@0.1|wrong       0.222   0.24    0.103     0.073      NaN  0.022    0.131
+online|Feedback+local@0.1|recall      0.012  0.055    0.381     0.945      0.0  0.996    0.174
