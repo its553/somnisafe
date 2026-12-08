@@ -1,0 +1,154 @@
+seed 0 done
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+matched  at           a            b  diff_pts    lo    hi
+ recall 0.4    FB+local    Local SCP     -2.90 -5.63  0.36
+ recall 0.4    FB+local  Local Platt     -0.47 -1.73  1.03
+ recall 0.4    FB+local Retune+local     -1.20 -2.56  0.40
+ recall 0.4    FB+local   Prior-only     -4.35 -7.26 -0.96
+ recall 0.4 Local Platt    Local SCP     -2.43 -4.98  0.18
+    act 0.3    FB+local    Local SCP     -3.49 -5.98 -0.89
+    act 0.3    FB+local  Local Platt     -0.23 -1.47  0.97
+    act 0.3    FB+local Retune+local     -1.01 -2.27  0.21
+    act 0.3    FB+local   Prior-only     -3.23 -5.66 -0.45
+    act 0.3 Local Platt    Local SCP     -3.25 -5.39 -0.99
+
+== wrong-trigger rate at matched recall
+method  FB+local  Local Platt  Local SCP  Local threshold  Prior-only  Retune+local
+target                                                                             
+0.25       0.063        0.061      0.107            0.086       0.061         0.070
+0.30       0.068        0.068      0.108            0.102       0.082         0.075
+0.35       0.073        0.074      0.109            0.115       0.105         0.082
+0.40       0.081        0.086      0.110            0.115       0.125         0.093
+0.45       0.104        0.104      0.116            0.120       0.141         0.108
+
+== wrong-trigger rate at matched act
+method  FB+local  Local Platt  Local SCP  Local threshold  Prior-only  Retune+local
+target                                                                             
+0.20       0.063        0.061      0.106            0.083       0.061         0.069
+0.25       0.069        0.069      0.108            0.101       0.083         0.075
+0.30       0.074        0.076      0.109            0.115       0.106         0.084
+0.35       0.088        0.093      0.111            0.115       0.126         0.098
+         method  eps  wrong_rate  recall  act_rate  reports_per100
+       FB+local 0.02       0.054   0.141     0.113          11.326
+       FB+local 0.04       0.057   0.188     0.151          15.113
+       FB+local 0.06       0.062   0.240     0.194          19.389
+       FB+local 0.08       0.068   0.297     0.241          24.119
+       FB+local 0.10       0.075   0.376     0.308          30.820
+       FB+local 0.12       0.087   0.421     0.350          34.956
+       FB+local 0.14       0.101   0.439     0.370          36.981
+       FB+local 0.16       0.116   0.493     0.423          42.269
+       FB+local 0.18       0.132   0.549     0.479          47.941
+       FB+local 0.20       0.146   0.644     0.572          57.208
+       FB+local 0.22       0.160   0.672     0.606          60.646
+       FB+local 0.24       0.171   0.689     0.630          63.002
+       FB+local 0.26       0.179   0.702     0.648          64.799
+       FB+local 0.28       0.187   0.723     0.673          67.347
+       FB+local 0.30       0.199   0.787     0.744          74.398
+       FB+local 0.32       0.210   0.855     0.821          82.059
+       FB+local 0.34       0.218   0.922     0.894          89.424
+       FB+local 0.36       0.223   0.934     0.912          91.152
+       FB+local 0.38       0.227   0.970     0.951          95.131
+       FB+local 0.40       0.230   0.979     0.963          96.300
+    Local Platt 0.02       0.089   0.087     0.072           0.000
+    Local Platt 0.04       0.062   0.154     0.125           0.000
+    Local Platt 0.06       0.062   0.163     0.132           0.000
+    Local Platt 0.08       0.061   0.231     0.186           0.000
+    Local Platt 0.10       0.062   0.263     0.212           0.000
+    Local Platt 0.12       0.068   0.294     0.239           0.000
+    Local Platt 0.14       0.071   0.338     0.276           0.000
+    Local Platt 0.16       0.079   0.382     0.315           0.000
+    Local Platt 0.18       0.093   0.417     0.348           0.000
+    Local Platt 0.20       0.104   0.450     0.380           0.000
+    Local Platt 0.22       0.122   0.489     0.422           0.000
+    Local Platt 0.24       0.139   0.550     0.484           0.000
+    Local Platt 0.26       0.154   0.591     0.529           0.000
+    Local Platt 0.28       0.159   0.630     0.567           0.000
+    Local Platt 0.30       0.175   0.664     0.610           0.000
+    Local Platt 0.32       0.193   0.733     0.689           0.000
+    Local Platt 0.34       0.199   0.775     0.733           0.000
+    Local Platt 0.36       0.204   0.805     0.766           0.000
+    Local Platt 0.38       0.210   0.839     0.805           0.000
+    Local Platt 0.40       0.218   0.874     0.847           0.000
+      Local SCP 0.02       0.102   0.089     0.075           0.000
+      Local SCP 0.04       0.108   0.291     0.247           0.000
+      Local SCP 0.06       0.109   0.349     0.297           0.000
+      Local SCP 0.08       0.111   0.420     0.358           0.000
+      Local SCP 0.10       0.117   0.459     0.394           0.000
+      Local SCP 0.12       0.126   0.492     0.426           0.000
+      Local SCP 0.14       0.138   0.510     0.449           0.000
+      Local SCP 0.16       0.149   0.531     0.473           0.000
+      Local SCP 0.18       0.154   0.559     0.501           0.000
+      Local SCP 0.20       0.161   0.574     0.518           0.000
+      Local SCP 0.22       0.169   0.582     0.531           0.000
+      Local SCP 0.24       0.172   0.590     0.541           0.000
+      Local SCP 0.26       0.174   0.600     0.550           0.000
+      Local SCP 0.28       0.177   0.604     0.556           0.000
+      Local SCP 0.30       0.177   0.602     0.555           0.000
+      Local SCP 0.32       0.181   0.601     0.556           0.000
+      Local SCP 0.34       0.185   0.610     0.568           0.000
+      Local SCP 0.36       0.189   0.606     0.566           0.000
+      Local SCP 0.38       0.189   0.601     0.561           0.000
+      Local SCP 0.40       0.189   0.594     0.555           0.000
+Local threshold 0.02       0.077   0.227     0.186           0.000
+Local threshold 0.04       0.091   0.263     0.219           0.000
+Local threshold 0.06       0.109   0.324     0.276           0.000
+Local threshold 0.08       0.117   0.359     0.308           0.000
+Local threshold 0.10       0.114   0.421     0.360           0.000
+Local threshold 0.12       0.124   0.473     0.409           0.000
+Local threshold 0.14       0.140   0.512     0.451           0.000
+Local threshold 0.16       0.156   0.567     0.509           0.000
+Local threshold 0.18       0.169   0.600     0.548           0.000
+Local threshold 0.20       0.177   0.686     0.631           0.000
+Local threshold 0.22       0.184   0.699     0.650           0.000
+Local threshold 0.24       0.193   0.714     0.671           0.000
+Local threshold 0.26       0.202   0.755     0.717           0.000
+Local threshold 0.28       0.209   0.792     0.759           0.000
+Local threshold 0.30       0.214   0.817     0.787           0.000
+Local threshold 0.32       0.219   0.848     0.822           0.000
+Local threshold 0.34       0.226   0.896     0.877           0.000
+Local threshold 0.36       0.228   0.905     0.889           0.000
+Local threshold 0.38       0.233   0.944     0.933           0.000
+Local threshold 0.40       0.237   0.972     0.966           0.000
+     Prior-only 0.02       0.079   0.108     0.088           0.000
+     Prior-only 0.04       0.063   0.150     0.122           0.000
+     Prior-only 0.06       0.063   0.150     0.122           0.000
+     Prior-only 0.08       0.060   0.206     0.166           0.000
+     Prior-only 0.10       0.062   0.242     0.195           0.000
+     Prior-only 0.12       0.062   0.242     0.195           0.000
+     Prior-only 0.14       0.061   0.279     0.225           0.000
+     Prior-only 0.16       0.078   0.292     0.240           0.000
+     Prior-only 0.18       0.080   0.296     0.243           0.000
+     Prior-only 0.20       0.118   0.378     0.325           0.000
+     Prior-only 0.22       0.146   0.467     0.414           0.000
+     Prior-only 0.24       0.152   0.505     0.451           0.000
+     Prior-only 0.26       0.174   0.558     0.512           0.000
+     Prior-only 0.28       0.174   0.561     0.515           0.000
+     Prior-only 0.30       0.190   0.608     0.568           0.000
+     Prior-only 0.32       0.212   0.708     0.681           0.000
+     Prior-only 0.34       0.221   0.759     0.738           0.000
+     Prior-only 0.36       0.221   0.759     0.738           0.000
+     Prior-only 0.38       0.227   0.798     0.783           0.000
+     Prior-only 0.40       0.237   0.925     0.918           0.000
+   Retune+local 0.02       0.056   0.124     0.099           9.930
+   Retune+local 0.04       0.065   0.185     0.150          14.974
+   Retune+local 0.06       0.070   0.252     0.205          20.541
+   Retune+local 0.08       0.077   0.320     0.263          26.300
+   Retune+local 0.10       0.086   0.377     0.313          31.291
+   Retune+local 0.12       0.103   0.429     0.363          36.265
+   Retune+local 0.14       0.115   0.473     0.405          40.506
+   Retune+local 0.16       0.133   0.519     0.454          45.358
+   Retune+local 0.18       0.146   0.569     0.505          50.524
+   Retune+local 0.20       0.161   0.608     0.550          54.956
+   Retune+local 0.22       0.172   0.665     0.609          60.873
+   Retune+local 0.24       0.182   0.701     0.649          64.904
+   Retune+local 0.26       0.193   0.728     0.684          68.412
+   Retune+local 0.28       0.202   0.757     0.719          71.902
+   Retune+local 0.30       0.209   0.783     0.750          75.026
+   Retune+local 0.32       0.218   0.830     0.805          80.489
+   Retune+local 0.34       0.226   0.889     0.871          87.086
+   Retune+local 0.36       0.232   0.965     0.952          95.236
+   Retune+local 0.38       0.234   0.974     0.965          96.475
+   Retune+local 0.40       0.237   0.977     0.970          96.963

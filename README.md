@@ -51,7 +51,8 @@ paper item each produces:
 | Main gate experiment | `revision.py --features data/cache/features_mm_w30.parquet --model late --stage` | `results/rev_mm_late_all_stage_*` | Table III, Fig. 2a |
 | Gate summaries | `rev_analysis.py --tag mm_late_all_stage` | `rev_*_summary.csv`, `_paired.csv`, `_perlab.csv`, `_budget.csv` | Table III |
 | Per site, matched curves | `site_analysis.py --tag mm_late_all_stage` | `site_*_guarantees.csv`, `_matched_perlab.csv`, `_budget_rule.csv` | RQ2, Fig. 2b |
-| Statistics | `stats_primary.py` | `results/stats_{counts,auroc,gates,primary}.csv` | Table IV, CIs |
+| Statistics | `stats_primary.py` | `results/stats_{counts,auroc,gates,primary}.csv` | Sec. V-C, CIs, Suppl. |
+| Matched operating points | `matched_operating.py` | `results/matched_{curves,recall,actrate,paired}.csv` | Table IV |
 | Feedback streams, lock-out | `stream_analysis.py`, `lockout_check.py` | `results/streams_*`, `lockout_check.csv` | RQ3 |
 | Feedback replay | `feedback_replay.py` | `results/replay_feedback.csv` | Table V |
 | Cost | `cost_analysis.py` | `results/cost_*` | RQ3 |
@@ -107,7 +108,7 @@ lists every change of the last revision with its supporting experiment.
 
 - [x] IEEE conference template; 5 standard pages, extra pages charged (currently 6 pages)
 - [ ] Real author names, affiliations, e-mails in `paper/main.tex` (`TODO(authors)`)
-- [ ] Make this repository public (the paper links to it)
+- [x] Make this repository public (the paper links to it)
 - [ ] Check the "Use of AI Tools" statement against how the work was done (AI-use disclosure is mandatory)
 - [ ] Submit on CMT (https://cmt3.research.microsoft.com/ICMI2027) by 15 Dec 2026; similarity < 15%
 - [ ] Camera-ready: IEEE PDF eXpress (conference ID 73128X), IEEE copyright form; register; present

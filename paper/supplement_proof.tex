@@ -1,0 +1,33 @@
+
+\section{Feedback gate: statement and proofs}
+\textbf{Setting.} For $t=1,\dots,T$: score $s_t\in[0,1]$, label $y_t\in\{0,1\}$ ($1$ = dreaming), threshold $\theta_t$ with $\theta_1\le1$ given, action $A_t=\mathbb{1}\{s_t\ge\theta_t\}$, query indicator $Q_t\in\{0,1\}$ (only meaningful when $A_t=1$), and
+\[\theta_{t+1}=\theta_t+\tfrac{\eta}{q}A_tQ_t\big(\mathbb{1}\{y_t=0\}-\varepsilon\big),\qquad \eta>0,\ \varepsilon\in(0,1),\ q\in(0,1].\]
+Wrong actions $W_T=\sum_tA_t\mathbb{1}\{y_t=0\}$, actions $N_T=\sum_tA_t$.
+
+\textbf{Assumptions.} (A1) Scores lie in $[0,1]$ and the gate acts iff $s_t\ge\theta_t$. (A2) Reports are correct: the revealed label equals $y_t$. For partial feedback only: (A3) $Q_t\sim\mathrm{Bernoulli}(q)$ with the same $q$ at every step, drawn independently of everything else given the history; (A4) the stream $(s_t,y_t)_{t\ge1}$ does not depend on past query outcomes $Q_1,\dots,Q_{t-1}$ (it may depend on past scores and labels, and need not be exchangeable or stationary). No assumption is made about the distribution of $(s_t,y_t)$ or about laboratories.
+
+\textbf{Lemma 1 (threshold ceiling).} Under (A1), $\theta_t\le1+\eta(1-\varepsilon)/q$ for all $t$.
+\emph{Proof.} By induction. $\theta_1\le1$. If $\theta_t\le1$, the update is at most $\frac{\eta}{q}(1-\varepsilon)$, so $\theta_{t+1}\le1+\eta(1-\varepsilon)/q$. If $\theta_t>1$, then $s_t\le1<\theta_t$, hence $A_t=0$ and $\theta_{t+1}=\theta_t\le1+\eta(1-\varepsilon)/q$ by the induction hypothesis. $\square$
+
+\textbf{Proposition 1 (full feedback, $q=1$).} Under (A1)--(A2), for every sequence $(s_t,y_t)$, including one chosen adaptively with knowledge of past thresholds,
+\[W_T-\varepsilon N_T\;\le\;\frac{1+\eta(1-\varepsilon)-\theta_1}{\eta}\;\le\;\frac{1+\eta-\theta_1}{\eta}.\]
+\emph{Proof.} With $Q_t\equiv1$, summing the updates gives $\theta_{T+1}-\theta_1=\eta\sum_tA_t(\mathbb{1}\{y_t=0\}-\varepsilon)=\eta(W_T-\varepsilon N_T)$; apply Lemma 1 to $\theta_{T+1}$. $\square$
+\emph{Interpretation.} This is a deterministic bound on the excess number of wrong actions. Dividing by $N_T>0$ gives $W_T/N_T\le\varepsilon+(1+\eta-\theta_1)/(\eta N_T)$, which approaches $\varepsilon$ only as the number of actions grows. It does not state that the wrong-trigger rate at a site is at most $\varepsilon$ for any finite stream, and it says nothing about recall.
+
+\textbf{Proposition 2 (partial feedback, $q<1$).} Under (A1)--(A4),
+\[\mathbb{E}\big[W_T-\varepsilon N_T\big]\;\le\;\frac{1+\eta(1-\varepsilon)/q-\theta_1}{\eta}\;\le\;\frac{1+\eta/q-\theta_1}{\eta}.\]
+\emph{Proof.} Let $\mathcal{G}_t$ be the history up to the decision at $t$: $(s_u,y_u)_{u\le t}$ and $Q_1,\dots,Q_{t-1}$. Then $\theta_t$ and $A_t$ are $\mathcal{G}_t$-measurable, and by (A3) $\mathbb{E}[Q_t\mid\mathcal{G}_t]=q$. Define $D_t=A_t(\mathbb{1}\{y_t=0\}-\varepsilon)$, which is $\mathcal{G}_t$-measurable and bounded. Then
+\[\mathbb{E}\big[\tfrac{1}{q}A_tQ_t(\mathbb{1}\{y_t=0\}-\varepsilon)\,\big|\,\mathcal{G}_t\big]=D_t\,\mathbb{E}[Q_t\mid\mathcal{G}_t]/q=D_t.\]
+(A4) ensures that conditioning on $\mathcal{G}_t$ does not change the law of the future stream through the queries, so the tower rule applies term by term: $\mathbb{E}[\theta_{T+1}]-\theta_1=\eta\sum_t\mathbb{E}[D_t]=\eta\,\mathbb{E}[W_T-\varepsilon N_T]$. Lemma 1 bounds $\theta_{T+1}$ surely, hence its expectation. $\square$
+\emph{What is not guaranteed.} Proposition 2 bounds the expected excess count only. It does not bound $\mathbb{E}[W_T/N_T]$ or the realised wrong-trigger rate, because $N_T$ is random and correlated with $W_T$. If $q$ varies with the history ($q_t$, e.g.\ the uncertainty policy) the same argument holds with weights $1/q_t$ and $1+\eta(1-\varepsilon)/\min_tq_t$ in the constant. If querying wakes the sleeper and changes later sleep, (A4) fails and Proposition 2 need not hold.
+
+\textbf{Proposition 3 (delayed reports, $q=1$).} Suppose the report of an action at time $t$ is applied after the decision at time $t+d$, i.e.\ it first affects the threshold used at $t+d+1$, for a fixed $d\ge0$. Under (A1)--(A2), for every sequence,
+\[W_T-\varepsilon N_T\;\le\;\frac{1+(d+1)\eta(1-\varepsilon)-\theta_1}{\eta}.\]
+\emph{Proof.} Let $\tilde\theta_t$ be the applied threshold at $t$ and $\Theta=\theta_1+\eta\sum_{t\le T}A_t(\mathbb{1}\{y_t=0\}-\varepsilon)$ the threshold after all reports, so $\Theta-\theta_1=\eta(W_T-\varepsilon N_T)$. If the gate never acts, the claim is trivial. Otherwise let $\tau$ be the last action. Then $\tilde\theta_\tau\le s_\tau\le1$. $\tilde\theta_\tau$ includes the reports of all actions at times $\le\tau-d-1$; the remaining actions, at times $\tau-d,\dots,\tau$, number at most $d+1$, and each adds at most $\eta(1-\varepsilon)$. Hence $\Theta\le1+(d+1)\eta(1-\varepsilon)$. $\square$
+Relative to Proposition 1 the constant grows by $d(1-\varepsilon)$, i.e.\ by at most $d$ extra wrong actions.
+
+\textbf{Remark (wrong reports).} The propositions hold for the reported labels. If a report is wrong with probability $\rho$, they bound the reported excess count, not the true one; the replay study measures the true error empirically.
+
+\textbf{Remark (cap).} Clipping $\theta$ at a cap $c\le1$ removes a total mass $C\ge0$ from the telescoping sum, so the constant of Proposition 1 gains $C/\eta$; $C$ is observable and is reported in \texttt{results/rev\_*\_streams.csv}.
+
+\textbf{Relation to ACI and rolling risk control.} ACI~\cite{gibbs2021aci} and rolling risk control~\cite{feldman2023rrc} update a level from a loss observed at every time step and obtain the same telescoping guarantee. Here (i) the controlled quantity is the selective excess $W_T-\varepsilon N_T$, whose loss is defined only on acted-on cases, so no label is needed or used when the gate abstains; (ii) labels are sampled after actions with probability $q$ and importance-weighted (Proposition 2); (iii) delays are bounded explicitly (Proposition 3). The proofs are elementary; the contribution is matching the guarantee to a setting in which a label costs an awakening.

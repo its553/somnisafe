@@ -67,5 +67,6 @@ run replay        $PY scripts/feedback_replay.py
 run sweep         bash scripts/synth_sweep.sh
 run sweep_ana     $PY scripts/synth_sweep_analysis.py
 run mm_figs2      $PY scripts/make_mm_figures.py
+run matched       $PY scripts/matched_operating.py
 run supplement    $PY scripts/make_supplement.py
 stage "ALL_DONE"

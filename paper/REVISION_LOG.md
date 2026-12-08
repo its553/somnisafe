@@ -24,3 +24,18 @@ changed without rerunning the analysis that produces it; new numbers come from t
 Changed numbers (all from reruns): partial feedback at q = 0.25 from a local start is reported as
 9.7% [6.8, 13.2] over 10 stream orders (the single paper order gave 8.6%, still in Table III);
 lock-out share 38% / 54% over replay orders (37% / 51% in the paper order).
+
+# Final revision (2026-12-08, second pass)
+
+| # | Change | Section | Evidence |
+|---|---|---|---|
+| 1 | Abstract, Results, Conclusion now separate pooled wrong-trigger rate (13-19% for other-lab gates) from per-site compliance (other-lab SCP and CS met eps in 3 of 6 evaluable labs). | Abstract, V-B, VII | `site_mm_late_all_stage_guarantees.csv` |
+| 2 | Two propositions with explicit assumptions A1-A4 (correct reports, independent Bernoulli(q) queries with fixed q, stream independent of past queries); partial-feedback result stated as an expected excess count only; full proofs with the conditional-expectation argument in the supplement. | IV-A, Suppl. Sec. 1 | `paper/supplement_proof.tex` |
+| 3 | Delayed reports: rigorous Proposition 3 in the supplement (constant grows by d(1 - eps)); main text cites it. | IV-A, Suppl. | derivation |
+| 4 | Related work: assumptions of split conformal, weighted conformal (covariate shift, density ratios), label-shift correction and online methods stated separately; novelty paragraph with the three combined constraints. | II | - |
+| 5 | Matched operating points: each gate's curve traced over eps 0.02-0.40, wrong-trigger rate at 30% acted and at recall 0.40, paired bootstrap differences. FB+local beats local SCP (-3.5 [-6.0, -0.9]) and prior-only (-3.2 [-5.7, -0.4]) but equals local Platt (-0.2 [-1.5, 1.0]) and Retune (-1.0 [-2.3, 0.2]). Claims about the feedback gate revised accordingly. | V-C, Table IV, Suppl. | `scripts/matched_operating.py` -> `results/matched_*.csv` (reproduces Table III values at eps 0.1) |
+| 6 | Six comparisons relabelled post hoc; Holm described as controlling multiplicity only; effect sizes with CIs reported inline; table moved to the supplement; no untouched test set stated. | IV, V-C | `results/stats_primary.csv` |
+| 7 | Table III vs Table V report-count difference explained (single main order vs ten replay orders); uncertainty-query trade-off explained; lock-out given in the discussion. | V-C, VI | `replay_feedback.csv` |
+| 8 | TWC exclusion explained (24 awakenings, ~3 no-dream test awakenings per seed); explicit limitation on generalisation; implication of within-stage AUROC 0.54. | IV, VI | Table II |
+| 9 | Semi-synthetic: rationale for stage-independent marker; median vs range at 30% (0.81, 0.71-0.87) and 50%; why 10% is uninformative. | V-D | `synth_sweep_crossover.csv` |
+| 10 | Space: minor rows and conditions moved to the supplement; no result removed from the record. | III-VII | supplement |
