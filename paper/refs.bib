@@ -1,4 +1,5 @@
-% Checked 2026-12-08: DOIs against Crossref; arXiv:2607.09662 against its abstract page.
+% Checked 2026-12-09: every DOI against Crossref; only peer-reviewed or published sources.
+% NeurIPS, ICML (PMLR), ICLR, JMLR and TMLR papers have no DOIs.
 % Titles in sentence case with proper nouns braced; venue names in title case.
 % JMLR, TMLR, NeurIPS, ICML (PMLR) and ICLR papers have no DOIs.
 
@@ -33,14 +34,6 @@
   doi     = {10.1038/nn.4545}
 }
 
-@misc{phinn2026,
-  author       = {Takahashi, Ren and Yusuf, Emre and Bhaduri, Jayabrata},
-  title        = {{PHINN-EEG}: Topological time-series analysis of dream-state {EEG}, dynamic {Betti} curves for dream content classification and topology-conditioned neural signal synthesis},
-  howpublished = {arXiv:2607.09662},
-  year         = {2026},
-  doi          = {10.48550/arXiv.2607.09662}
-}
-
 @book{vovk2005algorithmic,
   author    = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},
   title     = {Algorithmic Learning in a Random World},
@@ -48,11 +41,15 @@
   year      = {2005}
 }
 
-@misc{angelopoulos2021gentle,
-  author       = {Angelopoulos, Anastasios N. and Bates, Stephen},
-  title        = {A gentle introduction to conformal prediction and distribution-free uncertainty quantification},
-  howpublished = {arXiv:2107.07511},
-  year         = {2021}
+@article{angelopoulos2023gentle,
+  author  = {Angelopoulos, Anastasios N. and Bates, Stephen},
+  title   = {Conformal prediction: A gentle introduction},
+  journal = {Foundations and Trends in Machine Learning},
+  volume  = {16},
+  number  = {4},
+  pages   = {494--591},
+  year    = {2023},
+  doi     = {10.1561/2200000101}
 }
 
 @inproceedings{tibshirani2019covariate,
@@ -138,7 +135,7 @@
   journal = {Current Biology},
   volume  = {32},
   number  = {22},
-  pages   = {4808--4816},
+  pages   = {4808--4816.e4},
   year    = {2022},
   doi     = {10.1016/j.cub.2022.09.032}
 }
@@ -276,7 +273,7 @@
   journal = {Current Biology},
   volume  = {31},
   number  = {7},
-  pages   = {1417--1427},
+  pages   = {1417--1427.e6},
   year    = {2021},
   doi     = {10.1016/j.cub.2021.01.026}
 }
@@ -318,4 +315,10 @@
   pages   = {399--410},
   year    = {2020},
   doi     = {10.1109/TBME.2019.2913914}
+}
+
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLuse_forced_etal       = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal       = "1"
 }
